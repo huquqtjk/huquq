@@ -1,0 +1,217 @@
+# Сохтани барномаи «Ҳуқуқи ҷиноятӣ»: сайт (GitHub Pages) ва APK барои Android.
+# Ин файл бояд дар ҷои .github/workflows/build.yml бошад.
+name: Сохтани барнома
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Сайт (iPhone ва Android)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Тайёр кардани файлҳо
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png apple-touch-icon.png _site/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  apk:
+    name: APK барои Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Сохтани лоиҳаи Android
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          set -e
+          A=android/app/src/main
+          mkdir -p $A/java/tj/huquq/app $A/assets $A/res/mipmap-xxxhdpi $A/res/mipmap-xxhdpi $A/res/mipmap-mdpi
+          cp index.html $A/assets/
+          cp icon-192.png $A/res/mipmap-xxxhdpi/ic_launcher.png
+          cp icon-192.png $A/res/mipmap-xxhdpi/ic_launcher.png
+          cp icon-192.png $A/res/mipmap-mdpi/ic_launcher.png
+          if [ -z "$HUQUQ_KEYSTORE" ] || [ -z "$HUQUQ_PASSWORD" ]; then
+            echo "::error::Махфиятҳои HUQUQ_KEYSTORE ва HUQUQ_PASSWORD илова нашудаанд. Settings → Secrets and variables → Actions-ро бинед."
+            exit 1
+          fi
+          echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > android/app/huquq.jks
+
+          cat > android/settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = 'HuquqiJinoyati'
+          include ':app'
+          EOF
+
+          cat > android/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' apply false }
+          EOF
+
+          cat > android/gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          EOF
+
+          cat > android/app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' }
+          def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+          android {
+              namespace 'tj.huquq.app'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'tj.huquq.app'
+                  minSdk 21
+                  targetSdk 34
+                  versionCode run
+                  versionName "1.0.${run}"
+              }
+              signingConfigs {
+                  huquq {
+                      storeFile file('huquq.jks')
+                      storePassword System.getenv('HUQUQ_PASSWORD')
+                      keyAlias 'huquq'
+                      keyPassword System.getenv('HUQUQ_PASSWORD')
+                  }
+              }
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                      signingConfig signingConfigs.huquq
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              lint {
+                  checkReleaseBuilds false
+                  abortOnError false
+              }
+          }
+          EOF
+
+          cat > $A/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <application
+                  android:label="Ҳуқуқи ҷиноятӣ"
+                  android:icon="@mipmap/ic_launcher"
+                  android:allowBackup="true"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > $A/java/tj/huquq/app/MainActivity.java <<'EOF'
+          package tj.huquq.app;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.graphics.Color;
+          import android.net.Uri;
+          import android.os.Bundle;
+          import android.view.Window;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              private WebView web;
+
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  Window w = getWindow();
+                  w.setStatusBarColor(Color.parseColor("#14284B"));
+                  web = new WebView(this);
+                  setContentView(web);
+                  WebSettings s = web.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setAllowFileAccess(true);
+                  s.setUserAgentString(s.getUserAgentString() + " HuquqApp");
+                  web.setWebViewClient(new WebViewClient() {
+                      @Override
+                      @SuppressWarnings("deprecation")
+                      public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                          if (url.startsWith("file:")) return false;
+                          try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception e) { }
+                          return true;
+                      }
+                  });
+                  if (state != null) web.restoreState(state);
+                  else web.loadUrl("file:///android_asset/index.html");
+              }
+
+              @Override
+              protected void onSaveInstanceState(Bundle out) {
+                  super.onSaveInstanceState(out);
+                  web.saveState(out);
+              }
+
+              @Override
+              @SuppressWarnings("deprecation")
+              public void onBackPressed() {
+                  if (web.canGoBack()) web.goBack();
+                  else super.onBackPressed();
+              }
+          }
+          EOF
+      - name: Сохтани APK
+        env:
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          gradle -p android assembleRelease --no-daemon
+          cp android/app/build/outputs/apk/release/app-release.apk Huquqi-Jinoyati.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Huquqi-Jinoyati-apk
+          path: Huquqi-Jinoyati.apk
+      - name: Нашр дар Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Ҳуқуқи ҷиноятӣ 1.0.${{ github.run_number }}
+          body: Барномаи «Масъалаҳо, тестҳо ва луғатҳои ҳуқуқи ҷиноятӣ» барои Android. Мураттиб — Лакимов Абдураҳмон.
+          files: Huquqi-Jinoyati.apk
+          make_latest: true
