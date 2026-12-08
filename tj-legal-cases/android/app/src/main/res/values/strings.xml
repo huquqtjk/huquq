@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TJ Legal Cases</string>
+    <string name="saved">Файл сабт шуд: %1$s</string>
+    <string name="no_viewer">Барномаи кушодани PDF ёфт нашуд</string>
+    <string name="share">Фиристодан ё сабт кардан</string>
+</resources>

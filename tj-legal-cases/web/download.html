@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1d33">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>TJ LEGAL CASES — боргирӣ</title>
+<style>
+:root{--navy:#0f1d33;--burg:#7b1e2b;--gold:#c9a24f;--bg:#f4f5f7;--ink:#141821;--muted:#5d6573}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:28px 18px;text-align:center}
+header img{width:96px;height:96px;border-radius:20px}
+header h1{margin:10px 0 4px;color:var(--gold);font-family:"Times New Roman",serif;letter-spacing:.04em;font-size:30px}
+header p{margin:0;opacity:.9}
+main{max-width:880px;margin:0 auto;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:#fff;border:1px solid #dde1e8;border-radius:14px;padding:18px}
+.card.hi{border:2px solid var(--burg);box-shadow:0 4px 16px rgba(123,30,43,.15)}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:20px}
+.btn{display:block;text-align:center;background:var(--burg);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:12px 0}
+.btn.navy{background:var(--navy)}
+ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.qr{display:block;width:180px;height:180px;margin:10px auto 0;image-rendering:pixelated}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="">
+  <h1>TJ LEGAL CASES</h1>
+  <p>Амалияи парвандаҳои ҳуқуқӣ дар Ҷумҳурии Тоҷикистон</p>
+  <p class="small" style="color:#cfd6e2">Муаллиф: Лакимов Абдураҳмон · бе интернет кор мекунад</p>
+</header>
+<main>
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <a class="btn" href="https://github.com/huquqtjk/huquq/releases/download/tj-legal-cases/TJ-Legal-Cases.apk">Боргирии APK</a>
+    <ol>
+      <li>Файли <b>TJ-Legal-Cases.apk</b>-ро кушоед.</li>
+      <li>Агар телефон пурсад, «Насб аз манбаъҳои номаълум»-ро иҷозат диҳед.</li>
+      <li>«Насб» → «Кушодан».</li>
+    </ol>
+    <img class="qr" src="qr/qr_android.png" alt="QR барои Android">
+  </section>
+  <section class="card" id="iphone">
+    <h2>iPhone ва iPad</h2>
+    <a class="btn navy" href="./">Кушодани барнома</a>
+    <ol>
+      <li>Ин саҳифаро дар <b>Safari</b> кушоед.</li>
+      <li>«Кушодани барнома» → тугмаи «Поделиться» (квадрат бо тир).</li>
+      <li>«На экран „Домой“» → «Добавить».</li>
+      <li>Нишонаи TJ Legal Cases дар экран пайдо мешавад ва бе интернет кор мекунад.</li>
+    </ol>
+    <img class="qr" src="qr/qr_iphone.png" alt="QR барои iPhone">
+  </section>
+  <section class="card" id="pc">
+    <h2>Компютер (Windows, Mac)</h2>
+    <a class="btn navy" href="./">Кушодани барнома</a>
+    <p>Дар Chrome ё Edge нишонаи «Насб»-ро дар сатри суроға пахш кунед — барнома ҳамчун барномаи алоҳида насб мешавад.</p>
+    <a class="btn" href="book/TJ_Legal_Cases_A5.pdf">PDF-и китоб (A5)</a>
+  </section>
+</main>
+<footer>Парвандаҳо ва ҳуҷҷатҳо тахайюлӣ ва таълимӣ мебошанд · Қонунгузорӣ ба ҳолати 08.12.2026</footer>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var id = /android/i.test(ua) ? "android" : /iphone|ipad|ipod|macintosh.*mobile/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : "pc";
+  var el = document.getElementById(id);
+  if (el) { el.classList.add("hi"); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+})();
+</script>
+</body>
+</html>

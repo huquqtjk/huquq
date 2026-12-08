@@ -1,0 +1,93 @@
+# TJ LEGAL CASES: сохтани APK барои Android (ва ихтиёрӣ .ipa барои iOS).
+# APK дар Releases бо tag «tj-legal-cases» нашр мешавад — суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/tj-legal-cases/TJ-Legal-Cases.apk
+# Версияи веб (iPhone ва Android) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/tj-legal-cases/
+name: TJ LEGAL CASES
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "tj-legal-cases/**"
+      - ".github/workflows/tj-legal-cases.yml"
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: "iOS (.ipa-и бе имзо) низ сохта шавад"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tj-legal-cases
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK барои Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/tjlc.jks"
+            echo "TJLC_KEYSTORE_FILE=$RUNNER_TEMP/tjlc.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд — APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          TJLC_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          TJLC_KEY_ALIAS: huquq
+        run: |
+          gradle -p tj-legal-cases/android assembleRelease --no-daemon
+          cp tj-legal-cases/android/app/build/outputs/apk/release/app-release.apk TJ-Legal-Cases.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TJ-Legal-Cases-apk
+          path: TJ-Legal-Cases.apk
+      - name: Нашр дар Releases (tag tj-legal-cases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="TJ LEGAL CASES — амалияи парвандаҳои ҳуқуқӣ дар Ҷумҳурии Тоҷикистон. Барномаи таълимии бе интернет барои Android. Муаллиф: Лакимов Абдураҳмон. Сохтан №${{ github.run_number }}."
+          if gh release view tj-legal-cases >/dev/null 2>&1; then
+            gh release edit tj-legal-cases --title "TJ LEGAL CASES 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create tj-legal-cases --target "${{ github.sha }}" --title "TJ LEGAL CASES 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload tj-legal-cases TJ-Legal-Cases.apk --clobber
+
+  ios:
+    name: iOS (.ipa-и бе имзо)
+    if: github.event_name == 'workflow_dispatch' && inputs.ios
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Сохтани барнома
+        working-directory: tj-legal-cases/ios
+        run: |
+          xcodegen generate
+          xcodebuild -project TJLegalCases.xcodeproj -scheme TJLegalCases -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/TJLegalCases.app Payload/
+          zip -qry ../../TJ-Legal-Cases-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TJ-Legal-Cases-unsigned-ipa
+          path: TJ-Legal-Cases-unsigned.ipa

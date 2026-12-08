@@ -1,0 +1,10 @@
+# TJ LEGAL CASES — файлҳои сохташуда
+tj-legal-cases/android/.gradle/
+tj-legal-cases/android/build/
+tj-legal-cases/android/app/build/
+tj-legal-cases/android/app/src/main/assets/www/
+tj-legal-cases/android/local.properties
+tj-legal-cases/ios/TJLegalCases.xcodeproj/
+tj-legal-cases/ios/build/
+tj-legal-cases/ios/Payload/
+.DS_Store

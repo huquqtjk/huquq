@@ -29,6 +29,8 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png apple-touch-icon.png _site/
+          # TJ LEGAL CASES: https://huquqtjk.github.io/huquq/tj-legal-cases/
+          if [ -d tj-legal-cases/web ]; then cp -r tj-legal-cases/web _site/tj-legal-cases; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

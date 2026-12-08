@@ -1,0 +1,52 @@
+# XcodeGen: `brew install xcodegen && xcodegen generate` → TJLegalCases.xcodeproj
+name: TJLegalCases
+options:
+  bundleIdPrefix: tj.legalcases
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+targets:
+  TJLegalCases:
+    type: application
+    platform: iOS
+    sources:
+      - path: TJLegalCases
+      # Барнома аз папкаи ../web (ҳамон версияи сайт) ҳамчун folder reference «web» ворид мешавад
+      - path: ../web
+        type: folder
+        buildPhase: resources
+    info:
+      path: TJLegalCases/Info.plist
+      properties:
+        CFBundleDisplayName: "TJ Legal Cases"
+        CFBundleName: "TJ Legal Cases"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        CFBundleDevelopmentRegion: "tg"
+        LSApplicationCategoryType: "public.app-category.education"
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: AccentColor
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tj.legalcases.app
+        PRODUCT_NAME: TJLegalCases
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: ""   # дар Xcode → Signing & Capabilities тими худро интихоб кунед
