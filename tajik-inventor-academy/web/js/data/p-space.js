@@ -1,0 +1,2 @@
+/* Лоиҳаҳо: space */
+'use strict';

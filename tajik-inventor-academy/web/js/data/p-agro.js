@@ -1,0 +1,2 @@
+/* Лоиҳаҳо: agro */
+'use strict';

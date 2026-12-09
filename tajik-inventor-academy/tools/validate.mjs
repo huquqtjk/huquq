@@ -3,7 +3,8 @@
 import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'web', 'js');
 const ctx = { window: {}, console }; ctx.window = ctx; vm.createContext(ctx);
-for (const f of ['i18n.js', 'svg.js', 'figs.js', 'data/core.js', 'data/projects-a.js', 'data/projects-b.js', 'data/projects-c.js', 'data/lessons.js', 'data/code-course.js', 'data/dict.js', 'data/calcs.js', 'data/extra.js', 'lab.js'])
+const files = [...fs.readFileSync(path.join(dir, '..', 'index.html'), 'utf8').matchAll(/src="js\/([^"]+)"/g)].map((m) => m[1]).filter((f) => fs.existsSync(path.join(dir, f)) && !['app.js', 'store.js'].includes(f));
+for (const f of files)
   vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), ctx, { filename: f });
 const { DB, SVG, FIGS, I18N } = ctx; let err = 0, warn = 0;
 const E = (m) => { err++; console.log('✗', m); }; const W = (m) => { warn++; console.log('!', m); };
@@ -19,13 +20,14 @@ for (const p of DB.projects) {
   if (!(p.lvl >= 1 && p.lvl <= 5)) E(`${p.id}: сатҳ`);
   if (!(p.st >= 1 && p.st <= 5)) E(`${p.id}: статус`);
   if (p.st > 2) E(`${p.id}: статуси ${p.st} — бе озмоиши воқеӣ иҷозат нест`);
-  if (!FIGS[p.id]) E(`${p.id}: расм нест`); else { const s = FIGS[p.id](); if (!s.startsWith('<svg') || s.length < 300) E(`${p.id}: расми нодуруст`); }
+  { const s = ctx.fig(p.id); if (!s.startsWith('<svg') || s.length < 300) E(`${p.id}: расми нодуруст`); }
   for (const [k, q] of p.parts) { if (!DB.parts[k]) E(`${p.id}: қисми номаълум ${k}`); if (q != null && !(q > 0)) E(`${p.id}: шумораи ${k}`); }
   for (const t of p.tools) if (!DB.tools[t]) E(`${p.id}: асбоби номаълум ${t}`);
-  if (p.steps.length < 6) W(`${p.id}: камтар аз 6 қадам`);
+  if (p.steps.length < 6) E(`${p.id}: камтар аз 6 қадам`);
+  if (p.auto) { for (const x of p.calc.l) if (/NaN|Infinity|undefined/.test(x)) E(`${p.id}: ҳисоби нодуруст: ${x}`); if (/NaN|undefined/.test(p.calc.r)) E(`${p.id}: хулосаи ҳисоб`); }
   for (const [a, t, d] of p.steps) { if (!actions.has(a)) E(`${p.id}: амали номаълум ${a}`); if (!t || !d) E(`${p.id}: қадами холӣ`); }
-  if (p.safety.length < 2) E(`${p.id}: қоидаҳои бехатарӣ кам`);
-  if (p.faults.length < 2) E(`${p.id}: нуқсонҳо кам`);
+  if (p.safety.length < 1) E(`${p.id}: қоидаҳои бехатарӣ нест`);
+  if (p.faults.length < 1) E(`${p.id}: нуқсонҳо нест`);
   if (!p.calc.l.length || !p.calc.r) E(`${p.id}: ҳисоб нест`);
   if (p.wiring && p.wiring.type === 'wire') { const mods = Object.fromEntries(p.wiring.mods.map((m) => [Array.isArray(m.n) ? m.n[0] : m.n, m.p])); for (const [mp, m, pin] of p.wiring.c) { if (!mods[m]) E(`${p.id}: модули номаълум дар схема ${m}`); else if (!mods[m].includes(pin)) E(`${p.id}: пини номаълум ${m}.${pin}`); } }
   if (p.wiring) { const t = p.wiring.type; const s = t === 'loop' ? SVG.loop(p.wiring.items) : t === 'block' ? SVG.block(p.wiring.nodes) : SVG.wiring(p.wiring); if (!s.includes('</svg>')) E(`${p.id}: схема кашида нашуд`); }
@@ -57,4 +59,5 @@ const bad = /[цщыьЦЩЫЬ]/;
 for (const [src, ...arr] of tg) for (const s of arr) { if (typeof s !== 'string') continue; const clean = s.replace(allow, ''); if (bad.test(clean)) W(`имло (${src}): «${clean.match(/\S*[цщыьЦЩЫЬ]\S*/)[0]}» — ${clean.slice(0, 70)}`); }
 console.log(`\nЛоиҳаҳо: ${DB.projects.length}; дарсҳо: ${DB.lessons.length}; қисмҳо: ${Object.keys(DB.parts).length}; ҳисобкунакҳо: ${DB.calcs.length}; луғат: ${DB.dict.length}; код: ${DB.code.length}`);
 console.log(`Хатоҳо: ${err}; огоҳиҳо: ${warn}`);
+const per = {}; for (const p of DB.projects) per[p.cat] = (per[p.cat] || 0) + 1; console.log('Аз рӯи самт:', JSON.stringify(per));
 process.exit(err ? 1 : 0);

@@ -1,0 +1,2 @@
+/* Лоиҳаҳо: avia */
+'use strict';

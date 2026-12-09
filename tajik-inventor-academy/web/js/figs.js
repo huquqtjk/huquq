@@ -172,6 +172,33 @@
       r(36, 28, 22, 22, W, '#1b2a40', 2) + r(262, 28, 22, 22, W, '#1b2a40', 2) + p('M58 40H262', Y, 1, 'none', 'stroke-dasharray="3 3"') + r(170, 50, 100, 100, W, '#ffffff22', 0) +
       p('M190 70H250V130H190Z', B, 2) + t(60, 196, 'NEMA17 + GT2', G, 10) + t(220, 196, ['майдон 20×20 см', 'поле 20×20 см'], G, 10)),
   };
+  /* Расми худкор барои лоиҳаҳое, ки расми махсус надоранд: қисмҳои асосӣ бо тартиби васл (схематикӣ). */
+  const SKIP = new Set(['tape', 'hot-glue', 'jumpers', 'screws', 'bolt-set', 'cable-ties', 'sandpaper', 'paperclips', 'rubber-band', 'plasticine', 'breadboard', 'wire-15', 'cable-4', 'string', 'newspaper', 'black-paper', 'insect-net', 'caps', 'skewers', 'straws', 'wire-22', 'shrink']);
+  function autoFig(id) {
+    const p = (window.DB && DB.projects || []).find((x) => x.id === id); if (!p) return '';
+    let ps = p.parts.filter(([k]) => !SKIP.has(k) && DB.parts[k]); if (!ps.length) ps = p.parts.filter(([k]) => DB.parts[k]);
+    ps = ps.slice(0, 6);
+    const n = ps.length, cols = n <= 3 ? n : 3, rows = Math.ceil(n / cols), cw = 300 / cols, ch = rows === 1 ? 170 : 92;
+    const cat = DB.categories.find((c) => c.id === p.cat);
+    let s = `<rect x="4" y="4" width="312" height="192" rx="10" stroke="#16304F" fill="none"/>`;
+    for (let x = 16; x < 320; x += 24) s += `<path d="M${x} 6V194" stroke="#0F2038"/>`;
+    for (let y = 16; y < 200; y += 24) s += `<path d="M6 ${y}H314" stroke="#0F2038"/>`;
+    if (cat) s += SVG.icon(cat.icon).replace('<svg ', '<svg x="196" y="70" width="120" height="120" style="color:#1E90FF;opacity:.13" ');
+    const pos = ps.map((_, i) => [10 + cw * (i % cols) + cw / 2, (rows === 1 ? 20 : 8) + ch * Math.floor(i / cols) + ch / 2 - 10]);
+    if (n > 1) s += `<path d="${pos.map(([x, y], i) => (i ? 'L' : 'M') + x + ' ' + y).join('')}" stroke="${O}" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>`;
+    const sz = rows === 1 ? 64 : 50;
+    ps.forEach(([k, q], i) => {
+      const [x, y] = pos[i], part = DB.parts[k];
+      s += `<rect x="${x - sz / 2 - 4}" y="${y - sz / 2 - 4}" width="${sz + 8}" height="${sz + 8}" rx="10" fill="#0B1A30" stroke="#233E63"/>`;
+      s += SVG.partIcon(part.ic).replace('<svg ', `<svg x="${x - sz / 2}" y="${y - sz / 2}" width="${sz}" height="${sz}" `);
+      s += c(x - sz / 2 - 2, y - sz / 2 - 2, 9, B, '#071223') + t(x - sz / 2 - 2, y - sz / 2 + 2, String(i + 1), W, 10, 'middle', 700);
+      let nmx = L(part.t).replace(/\s*\(.*?\)/g, '').split(/\s+/).slice(0, 2).join(' ');
+      if (nmx.length > 18) nmx = nmx.slice(0, 17) + '…';
+      s += t(x, y + sz / 2 + 16, nmx + ((q || 1) > 1 ? ' ×' + q : ''), W, rows === 1 ? 11 : 10);
+    });
+    return wrap(s);
+  }
   window.FIGS = F;
-  window.fig = (id) => (F[id] ? F[id]() : '');
+  window.autoFig = autoFig;
+  window.fig = (id) => (F[id] ? F[id]() : autoFig(id));
 })();
