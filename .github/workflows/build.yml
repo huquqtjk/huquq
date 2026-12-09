@@ -38,6 +38,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # Артефакт баъзан чанд сония пас аз бор шудан намоён мешавад — интизорӣ хатои «No artifacts named github-pages»-ро пешгирӣ мекунад
+      - name: Интизорӣ барои артефакт
+        run: sleep 15
       - id: deploy
         uses: actions/deploy-pages@v4
 
