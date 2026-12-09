@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1628">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>TAJIK INVENTOR ACADEMY — насб</title>
+<style>
+:root{--navy:#0A1628;--navy2:#0F2038;--line:#233E63;--blue:#1E90FF;--blue2:#4FB3FF;--orange:#FF7A1A;--white:#F4F7FB;--muted:#9FB0C8}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:#05080F;color:var(--white);line-height:1.5}
+header{background:radial-gradient(120% 120% at 100% 0%,rgba(30,144,255,.35),transparent 55%),#071223;border-bottom:1px solid var(--line);padding:28px 18px;text-align:center}
+header img{width:110px;height:110px;border-radius:24px;box-shadow:0 0 30px rgba(30,144,255,.45)}
+header h1{margin:12px 0 4px;letter-spacing:.04em;font-size:26px}
+header .s{color:#FFA45C;font-weight:800}
+main{max-width:920px;margin:0 auto;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:var(--navy2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.hi{border:2px solid var(--orange);box-shadow:0 0 24px rgba(255,122,26,.25)}
+.card h2{margin:0 0 6px;font-size:20px}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:12px 0}
+.btn.o{background:var(--orange)}
+ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.qr{display:block;width:190px;height:190px;margin:12px auto 0;background:#fff;padding:8px;border-radius:12px;image-rendering:pixelated}
+.small{font-size:13px;color:var(--muted)}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/logo-640.jpg" alt="TAJIK INVENTOR ACADEMY">
+  <h1>TAJIK INVENTOR ACADEMY</h1>
+  <div>Академияи ихтироъкорони ҷавон · Академия юных изобретателей</div>
+  <div class="s">«АЗ ҒОЯ ТО ИХТИРОЪ — ОЯНДАРО ХУДАТ СОЗ!»</div>
+  <div class="small">Таҳиягар: Лакимов Абдураҳмон · пас аз насб бе интернет кор мекунад</div>
+</header>
+<main>
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <a class="btn o" href="https://github.com/huquqtjk/huquq/releases/download/tajik-inventor-academy/Tajik-Inventor-Academy.apk">Боргирии APK</a>
+    <ol>
+      <li>Файли <b>Tajik-Inventor-Academy.apk</b>-ро кушоед.</li>
+      <li>Агар телефон пурсад, «Насб аз манбаъҳои номаълум»-ро иҷозат диҳед.</li>
+      <li>«Насб» → «Кушодан».</li>
+    </ol>
+    <p class="small">Роҳи дигар: <a href="./" style="color:var(--blue2)">барномаи веб</a> → менюи Chrome → «Насб кардани барнома».</p>
+    <img class="qr" src="qr/qr_android.png" alt="QR барои Android">
+  </section>
+  <section class="card" id="iphone">
+    <h2>iPhone ва iPad</h2>
+    <a class="btn" href="./">Кушодани барнома</a>
+    <ol>
+      <li>Ин саҳифаро дар <b>Safari</b> кушоед.</li>
+      <li>«Кушодани барнома» → тугмаи «Поделиться» (квадрат бо тир).</li>
+      <li>«На экран „Домой“» → «Добавить».</li>
+      <li>Як бор бо интернет кушоед — баъд бе интернет кор мекунад.</li>
+    </ol>
+    <img class="qr" src="qr/qr_iphone.png" alt="QR барои iPhone">
+  </section>
+  <section class="card" id="pc">
+    <h2>Компютер (Windows, macOS, Linux)</h2>
+    <a class="btn" href="./">Кушодани барнома</a>
+    <p>Дар Chrome ё Edge нишонаи «Насб»-ро дар сатри суроға пахш кунед — барнома ҳамчун барномаи алоҳида дар Windows насб мешавад ва бе интернет кор мекунад.</p>
+    <img class="qr" src="qr/qr_download.png" alt="QR — ҳамаи дастгоҳҳо">
+  </section>
+</main>
+<footer>32 лоиҳаи пурра (аз 610 дар нақша) · 30 дарс · 24 ҳисобкунак · тоҷикӣ ва русӣ</footer>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var id = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : "pc";
+  var el = document.getElementById(id);
+  if (el) { el.classList.add("hi"); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+# TAJIK INVENTOR ACADEMY: санҷиши маълумот ва сохтани APK барои Android (ва ихтиёрӣ .ipa барои iOS).
+# APK дар Releases бо tag «tajik-inventor-academy» нашр мешавад — суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/tajik-inventor-academy/Tajik-Inventor-Academy.apk
+# Версияи веб (iPhone, Android, компютер) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/tajik-inventor-academy/
+name: TAJIK INVENTOR ACADEMY
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "tajik-inventor-academy/**"
+      - ".github/workflows/tajik-inventor-academy.yml"
+  workflow_dispatch:
+    inputs:
+      ios:
+        description: "iOS (.ipa-и бе имзо) низ сохта шавад"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tajik-inventor-academy
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Санҷиши маълумот ва кодҳо
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Сохтори лоиҳаҳо, дарсҳо, ҳисобкунакҳо, имло
+        run: node tajik-inventor-academy/tools/validate.mjs
+      - name: Ҳисобҳои физикӣ
+        run: python3 tajik-inventor-academy/tools/check_calcs.py
+      - name: Синтаксиси кодҳои Arduino/ESP32 ва MicroPython
+        run: sh tajik-inventor-academy/tools/check_code.sh
+
+  apk:
+    name: APK барои Android
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/tia.jks"
+            echo "TIA_KEYSTORE_FILE=$RUNNER_TEMP/tia.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд — APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          TIA_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          TIA_KEY_ALIAS: huquq
+        run: |
+          gradle -p tajik-inventor-academy/android assembleRelease --no-daemon
+          cp tajik-inventor-academy/android/app/build/outputs/apk/release/app-release.apk Tajik-Inventor-Academy.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tajik-Inventor-Academy-apk
+          path: Tajik-Inventor-Academy.apk
+      - name: Нашр дар Releases (tag tajik-inventor-academy)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="TAJIK INVENTOR ACADEMY — академияи ихтироъкорони ҷавон. Барномаи таълимии бе интернет барои Android. Таҳиягар: Лакимов Абдураҳмон. Сохтан №${{ github.run_number }}."
+          if gh release view tajik-inventor-academy >/dev/null 2>&1; then
+            gh release edit tajik-inventor-academy --title "TAJIK INVENTOR ACADEMY 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create tajik-inventor-academy --target "${{ github.sha }}" --title "TAJIK INVENTOR ACADEMY 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload tajik-inventor-academy Tajik-Inventor-Academy.apk --clobber
+
+  ios:
+    name: iOS (.ipa-и бе имзо)
+    if: github.event_name == 'workflow_dispatch' && inputs.ios
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Сохтани барнома
+        working-directory: tajik-inventor-academy/ios
+        run: |
+          xcodegen generate
+          xcodebuild -project TJInventorAcademy.xcodeproj -scheme TJInventorAcademy -sdk iphoneos -configuration Release CODE_SIGNING_ALLOWED=NO -derivedDataPath build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/TJInventorAcademy.app Payload/
+          zip -qry ../../Tajik-Inventor-Academy-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tajik-Inventor-Academy-unsigned-ipa
+          path: Tajik-Inventor-Academy-unsigned.ipa

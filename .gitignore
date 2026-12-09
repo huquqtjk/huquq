@@ -8,3 +8,13 @@ tj-legal-cases/ios/TJLegalCases.xcodeproj/
 tj-legal-cases/ios/build/
 tj-legal-cases/ios/Payload/
 .DS_Store
+
+# TAJIK INVENTOR ACADEMY — файлҳои сохташуда
+tajik-inventor-academy/android/.gradle/
+tajik-inventor-academy/android/build/
+tajik-inventor-academy/android/app/build/
+tajik-inventor-academy/android/app/src/main/assets/www/
+tajik-inventor-academy/android/local.properties
+tajik-inventor-academy/ios/TJInventorAcademy.xcodeproj/
+tajik-inventor-academy/ios/build/
+tajik-inventor-academy/ios/Payload/

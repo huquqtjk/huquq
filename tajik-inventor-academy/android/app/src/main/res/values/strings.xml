@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Inventor Academy</string>
+    <string name="saved">Файл сабт шуд: %1$s</string>
+    <string name="share">Фиристодан ё сабт кардан</string>
+</resources>
