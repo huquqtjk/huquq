@@ -18,3 +18,11 @@ tajik-inventor-academy/android/local.properties
 tajik-inventor-academy/ios/TJInventorAcademy.xcodeproj/
 tajik-inventor-academy/ios/build/
 tajik-inventor-academy/ios/Payload/
+
+# TJ MEDICAL — файлҳои сохташуда
+tj-medical/android/.gradle/
+tj-medical/android/build/
+tj-medical/android/app/build/
+tj-medical/android/app/src/main/assets/www/
+tj-medical/android/local.properties
+tj-medical/e2e-screens/

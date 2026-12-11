@@ -1,0 +1,946 @@
+{
+ "password": "Demo-2026-pass",
+ "institutions": [
+  {
+   "key": "mc5",
+   "name_tj": "Маркази саломатии шаҳрии №5",
+   "name_ru": "Городской центр здоровья №5",
+   "name_en": "City Health Center No. 5",
+   "kind": "health_center",
+   "region": "dushanbe",
+   "district": "н. Сино",
+   "address": "ш. Душанбе, к. Сино 42",
+   "phone": "+992 37 200 00 05",
+   "license_number": "DEMO-HC-0005"
+  },
+  {
+   "key": "cardio",
+   "name_tj": "Маркази ҷумҳуриявии кардиологӣ (намуна)",
+   "name_ru": "Республиканский кардиологический центр (демо)",
+   "name_en": "Republican Cardiology Center (demo)",
+   "kind": "hospital",
+   "region": "dushanbe",
+   "district": "н. Шоҳмансур",
+   "address": "ш. Душанбе, к. Ш. Шоҳтемур 10",
+   "phone": "+992 37 200 00 10",
+   "license_number": "DEMO-HOS-0010"
+  },
+  {
+   "key": "khujand",
+   "name_tj": "Беморхонаи вилоятии Суғд (намуна)",
+   "name_ru": "Согдийская областная больница (демо)",
+   "name_en": "Sughd Regional Hospital (demo)",
+   "kind": "hospital",
+   "region": "sughd",
+   "district": "ш. Хуҷанд",
+   "address": "ш. Хуҷанд, к. Ленин 5",
+   "phone": "+992 34 220 00 01",
+   "license_number": "DEMO-HOS-0201"
+  },
+  {
+   "key": "bokhtar",
+   "name_tj": "Поликлиникаи шаҳрии Бохтар (намуна)",
+   "name_ru": "Городская поликлиника Бохтара (демо)",
+   "name_en": "Bokhtar City Polyclinic (demo)",
+   "kind": "polyclinic",
+   "region": "khatlon",
+   "district": "ш. Бохтар",
+   "address": "ш. Бохтар, к. Айнӣ 18",
+   "phone": "+992 32 220 00 02",
+   "license_number": "DEMO-POL-0302"
+  },
+  {
+   "key": "lab",
+   "name_tj": "Лабораторияи марказии ташхисӣ (намуна)",
+   "name_ru": "Центральная диагностическая лаборатория (демо)",
+   "name_en": "Central Diagnostic Laboratory (demo)",
+   "kind": "laboratory",
+   "region": "dushanbe",
+   "district": "н. Исмоили Сомонӣ",
+   "address": "ш. Душанбе, хиёбони Рӯдакӣ 100",
+   "phone": "+992 37 200 00 20",
+   "license_number": "DEMO-LAB-0020"
+  },
+  {
+   "key": "khorog",
+   "name_tj": "Беморхонаи вилоятии ВМКБ (намуна)",
+   "name_ru": "Областная больница ГБАО (демо)",
+   "name_en": "GBAO Regional Hospital (demo)",
+   "kind": "hospital",
+   "region": "gbao",
+   "district": "ш. Хоруғ",
+   "address": "ш. Хоруғ, к. Ленин 2",
+   "phone": "+992 35 220 00 03",
+   "license_number": "DEMO-HOS-0403"
+  }
+ ],
+ "icd10": [
+  [
+   "E11.9",
+   "Диабети қанд, навъи 2, бе оризаҳо",
+   "Сахарный диабет 2 типа без осложнений",
+   "Type 2 diabetes mellitus without complications",
+   "5A11"
+  ],
+  [
+   "I10",
+   "Гипертензияи эссенсиалӣ (аввалия)",
+   "Эссенциальная (первичная) гипертензия",
+   "Essential (primary) hypertension",
+   "BA00"
+  ],
+  [
+   "J45.9",
+   "Астмаи бронхиалӣ, номуайян",
+   "Астма неуточнённая",
+   "Asthma, unspecified",
+   "CA23"
+  ],
+  [
+   "J06.9",
+   "Сирояти шадиди роҳҳои болоии нафас",
+   "Острая инфекция верхних дыхательных путей",
+   "Acute upper respiratory infection, unspecified",
+   "CA07"
+  ],
+  [
+   "J18.9",
+   "Пневмония, номуайян",
+   "Пневмония неуточнённая",
+   "Pneumonia, unspecified",
+   "CA40"
+  ],
+  [
+   "K35.8",
+   "Аппендисити шадид, дигар",
+   "Острый аппендицит, другой и неуточнённый",
+   "Acute appendicitis, other and unspecified",
+   "DB10"
+  ],
+  [
+   "K29.7",
+   "Гастрит, номуайян",
+   "Гастрит неуточнённый",
+   "Gastritis, unspecified",
+   "DA42"
+  ],
+  [
+   "D50.9",
+   "Камхунии норасоии оҳан",
+   "Железодефицитная анемия неуточнённая",
+   "Iron deficiency anaemia, unspecified",
+   "3A00"
+  ],
+  [
+   "I25.1",
+   "Бемории атеросклеротикии дил",
+   "Атеросклеротическая болезнь сердца",
+   "Atherosclerotic heart disease",
+   "BA80"
+  ],
+  [
+   "I48",
+   "Фибриллятсия ва трепетании даҳлезҳо",
+   "Фибрилляция и трепетание предсердий",
+   "Atrial fibrillation and flutter",
+   "BC81"
+  ],
+  [
+   "N39.0",
+   "Сирояти роҳҳои пешоб",
+   "Инфекция мочевыводящих путей",
+   "Urinary tract infection",
+   "GC08"
+  ],
+  [
+   "M54.5",
+   "Дарди пушти поён",
+   "Боль внизу спины",
+   "Low back pain",
+   "ME84"
+  ],
+  [
+   "E03.9",
+   "Гипотиреоз, номуайян",
+   "Гипотиреоз неуточнённый",
+   "Hypothyroidism, unspecified",
+   "5A00"
+  ],
+  [
+   "E66.9",
+   "Фарбеҳӣ, номуайян",
+   "Ожирение неуточнённое",
+   "Obesity, unspecified",
+   "5B81"
+  ],
+  [
+   "A09",
+   "Диарея ва гастроэнтерити сироятӣ",
+   "Диарея и гастроэнтерит инфекционные",
+   "Infectious gastroenteritis and colitis",
+   "1A40"
+  ],
+  [
+   "B18.1",
+   "Гепатити музмини вирусии B",
+   "Хронический вирусный гепатит B",
+   "Chronic viral hepatitis B",
+   "1E51"
+  ],
+  [
+   "A15.0",
+   "Сили шуш",
+   "Туберкулёз лёгких",
+   "Tuberculosis of lung",
+   "1B10"
+  ],
+  [
+   "O80",
+   "Таваллуди якқабата бе мушкилот",
+   "Роды одноплодные, самопроизвольные",
+   "Single spontaneous delivery",
+   "JB20"
+  ],
+  [
+   "Z00.0",
+   "Муоинаи умумии тиббӣ",
+   "Общий медицинский осмотр",
+   "General medical examination",
+   "QA00"
+  ],
+  [
+   "Z23",
+   "Эмгузаронӣ",
+   "Необходимость иммунизации",
+   "Need for immunization",
+   "QC00"
+  ],
+  [
+   "G43.9",
+   "Мигрен, номуайян",
+   "Мигрень неуточнённая",
+   "Migraine, unspecified",
+   "8A80"
+  ],
+  [
+   "F32.9",
+   "Эпизоди депрессивӣ",
+   "Депрессивный эпизод неуточнённый",
+   "Depressive episode, unspecified",
+   "6A70"
+  ],
+  [
+   "H10.9",
+   "Конъюнктивит",
+   "Конъюнктивит неуточнённый",
+   "Conjunctivitis, unspecified",
+   "9A60"
+  ],
+  [
+   "L20.9",
+   "Дерматити атопӣ",
+   "Атопический дерматит",
+   "Atopic dermatitis",
+   "EA80"
+  ],
+  [
+   "S52.5",
+   "Шикастани нӯги поёнии устухони тирсак",
+   "Перелом нижнего конца лучевой кости",
+   "Fracture of lower end of radius",
+   "NC32"
+  ],
+  [
+   "T78.4",
+   "Аллергия, номуайян",
+   "Аллергия неуточнённая",
+   "Allergy, unspecified",
+   "4A8Z"
+  ],
+  [
+   "R50.9",
+   "Табларза, номуайян",
+   "Лихорадка неуточнённая",
+   "Fever, unspecified",
+   "MG26"
+  ],
+  [
+   "R07.4",
+   "Дарди қафаси сина",
+   "Боль в груди неуточнённая",
+   "Chest pain, unspecified",
+   "MD30"
+  ],
+  [
+   "I63.9",
+   "Инфаркти мағзи сар",
+   "Инфаркт мозга неуточнённый",
+   "Cerebral infarction, unspecified",
+   "8B11"
+  ],
+  [
+   "I21.9",
+   "Инфаркти шадиди миокард",
+   "Острый инфаркт миокарда",
+   "Acute myocardial infarction",
+   "BA41"
+  ],
+  [
+   "N18.9",
+   "Бемории музмини гурда",
+   "Хроническая болезнь почек",
+   "Chronic kidney disease, unspecified",
+   "GB61"
+  ],
+  [
+   "E78.5",
+   "Гиперлипидемия",
+   "Гиперлипидемия неуточнённая",
+   "Hyperlipidaemia, unspecified",
+   "5C80"
+  ],
+  [
+   "K80.2",
+   "Санги талха бе холесистит",
+   "Камни желчного пузыря без холецистита",
+   "Calculus of gallbladder without cholecystitis",
+   "DC11"
+  ],
+  [
+   "U07.1",
+   "COVID-19, вирус муайян шуд",
+   "COVID-19, вирус идентифицирован",
+   "COVID-19, virus identified",
+   "RA01.0"
+  ]
+ ],
+ "staff": [
+  {
+   "username": "superadmin",
+   "role": "super_admin",
+   "first_name": "Рустам",
+   "last_name": "Шарифов",
+   "phone": "+992900009001",
+   "patronymic": "Аҳмадович"
+  },
+  {
+   "username": "national.admin",
+   "role": "national_admin",
+   "first_name": "Шаҳло",
+   "last_name": "Мирзоева",
+   "patronymic": "Каримовна",
+   "phone": "+992900009002"
+  },
+  {
+   "username": "registrar.mc5",
+   "role": "institution_admin",
+   "first_name": "Нигора",
+   "last_name": "Саидова",
+   "patronymic": "Олимовна",
+   "phone": "+992900009003",
+   "institution": "mc5"
+  },
+  {
+   "username": "dr.karimova",
+   "role": "doctor",
+   "first_name": "Малика",
+   "last_name": "Каримова",
+   "patronymic": "Рустамовна",
+   "phone": "+992900009101",
+   "institution": "mc5",
+   "doctor": {
+    "specialty": "Терапевт / Духтури оилавӣ",
+    "license_number": "DEMO-LIC-1001",
+    "license_expires": "2029-12-31"
+   }
+  },
+  {
+   "username": "dr.nazarov",
+   "role": "doctor",
+   "first_name": "Фаридун",
+   "last_name": "Назаров",
+   "patronymic": "Ҷамолович",
+   "phone": "+992900009102",
+   "institution": "cardio",
+   "doctor": {
+    "specialty": "Кардиолог",
+    "license_number": "DEMO-LIC-1002",
+    "license_expires": "2028-06-30"
+   }
+  },
+  {
+   "username": "dr.saidov",
+   "role": "doctor",
+   "first_name": "Ҷамшед",
+   "last_name": "Саидов",
+   "patronymic": "Абдуллоевич",
+   "phone": "+992900009103",
+   "institution": "khujand",
+   "doctor": {
+    "specialty": "Духтури ёрии таъҷилӣ",
+    "license_number": "DEMO-LIC-1003",
+    "license_expires": "2030-01-31"
+   }
+  },
+  {
+   "username": "dr.lab",
+   "role": "doctor",
+   "first_name": "Зарина",
+   "last_name": "Ашурова",
+   "patronymic": "Ҳамидовна",
+   "phone": "+992900009104",
+   "institution": "lab",
+   "doctor": {
+    "specialty": "Духтури лаборатория",
+    "license_number": "DEMO-LIC-1004",
+    "license_expires": "2029-03-31"
+   }
+  }
+ ],
+ "citizens": [
+  {
+   "phone": "+992900000001",
+   "first_name": "Фирӯза",
+   "last_name": "Раҳимова",
+   "patronymic": "Ҷамшедовна",
+   "birth_date": "1985-04-12",
+   "sex": "female",
+   "identity": "verified",
+   "institution": "mc5",
+   "patient": {
+    "blood_type": "A(II) Rh+",
+    "address": "ш. Душанбе, н. Сино, к. Бофандагон 17, х. 24",
+    "email": "",
+    "emergency_contact_name": "Ҷамшед Раҳимов (шавҳар)",
+    "emergency_contact_phone": "+992900000011"
+   },
+   "grants": [
+    {
+     "doctor": "dr.nazarov",
+     "hours": 720,
+     "days_ago": 3
+    }
+   ],
+   "records": [
+    {
+     "section": "allergy",
+     "author": "dr.karimova",
+     "created": "2019-03-14",
+     "data": {
+      "substance": "Пенитсиллин",
+      "category": "drug",
+      "severity": "critical",
+      "reaction": "Шоки анафилактикӣ (2009)",
+      "doctor_comment": "Ҳамаи антибиотикҳои пенитсиллинӣ манъ аст."
+     }
+    },
+    {
+     "section": "allergy",
+     "author": "dr.karimova",
+     "created": "2021-06-02",
+     "data": {
+      "substance": "Чормағз (грецкий орех)",
+      "category": "food",
+      "severity": "moderate",
+      "reaction": "Хориш, варами лабҳо"
+     }
+    },
+    {
+     "section": "allergy",
+     "author": "dr.karimova",
+     "created": "2022-04-20",
+     "data": {
+      "substance": "Гарди гул (пайвандак)",
+      "category": "other",
+      "severity": "low",
+      "reaction": "Ринити мавсимӣ"
+     }
+    },
+    {
+     "section": "condition",
+     "author": "dr.karimova",
+     "created": "2019-05-20",
+     "code": "E11.9",
+     "data": {
+      "name": "Диабети қанд, навъи 2",
+      "status": "active",
+      "chronic": true,
+      "onset": "2019-05-20",
+      "notes": "Таҳти назорати духтури оилавӣ"
+     }
+    },
+    {
+     "section": "condition",
+     "author": "dr.nazarov",
+     "created": "2021-09-08",
+     "code": "I10",
+     "data": {
+      "name": "Гипертензияи артериалӣ, дараҷаи 1",
+      "status": "active",
+      "chronic": true,
+      "onset": "2021-09-08"
+     }
+    },
+    {
+     "section": "condition",
+     "author": "dr.karimova",
+     "created": "2012-07-03",
+     "code": "K35.8",
+     "data": {
+      "name": "Аппендисити шадид",
+      "status": "resolved",
+      "chronic": false,
+      "onset": "2012-07-01",
+      "resolved_on": "2012-07-15"
+     }
+    },
+    {
+     "section": "condition",
+     "author": "dr.karimova",
+     "created": "2025-01-15",
+     "code": "J06.9",
+     "data": {
+      "name": "Сирояти шадиди роҳҳои нафас",
+      "status": "resolved",
+      "chronic": false,
+      "onset": "2025-01-13",
+      "resolved_on": "2025-01-22"
+     }
+    },
+    {
+     "section": "surgery",
+     "author": "dr.karimova",
+     "created": "2012-07-03",
+     "data": {
+      "procedure": "Аппендэктомия (лапароскопӣ)",
+      "date": "2012-07-02",
+      "institution_name": "Беморхонаи шаҳрии №3",
+      "notes": "Бе ориза"
+     }
+    },
+    {
+     "section": "hospitalization",
+     "author": "dr.nazarov",
+     "created": "2021-09-15",
+     "data": {
+      "reason": "Кризи гипертоникӣ",
+      "admitted": "2021-09-08",
+      "discharged": "2021-09-15",
+      "department": "Шӯъбаи кардиология"
+     }
+    },
+    {
+     "section": "medication",
+     "author": "dr.karimova",
+     "created": "2025-11-20",
+     "data": {
+      "name": "Метформин",
+      "dose": "850 мг",
+      "instructions": "1 таблетка 2 маротиба дар як рӯз, ҳангоми хӯрок",
+      "start": "2025-11-20",
+      "end": "2027-05-20",
+      "duration_days": 540,
+      "times": [
+       "08:00",
+       "20:00"
+      ]
+     }
+    },
+    {
+     "section": "medication",
+     "author": "dr.nazarov",
+     "created": "2025-12-01",
+     "data": {
+      "name": "Лизиноприл",
+      "dose": "10 мг",
+      "instructions": "1 таблетка субҳ",
+      "start": "2025-12-01",
+      "end": "",
+      "times": [
+       "07:30"
+      ]
+     }
+    },
+    {
+     "section": "medication",
+     "author": "dr.karimova",
+     "created": "2025-01-15",
+     "data": {
+      "name": "Парасетамол",
+      "dose": "500 мг",
+      "instructions": "Ҳангоми табларза аз 38.5°C, на зиёда аз 4 маротиба дар як рӯз",
+      "start": "2025-01-15",
+      "end": "2025-01-22"
+     }
+    },
+    {
+     "section": "lab_result",
+     "author": "dr.lab",
+     "created": "2026-11-28",
+     "data": {
+      "group": "biochem",
+      "lab_name": "Лабораторияи марказии ташхисӣ",
+      "date": "2026-11-28",
+      "items": [
+       {
+        "name": "HbA1c",
+        "value": "7.1",
+        "unit": "%",
+        "ref_low": 4,
+        "ref_high": 6
+       },
+       {
+        "name": "Глюкоза (дар холӣ)",
+        "value": "7.8",
+        "unit": "ммол/л",
+        "ref_low": 3.9,
+        "ref_high": 6.1
+       },
+       {
+        "name": "Креатинин",
+        "value": "78",
+        "unit": "мкмол/л",
+        "ref_low": 53,
+        "ref_high": 97
+       },
+       {
+        "name": "Холестерини умумӣ",
+        "value": "5.4",
+        "unit": "ммол/л",
+        "ref_low": "",
+        "ref_high": 5.2
+       }
+      ]
+     }
+    },
+    {
+     "section": "lab_result",
+     "author": "dr.lab",
+     "created": "2026-11-28",
+     "data": {
+      "group": "cbc",
+      "lab_name": "Лабораторияи марказии ташхисӣ",
+      "date": "2026-11-28",
+      "items": [
+       {
+        "name": "Гемоглобин",
+        "value": "128",
+        "unit": "г/л",
+        "ref_low": 120,
+        "ref_high": 150
+       },
+       {
+        "name": "Лейкоситҳо",
+        "value": "6.4",
+        "unit": "×10⁹/л",
+        "ref_low": 4,
+        "ref_high": 9
+       },
+       {
+        "name": "Тромбоситҳо",
+        "value": "241",
+        "unit": "×10⁹/л",
+        "ref_low": 150,
+        "ref_high": 400
+       },
+       {
+        "name": "СОЭ",
+        "value": "14",
+        "unit": "мм/соат",
+        "ref_low": 2,
+        "ref_high": 15
+       }
+      ]
+     }
+    },
+    {
+     "section": "lab_result",
+     "author": "dr.lab",
+     "created": "2026-06-10",
+     "data": {
+      "group": "urine",
+      "lab_name": "Лабораторияи марказии ташхисӣ",
+      "date": "2026-06-10",
+      "items": [
+       {
+        "name": "Сафеда",
+        "value": "манфӣ",
+        "unit": "",
+        "ref_low": "",
+        "ref_high": ""
+       },
+       {
+        "name": "Глюкоза",
+        "value": "манфӣ",
+        "unit": "",
+        "ref_low": "",
+        "ref_high": ""
+       },
+       {
+        "name": "Зичии хос",
+        "value": "1.018",
+        "unit": "",
+        "ref_low": 1.01,
+        "ref_high": 1.025
+       }
+      ]
+     }
+    },
+    {
+     "section": "vaccination",
+     "author": "dr.karimova",
+     "created": "2025-10-12",
+     "data": {
+      "vaccine": "Зидди зукоми мавсимӣ (Influenza)",
+      "dose": "1 (мавсими 2025–26)",
+      "date": "2025-10-12",
+      "lot": "FLU-25-0912",
+      "next_due": "2026-10-15"
+     }
+    },
+    {
+     "section": "vaccination",
+     "author": "dr.karimova",
+     "created": "2021-08-03",
+     "data": {
+      "vaccine": "COVID-19",
+      "dose": "2",
+      "date": "2021-08-03",
+      "lot": "CV-21-7781"
+     }
+    },
+    {
+     "section": "vaccination",
+     "author": "dr.karimova",
+     "created": "2020-02-17",
+     "data": {
+      "vaccine": "Зидди кузоз ва дифтерия (АДС-М)",
+      "dose": "бозэмкунӣ",
+      "date": "2020-02-17",
+      "next_due": "2030-02-17"
+     }
+    },
+    {
+     "section": "diagnostic",
+     "author": "dr.nazarov",
+     "created": "2026-09-22",
+     "data": {
+      "modality": "ecg",
+      "date": "2026-09-22",
+      "conclusion": "Ритми синусӣ, 72 зарба/дақ. Аломатҳои гипертрофияи меъдачаи чап. Тағйироти ишемикӣ нест."
+     }
+    },
+    {
+     "section": "diagnostic",
+     "author": "dr.karimova",
+     "created": "2026-03-04",
+     "data": {
+      "modality": "us",
+      "body_site": "Узвҳои ковокии шикам",
+      "date": "2026-03-04",
+      "conclusion": "Ҷигар андозаи муқаррарӣ, гепатози сабук. Талхадон бе санг. Гурдаҳо бе хусусият."
+     }
+    },
+    {
+     "section": "diagnostic",
+     "author": "dr.karimova",
+     "created": "2025-01-16",
+     "data": {
+      "modality": "xray",
+      "body_site": "Қафаси сина",
+      "date": "2025-01-16",
+      "conclusion": "Майдонҳои шуш бе тағйироти инфилтративӣ."
+     }
+    },
+    {
+     "section": "visit",
+     "author": "dr.karimova",
+     "created": "2026-11-30",
+     "code": "E11.9",
+     "data": {
+      "date": "2026-11-30",
+      "reason": "Назорати диабет",
+      "diagnosis": "Диабети қанд, навъи 2, ҷуброншуда",
+      "icd10": "E11.9",
+      "recommendations": "Парҳез, 30 дақ. қадамзанӣ ҳар рӯз, HbA1c баъд аз 3 моҳ",
+      "treatment": "Метформинро идома диҳед"
+     }
+    },
+    {
+     "section": "visit",
+     "author": "dr.nazarov",
+     "created": "2026-09-22",
+     "code": "I10",
+     "data": {
+      "date": "2026-09-22",
+      "reason": "Сардард, баланд шудани фишор",
+      "diagnosis": "Гипертензияи артериалӣ, дараҷаи 1",
+      "icd10": "I10",
+      "recommendations": "Назорати ҳаррӯзаи фишор, намакро кам кунед",
+      "treatment": "Лизиноприл 10 мг"
+     }
+    },
+    {
+     "section": "visit",
+     "author": "dr.karimova",
+     "created": "2025-01-15",
+     "code": "J06.9",
+     "data": {
+      "date": "2025-01-15",
+      "reason": "Табларза, сулфа",
+      "diagnosis": "Сирояти шадиди роҳҳои нафас",
+      "icd10": "J06.9",
+      "recommendations": "Истироҳат, моеъи фаровон",
+      "treatment": "Парасетамол ҳангоми зарурат"
+     }
+    },
+    {
+     "section": "document",
+     "author": "dr.karimova",
+     "created": "2026-11-30",
+     "data": {
+      "title": "Маълумотномаи тиббӣ барои ҷои кор (намуна)",
+      "doc_type": "certificate"
+     }
+    }
+   ],
+   "reminders": [
+    {
+     "kind": "vaccination",
+     "title": "Эмгузаронии зидди зуком",
+     "times": [
+      "09:00"
+     ],
+     "start_date": "2026-10-15"
+    }
+   ],
+   "appointments": [
+    {
+     "institution": "mc5",
+     "preferred_date": "2026-12-18",
+     "preferred_time": "10:30",
+     "reason": "Назорати диабет (HbA1c)",
+     "specialty": "Терапевт",
+     "status": "confirmed",
+     "doctor": "dr.karimova"
+    }
+   ]
+  },
+  {
+   "phone": "+992900000002",
+   "first_name": "Бахтиёр",
+   "last_name": "Шарипов",
+   "patronymic": "Олимович",
+   "birth_date": "1972-11-03",
+   "sex": "male",
+   "identity": "verified",
+   "institution": "khujand",
+   "patient": {
+    "blood_type": "O(I) Rh−",
+    "address": "ш. Хуҷанд, к. Ленин 31",
+    "emergency_contact_name": "Мадина Шарипова",
+    "emergency_contact_phone": "+992900000022"
+   },
+   "records": [
+    {
+     "section": "allergy",
+     "author": "dr.saidov",
+     "created": "2020-01-10",
+     "data": {
+      "substance": "Аспирин (кислотаи атсетилсалитсилӣ)",
+      "category": "drug",
+      "severity": "high",
+      "reaction": "Бронхоспазм"
+     }
+    },
+    {
+     "section": "condition",
+     "author": "dr.saidov",
+     "created": "2018-02-11",
+     "code": "J45.9",
+     "data": {
+      "name": "Астмаи бронхиалӣ",
+      "status": "active",
+      "chronic": true,
+      "onset": "2018-02-11"
+     }
+    },
+    {
+     "section": "condition",
+     "author": "dr.saidov",
+     "created": "2023-04-05",
+     "code": "I25.1",
+     "data": {
+      "name": "Бемории ишемикии дил",
+      "status": "active",
+      "chronic": true,
+      "onset": "2023-04-05"
+     }
+    },
+    {
+     "section": "medication",
+     "author": "dr.saidov",
+     "created": "2026-02-01",
+     "data": {
+      "name": "Салбутамол (ингалятор)",
+      "dose": "100 мкг",
+      "instructions": "1–2 нафас ҳангоми хуруҷ",
+      "start": "2026-02-01",
+      "end": ""
+     }
+    },
+    {
+     "section": "medication",
+     "author": "dr.saidov",
+     "created": "2026-02-01",
+     "data": {
+      "name": "Аторвастатин",
+      "dose": "20 мг",
+      "instructions": "1 таблетка бегоҳ",
+      "start": "2026-02-01",
+      "end": "",
+      "times": [
+       "21:00"
+      ]
+     }
+    },
+    {
+     "section": "vaccination",
+     "author": "dr.saidov",
+     "created": "2025-11-01",
+     "data": {
+      "vaccine": "Зидди зукоми мавсимӣ (Influenza)",
+      "dose": "1",
+      "date": "2025-11-01"
+     }
+    },
+    {
+     "section": "visit",
+     "author": "dr.saidov",
+     "created": "2026-10-04",
+     "code": "J45.9",
+     "data": {
+      "date": "2026-10-04",
+      "reason": "Хуруҷи астма",
+      "diagnosis": "Астмаи бронхиалӣ, хуруҷи миёна",
+      "icd10": "J45.9",
+      "recommendations": "Аз хок ва дуд дурӣ ҷӯед",
+      "treatment": "Салбутамол, ингалятсия"
+     }
+    }
+   ],
+   "reminders": [],
+   "appointments": []
+  },
+  {
+   "phone": "+992900000003",
+   "first_name": "Сабоҳат",
+   "last_name": "Қодирова",
+   "patronymic": "Ҳасановна",
+   "birth_date": "1999-08-25",
+   "sex": "female",
+   "identity": "pending",
+   "institution": "mc5"
+  }
+ ]
+}

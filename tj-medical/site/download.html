@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2a4a">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>TJ MEDICAL — насб кардан</title>
+<style>
+:root{--navy:#0b2a4a;--blue:#1565c0;--bg:#f3f6fa;--ink:#0f1b2d;--muted:#5a6a7e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,#0b2a4a,#1565c0);color:#fff;padding:28px 18px;text-align:center}
+header img{width:96px;height:96px;border-radius:22px;background:#fff}
+header h1{margin:10px 0 4px;font-size:30px;letter-spacing:.03em}
+header p{margin:0;opacity:.92}
+main{max-width:900px;margin:0 auto;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:#fff;border:1px solid #e1e7ef;border-radius:14px;padding:18px}
+.card.hi{border:2px solid var(--blue);box-shadow:0 4px 16px rgba(21,101,192,.18)}
+.card h2{margin:0 0 6px;color:var(--navy);font-size:20px}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:12px;margin:12px 0}
+.btn.navy{background:var(--navy)}
+ol{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.qr{display:block;width:180px;height:180px;margin:10px auto 0;image-rendering:pixelated}
+.small{font-size:13px;color:var(--muted)}
+.note{max-width:900px;margin:0 auto;padding:0 18px 4px}
+.note div{background:#fff7e6;border:1px solid #f2d6a6;color:#6b4000;border-radius:12px;padding:12px 14px;font-size:14px}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="">
+  <h1>TJ MEDICAL</h1>
+  <p>Корти электронии тиббии шаҳрвандони Ҷумҳурии Тоҷикистон</p>
+  <p class="small" style="color:#d6e4f5">Developer &amp; Project Initiator: Лакимов Абдураҳмон</p>
+</header>
+<div class="note"><div style="margin-top:14px">Прототип барои санҷиш: ҳамаи маълумот <b>сохта</b> аст ва танҳо дар ҳамин дастгоҳ нигоҳ дошта мешавад. Маълумоти воқеии тиббиро ворид накунед. Пароли ҳисобҳои намоишӣ: <b>Demo-2026-pass</b>.</div></div>
+<main>
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <a class="btn" href="https://github.com/huquqtjk/huquq/releases/download/tj-medical/TJ-MEDICAL.apk">Боргирии APK</a>
+    <ol>
+      <li>Файли <b>TJ-MEDICAL.apk</b>-ро кушоед.</li>
+      <li>Агар телефон пурсад, «Насб аз манбаъҳои номаълум»-ро иҷозат диҳед.</li>
+      <li>«Насб» → «Кушодан».</li>
+    </ol>
+    <img class="qr" src="qr/qr_android.png" alt="QR барои Android">
+  </section>
+  <section class="card" id="iphone">
+    <h2>iPhone ва iPad</h2>
+    <a class="btn navy" href="./">Кушодани барнома</a>
+    <ol>
+      <li>Ин саҳифаро дар <b>Safari</b> кушоед.</li>
+      <li>«Кушодани барнома» → тугмаи «Мубодила» (квадрат бо тир ⬆︎).</li>
+      <li>«Ба экрани асосӣ» (На экран «Домой») → «Илова».</li>
+      <li>Нишонаи TJ MEDICAL дар экран пайдо мешавад ва бе интернет кор мекунад.</li>
+    </ol>
+    <img class="qr" src="qr/qr_iphone.png" alt="QR барои iPhone">
+  </section>
+  <section class="card" id="pc">
+    <h2>Компютер (Windows, Mac)</h2>
+    <a class="btn navy" href="./">Кушодани барнома</a>
+    <p>Дар Chrome ё Edge нишонаи «Насб»-ро дар сатри суроға пахш кунед: барнома ҳамчун барномаи алоҳида насб мешавад.</p>
+    <a class="btn" href="https://github.com/huquqtjk/huquq/tree/main/tj-medical">Коди манбаъ ва ҳуҷҷатҳо</a>
+  </section>
+</main>
+<footer>TJ MEDICAL · сомонаи расмии давлатӣ нест · версияи 1.0 (прототип)</footer>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var id = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : "pc";
+  var el = document.getElementById(id);
+  if (el) { el.classList.add("hi"); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+backend/secrets/
+backend/test-media/
+# Node
+web/node_modules/
+web/.next/
+web/dist/
+# Flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins*
+# Secrets
+.env
+*.jks
+key.properties
+*.pem
+tests/e2e/screens/

@@ -1,0 +1,149 @@
+# TJ MEDICAL: APK барои Android (версияи намоишӣ), санҷишҳои сервер ва сайт, сохтани барномаи Flutter.
+# APK дар Releases бо tag «tj-medical» нашр мешавад — суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/tj-medical/TJ-MEDICAL.apk
+# Версияи веб (iPhone ва компютер) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/tj-medical/
+name: TJ MEDICAL
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "tj-medical/**"
+      - ".github/workflows/tj-medical.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tj-medical
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK барои Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/tjm.jks"
+            echo "TJM_KEYSTORE_FILE=$RUNNER_TEMP/tjm.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд — APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          TJM_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          TJM_KEY_ALIAS: huquq
+        run: |
+          gradle -p tj-medical/android assembleRelease --no-daemon
+          cp tj-medical/android/app/build/outputs/apk/release/app-release.apk TJ-MEDICAL.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TJ-MEDICAL-apk
+          path: TJ-MEDICAL.apk
+      - name: Нашр дар Releases (tag tj-medical)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="TJ MEDICAL — корти электронии тиббӣ (прототип, маълумоти сохта, бе интернет кор мекунад). Пароли ҳисобҳои намоишӣ: Demo-2026-pass. Developer & Project Initiator: Лакимов Абдураҳмон. Сохтан №${{ github.run_number }}."
+          if gh release view tj-medical >/dev/null 2>&1; then
+            gh release edit tj-medical --title "TJ MEDICAL 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create tj-medical --target "${{ github.sha }}" --title "TJ MEDICAL 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload tj-medical TJ-MEDICAL.apk --clobber
+
+  backend:
+    name: Сервер (Django) — санҷишҳо
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tj-medical/backend
+    env:
+      DJANGO_DEBUG: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: python manage.py makemigrations accounts registry health audit --noinput
+      - run: python manage.py check
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tj-medical-migrations
+          path: tj-medical/backend/apps/*/migrations/0*.py
+
+  web:
+    name: Сайт (Next.js) ва санҷиши браузерӣ
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tj-medical/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: npm run i18n:check
+      - run: npx tsc --noEmit
+      - run: npx next build
+      - run: npm run demo
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Санҷиши пурра дар Chromium (Playwright)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python ../tests/e2e/test_demo.py dist/TJ-MEDICAL-Demo.html ../e2e-screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tj-medical-e2e-screens
+          path: tj-medical/e2e-screens
+
+  flutter:
+    name: Барномаи Flutter (iOS/Android/Windows/macOS) — сохтани санҷишӣ
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: tj-medical/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: python3 tool/setup_platforms.py
+      - run: flutter pub get
+      - run: dart run flutter_launcher_icons
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter build apk --release --dart-define=API_BASE=${{ vars.TJM_API_BASE || 'https://tjmedical.example.tj' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tj-medical-flutter-apk
+          path: tj-medical/mobile/build/app/outputs/flutter-apk/app-release.apk

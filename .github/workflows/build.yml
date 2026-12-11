@@ -33,6 +33,8 @@ jobs:
           if [ -d tj-legal-cases/web ]; then cp -r tj-legal-cases/web _site/tj-legal-cases; fi
           # TAJIK INVENTOR ACADEMY: https://huquqtjk.github.io/huquq/tajik-inventor-academy/
           if [ -d tajik-inventor-academy/web ]; then cp -r tajik-inventor-academy/web _site/tajik-inventor-academy; fi
+          # TJ MEDICAL: https://huquqtjk.github.io/huquq/tj-medical/
+          if [ -d tj-medical/site ]; then cp -r tj-medical/site _site/tj-medical; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

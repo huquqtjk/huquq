@@ -20,3 +20,17 @@
 - Саҳифаи насб (ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/tajik-inventor-academy/download.html
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/tajik-inventor-academy/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/tajik-inventor-academy/Tajik-Inventor-Academy.apk
+
+
+---
+
+## TJ MEDICAL — корти электронии тиббӣ
+
+Барномаи чорум дар папкаи [`tj-medical/`](tj-medical/): низоми миллии рақамии тандурустӣ (прототип) — корти электронии тиббии шаҳрванд, барномаи духтур, панелҳои муассиса, маъмурияти марказӣ ва маъмури система; тоҷикӣ, русӣ, англисӣ; бе интернет кор мекунад. Сервер (Django), сайт (Next.js), барномаи Flutter ва 11 ҳуҷҷат. Developer & Project Initiator: Лакимов Абдураҳмон.
+
+- Саҳифаи насб (ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/tj-medical/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/tj-medical/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/tj-medical/TJ-MEDICAL.apk
+- Плакати QR: [`tj-medical/qr/TJ_MEDICAL_QR_poster.png`](tj-medical/qr/TJ_MEDICAL_QR_poster.png)
+
+Версияи намоишӣ бо маълумоти сохта; пароли ҳисобҳо: `Demo-2026-pass`.
