@@ -31,6 +31,6 @@
 - Саҳифаи насб (ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/tj-medical/download.html
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/tj-medical/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/tj-medical/TJ-MEDICAL.apk
-- Плакати QR: [`tj-medical/qr/TJ_MEDICAL_QR_poster.png`](tj-medical/qr/TJ_MEDICAL_QR_poster.png)
+- Як QR барои ҳамаи дастгоҳҳо: [`tj-medical/qr/TJ_MEDICAL_QR_all_devices.png`](tj-medical/qr/TJ_MEDICAL_QR_all_devices.png)
 
 Версияи намоишӣ бо маълумоти сохта; пароли ҳисобҳо: `Demo-2026-pass`.

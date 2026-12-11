@@ -30,7 +30,7 @@ tj-medical/
 
 ## Насб ба телефон тавассути QR
 
-<img src="qr/TJ_MEDICAL_QR_poster.png" width="420" alt="QR барои насб">
+<img src="qr/TJ_MEDICAL_QR_all_devices.png" width="360" alt="Як QR барои ҳамаи дастгоҳҳо">
 
 - **Саҳифаи насб (ҳамаи дастгоҳҳо):** https://huquqtjk.github.io/huquq/tj-medical/download.html
 - **Android (APK):** https://github.com/huquqtjk/huquq/releases/download/tj-medical/TJ-MEDICAL.apk
