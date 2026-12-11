@@ -83,7 +83,7 @@ class FlowTests(TestCase):
                         format="json")
         self.assertEqual(r.status_code, 200)
         cit = APIClient()
-        login(cit, "+992905554433", "citizen")
+        login(cit, "+992905554433", "citizen", "Strong-pass-2026")
         r = cit.get("/api/v1/me/card")
         self.assertEqual(r.status_code, 403)
         self.assertEqual(r.data["error"], "identity_not_verified")

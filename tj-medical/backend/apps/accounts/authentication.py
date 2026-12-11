@@ -21,14 +21,14 @@ class JWTAuthentication(authentication.BaseAuthentication):
         try:
             payload = decode_access(parts[1])
         except jwt.ExpiredSignatureError:
-            raise exceptions.AuthenticationFailed("token_expired")
+            raise exceptions.AuthenticationFailed("token_expired") from None
         except jwt.InvalidTokenError:
-            raise exceptions.AuthenticationFailed("token_invalid")
+            raise exceptions.AuthenticationFailed("token_invalid") from None
         try:
             user = User.objects.select_related("institution").get(pk=int(payload["sub"]))
             device = Device.objects.get(pk=payload["did"], user=user)
         except (User.DoesNotExist, Device.DoesNotExist, ValueError):
-            raise exceptions.AuthenticationFailed("token_invalid")
+            raise exceptions.AuthenticationFailed("token_invalid") from None
         if not user.is_active or user.role != payload.get("role"):
             raise exceptions.AuthenticationFailed("account_inactive")
         if device.revoked_at is not None:

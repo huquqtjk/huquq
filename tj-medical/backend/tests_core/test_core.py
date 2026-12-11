@@ -56,7 +56,8 @@ def test_field_cipher_and_rotation():
     tok = c1.encrypt("A1234567", aad="patient:5")
     assert tok.startswith("k1:") and "A1234567" not in tok
     assert c1.decrypt(tok, aad="patient:5") == "A1234567"
-    with pytest.raises(Exception):
+    from cryptography.exceptions import InvalidTag
+    with pytest.raises(InvalidTag):
         c1.decrypt(tok, aad="patient:6")  # bound to its row
     c2 = crypto.FieldCipher({"k1": k1, "k2": k2}, "k2")
     assert c2.decrypt(tok, aad="patient:5") == "A1234567"

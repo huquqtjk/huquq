@@ -15,7 +15,7 @@ def env_bool(name, default=False):
 
 
 DEBUG = env_bool("DJANGO_DEBUG", False)
-SECRET_KEY = env("DJANGO_SECRET_KEY") or ("dev-insecure-key-change-me" if DEBUG else None)
+SECRET_KEY = env("DJANGO_SECRET_KEY") or ("dev-insecure-key-change-me-0123456789abcdef" if DEBUG else None)
 if not SECRET_KEY:
     raise RuntimeError("DJANGO_SECRET_KEY must be set when DEBUG is off")
 
@@ -157,6 +157,8 @@ REST_FRAMEWORK = {
 
 # ---- Tokens / MFA ----
 JWT_SIGNING_KEY = env("JWT_SIGNING_KEY") or SECRET_KEY
+if len(JWT_SIGNING_KEY.encode()) < 32 and not DEBUG:
+    raise RuntimeError("JWT signing key must be at least 32 bytes (set JWT_SIGNING_KEY or a longer DJANGO_SECRET_KEY)")
 ACCESS_TOKEN_TTL = timedelta(minutes=int(env("ACCESS_TOKEN_MINUTES", "15")))
 REFRESH_TOKEN_TTL = timedelta(days=int(env("REFRESH_TOKEN_DAYS", "30")))
 STAFF_REFRESH_TOKEN_TTL = timedelta(hours=int(env("STAFF_REFRESH_TOKEN_HOURS", "12")))
