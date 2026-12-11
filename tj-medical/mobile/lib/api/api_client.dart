@@ -59,7 +59,7 @@ class ApiClient {
     if (body != null) req.body = jsonEncode(body);
     try {
       final streamed = await _http.send(req).timeout(AppConfig.timeout);
-      return http.Response.fromStream(streamed);
+      return await http.Response.fromStream(streamed);
     } on SocketException catch (e) {
       throw NetworkException(e);
     } on TimeoutException catch (e) {

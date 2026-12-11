@@ -11,7 +11,8 @@ import { RouteView } from "../src/screens/Router";
 // @ts-ignore - inlined by esbuild as a data: URL
 import logo from "../public/brand/logo-256.png";
 
-assets.logo = logo;
+// esbuild gives a data: URL string; Next's image typings call it StaticImageData.
+assets.logo = logo as unknown as string;
 const api = new MockApi();
 (window as any).tjmApi = api;
 

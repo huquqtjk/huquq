@@ -142,7 +142,13 @@ jobs:
       - run: dart run flutter_launcher_icons
       - run: flutter analyze --no-fatal-infos --no-fatal-warnings
       - run: flutter test
-      - run: flutter build apk --release --dart-define=API_BASE=${{ vars.TJM_API_BASE || 'https://tjmedical.example.tj' }}
+      - name: flutter build apk (такрор то 3 бор, агар Maven Central банд бошад)
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --release --dart-define=API_BASE=${{ vars.TJM_API_BASE || 'https://tjmedical.example.tj' }} && exit 0
+            echo "::warning::Кӯшиши $i нашуд, 45 сония баъд такрор"; sleep 45
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: tj-medical-flutter-apk

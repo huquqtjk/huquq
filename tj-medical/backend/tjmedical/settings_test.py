@@ -15,3 +15,5 @@ SECURE_SSL_REDIRECT = False
 MEDIA_ROOT = BASE_DIR / "test-media"  # noqa: F405
 SIGNING_KEY_PATH = str(BASE_DIR / "test-media" / "signing.pem")  # noqa: F405
 REST_FRAMEWORK = {**REST_FRAMEWORK, "DEFAULT_THROTTLE_RATES": {k: "10000/min" for k in REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]}}  # noqa: F405
+# The Django test runner forces DEBUG off at runtime; tests still need a throwaway signing key.
+SIGNING_KEY_AUTOGEN = True

@@ -39,17 +39,17 @@ class L10n extends ChangeNotifier {
     final d = DateTime.tryParse(iso);
     if (d == null) return iso;
     final l = iso.length <= 10 ? d : d.toLocal();
-    return '${_2(l.day)}.${_2(l.month)}.${l.year}';
+    return '${_pad2(l.day)}.${_pad2(l.month)}.${l.year}';
   }
 
   String dateTime(String? iso) {
     if (iso == null || iso.isEmpty) return '—';
     final d = DateTime.tryParse(iso)?.toLocal();
     if (d == null) return iso;
-    return '${_2(d.day)}.${_2(d.month)}.${d.year} ${_2(d.hour)}:${_2(d.minute)}';
+    return '${_pad2(d.day)}.${_pad2(d.month)}.${d.year} ${_pad2(d.hour)}:${_pad2(d.minute)}';
   }
 
-  static String _2(int n) => n.toString().padLeft(2, '0');
+  static String _pad2(int n) => n.toString().padLeft(2, '0');
 }
 
 String t(String key, [Map<String, Object?> vars = const {}]) => L10n.instance.t(key, vars);

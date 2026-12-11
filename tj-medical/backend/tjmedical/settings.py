@@ -185,6 +185,8 @@ BLIND_INDEX_KEY = env("BLIND_INDEX_KEY", "")
 FILE_MASTER_KEY = env("FILE_MASTER_KEY", "")
 SIGNING_KEY_PATH = env("SIGNING_KEY_PATH", str(BASE_DIR / "secrets" / "signing_ed25519.pem"))
 SIGNING_KEY_ID = env("SIGNING_KEY_ID", "tjm-dev-1")
+# Generate a throwaway signing key when none exists (development only; production must provide one).
+SIGNING_KEY_AUTOGEN = DEBUG
 if not DEBUG and not (FIELD_ENCRYPTION_KEYS and BLIND_INDEX_KEY and FILE_MASTER_KEY):
     raise RuntimeError("Encryption keys (FIELD_ENCRYPTION_KEYS, BLIND_INDEX_KEY, FILE_MASTER_KEY) are required in production")
 

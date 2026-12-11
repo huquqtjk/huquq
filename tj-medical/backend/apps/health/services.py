@@ -26,7 +26,7 @@ def signer() -> signing.RecordSigner:
         if path.exists():
             _signer = signing.RecordSigner.from_pem(path.read_bytes(), settings.SIGNING_KEY_ID)
         else:
-            if not settings.DEBUG:
+            if not getattr(settings, "SIGNING_KEY_AUTOGEN", False):
                 raise RuntimeError(f"signing key missing at {path}")
             path.parent.mkdir(parents=True, exist_ok=True)
             _signer = signing.RecordSigner.generate(settings.SIGNING_KEY_ID)

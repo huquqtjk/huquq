@@ -26,7 +26,8 @@ def login(client: APIClient, username: str, portal: str = "staff", password: str
 class FlowTests(TestCase):
     @classmethod
     def setUpTestData(cls):
-        call_command("seed_demo", verbosity=0)
+        # The Django test runner always runs with DEBUG off, so the guard needs --force here.
+        call_command("seed_demo", force=True, verbosity=0)
 
     def setUp(self):
         self.c = APIClient()
