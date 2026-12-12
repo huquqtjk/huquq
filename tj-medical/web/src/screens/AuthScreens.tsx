@@ -7,7 +7,7 @@ import { Badge, Button, ErrorBox, Field, Spinner, Tabs, toast, useAction } from 
 import { useI18n } from "../lib/i18n";
 import { Link, useNav } from "../lib/nav";
 import { setOfflineEnabled } from "../lib/offline";
-import { rememberNext, takeNext, useSession } from "../lib/session";
+import { rememberNext, takeDemoPrefill, takeNext, useSession } from "../lib/session";
 import type { Emergency, Institution, LoginStep } from "../lib/types";
 
 function deviceName(): string {
@@ -54,6 +54,11 @@ export function LoginPage() {
   const [step, setStep] = useState<LoginStep | null>(null);
   const act = useAction();
   useEffect(() => { if (user) go(homeFor(user.role), { replace: true }); }, [user]); // eslint-disable-line
+  useEffect(() => {
+    if (api.mode !== "mock") return;
+    const p = takeDemoPrefill();
+    if (p) { setPortal(p.portal); setUsername(p.username); setPassword(p.password || ""); }
+  }, []); // eslint-disable-line
   const demo = api.mode === "mock" ? (api as any).demoAccounts() : null;
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

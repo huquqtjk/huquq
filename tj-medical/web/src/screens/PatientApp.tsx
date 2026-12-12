@@ -7,7 +7,7 @@ import { Badge, Button, Empty, ErrorBox, Field, Modal, printPage, saveBlob, Spin
 import { useI18n } from "../lib/i18n";
 import { Link, match, useNav } from "../lib/nav";
 import { enqueue, flush, opId } from "../lib/offline";
-import { useCached, useSession } from "../lib/session";
+import { setDemoPrefill, useCached, useSession } from "../lib/session";
 import type { AccessLogEntry, AccessRequest, Appointment, Card, DoctorBrief, Emergency, Grant, Institution, Reminder, Section } from "../lib/types";
 import { SECTIONS } from "../lib/types";
 import { NotificationsPage, SettingsPage } from "./Common";
@@ -58,7 +58,16 @@ export function PatientApp() {
 
 function IdentityPending() {
   const { t } = useI18n();
-  const { user } = useSession();
+  const { user, api, logout } = useSession();
+  const { go } = useNav();
+  const demo = api.mode === "mock" && user?.identity_status === "pending" ? (api as any).demoAccounts() : null;
+  const registrars = demo ? demo.staff.filter((s: any) => s.role === "institution_admin") : [];
+  const registrar = registrars.find((s: any) => s.institution_id === user?.institution?.id) || registrars[0];
+  const asRegistrar = async () => {
+    setDemoPrefill({ portal: "staff", username: registrar.username, password: demo.password });
+    await logout();
+    go("/login", { replace: true });
+  };
   return (
     <div className="card stack" style={{ maxWidth: 680 }}>
       <div className="alert info"><Icon name="shield" /><div><b>{t("p.identity.title")}</b><div>{t(`p.identity.${user?.identity_status || "pending"}`)}</div></div></div>
@@ -67,6 +76,13 @@ function IdentityPending() {
       </ol>
       {user?.institution && <p className="small"><Icon name="building" size={16} /> {user.institution.name}</p>}
       <Link className="btn secondary" to="/services">{t("p.identity.find")}</Link>
+      {registrar && (
+        <div className="card flat stack" data-testid="demo-verify">
+          <b>{t("demo.verify_title")}</b>
+          <p className="small" style={{ margin: 0 }}>{t("demo.verify_text", { u: registrar.username, pw: demo.password })}</p>
+          <Button icon="shield" block onClick={asRegistrar}>{t("demo.verify_btn")}</Button>
+        </div>
+      )}
     </div>
   );
 }

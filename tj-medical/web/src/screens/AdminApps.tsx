@@ -6,7 +6,7 @@ import { formatCard } from "../components/Medical";
 import { Badge, Button, Empty, ErrorBox, Field, Modal, Spinner, toast, useAction } from "../components/ui";
 import { useI18n } from "../lib/i18n";
 import { useNav } from "../lib/nav";
-import { useSession } from "../lib/session";
+import { setDemoPrefill, useSession } from "../lib/session";
 import type { Appointment, AuditRow, EmergencyReview, IdentityItem, InstDoctor, InstOverview, Institution, NatDoctor, NationalStats, SecurityAlert, SecurityOverview, StaffUser, SystemHealth } from "../lib/types";
 import { NotificationsPage, SettingsPage } from "./Common";
 
@@ -85,7 +85,8 @@ function InstOverviewPage() {
 }
 
 function IdentityDesk() {
-  const { api } = useSession();
+  const { api, logout } = useSession();
+  const { go } = useNav();
   const { t, date, dateTime } = useI18n();
   const q = useLoad<IdentityItem[]>(() => api.identityQueue());
   const [pick, setPick] = useState<IdentityItem | null>(null);
@@ -104,7 +105,8 @@ function IdentityDesk() {
       {pick && (
         <Modal title={t("i.verify_title")} onClose={() => setPick(null)}>
           {done ? (
-            <div className="stack center"><div className="alert ok"><Icon name="check" />{t("i.verified_ok")}</div><div className="mono" style={{ fontSize: "1.2rem" }}>{formatCard(done)}</div><Button onClick={() => { setPick(null); q.reload(); }}>{t("common.done")}</Button></div>
+            <div className="stack center"><div className="alert ok"><Icon name="check" />{t("i.verified_ok")}</div><div className="mono" style={{ fontSize: "1.2rem" }}>{formatCard(done)}</div><Button onClick={() => { setPick(null); q.reload(); }}>{t("common.done")}</Button>
+              {api.mode === "mock" && <Button variant="secondary" icon="user" onClick={async () => { setDemoPrefill({ portal: "citizen", username: pick.phone }); await logout(); go("/login", { replace: true }); }}>{t("demo.back_citizen")}</Button>}</div>
           ) : (
             <div className="stack">
               <div className="alert info"><Icon name="user" /><div><b>{pick.name}</b><div className="small">{date(pick.birth_date)} · {pick.phone}</div></div></div>

@@ -18,6 +18,16 @@ const Ctx = createContext<Session | null>(null);
 const LAST = "tjm.lastUser";
 const NEXT = "tjm.next";
 
+const PREFILL = "tjm.demo.prefill";
+
+/** Demo only: fill the sign-in form once (e.g. switch to the registrar, then back to the citizen). */
+export function setDemoPrefill(p: { portal: "citizen" | "staff"; username: string; password?: string }) {
+  try { sessionStorage.setItem(PREFILL, JSON.stringify(p)); } catch { /* storage unavailable */ }
+}
+export function takeDemoPrefill(): { portal: "citizen" | "staff"; username: string; password?: string } | null {
+  try { const raw = sessionStorage.getItem(PREFILL); sessionStorage.removeItem(PREFILL); return raw ? JSON.parse(raw) : null; } catch { return null; }
+}
+
 /** Remember where to return after sign-in. uid 0 = any user (e.g. a scanned QR link). */
 export function rememberNext(path: string, anyUser = false) {
   try {

@@ -341,6 +341,51 @@
    "institution": "mc5"
   },
   {
+   "username": "registrar.cardio",
+   "role": "institution_admin",
+   "first_name": "Мадина",
+   "last_name": "Юсупова",
+   "patronymic": "Ҳасановна",
+   "phone": "+992900009004",
+   "institution": "cardio"
+  },
+  {
+   "username": "registrar.khujand",
+   "role": "institution_admin",
+   "first_name": "Дилшод",
+   "last_name": "Ҳакимов",
+   "patronymic": "Убайдуллоевич",
+   "phone": "+992900009005",
+   "institution": "khujand"
+  },
+  {
+   "username": "registrar.bokhtar",
+   "role": "institution_admin",
+   "first_name": "Гулрухсор",
+   "last_name": "Сафарова",
+   "patronymic": "Валиевна",
+   "phone": "+992900009006",
+   "institution": "bokhtar"
+  },
+  {
+   "username": "registrar.lab",
+   "role": "institution_admin",
+   "first_name": "Парвиз",
+   "last_name": "Олимов",
+   "patronymic": "Ҷамшедович",
+   "phone": "+992900009007",
+   "institution": "lab"
+  },
+  {
+   "username": "registrar.khorog",
+   "role": "institution_admin",
+   "first_name": "Шаҳзода",
+   "last_name": "Мамадназарова",
+   "patronymic": "Давлатовна",
+   "phone": "+992900009008",
+   "institution": "khorog"
+  },
+  {
    "username": "dr.karimova",
    "role": "doctor",
    "first_name": "Малика",

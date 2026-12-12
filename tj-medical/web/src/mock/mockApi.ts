@@ -95,7 +95,20 @@ export class MockApi implements Api {
     let db: DB | null = null;
     try { const raw = localStorage.getItem(KEY); if (raw) db = JSON.parse(raw); } catch { db = null; }
     this.db = db || this.seed();
+    if (db) this.addMissingStaff();
     this.save();
+  }
+
+  /** Older saved demo databases get the staff accounts added to the demo data later (e.g. a registrar per institution). */
+  private addMissingStaff() {
+    for (const s of (demo as any).staff) {
+      if (this.db.users.some((u) => u.username === s.username)) continue;
+      const inst = s.institution ? this.db.institutions.find((i) => i.key === s.institution) : null;
+      this.db.users.push({ id: this.id(), email: "", patronymic: s.patronymic || "", language: "tj", is_active: true,
+        phone_verified: true, identity_status: "none", pw: pwHash(PW), failed: 0, locked_until: null, last_login: null,
+        date_joined: nowIso(), mfa_method: "sms", username: s.username, role: s.role, phone: s.phone,
+        first_name: s.first_name, last_name: s.last_name, institution_id: inst ? inst.id : null });
+    }
   }
 
   setSimulatedOffline(on: boolean) {
@@ -1167,6 +1180,6 @@ export class MockApi implements Api {
   /** Demo helper for the login page. */
   demoAccounts() {
     return { password: PW, citizens: this.db.users.filter((u) => u.role === "citizen").map((u) => ({ username: u.username, name: this.fullName(u), status: u.identity_status })),
-      staff: this.db.users.filter((u) => u.role !== "citizen").map((u) => ({ username: u.username, name: this.fullName(u), role: u.role })) };
+      staff: this.db.users.filter((u) => u.role !== "citizen").map((u) => ({ username: u.username, name: this.fullName(u), role: u.role, institution_id: u.institution_id || null })) };
   }
 }
