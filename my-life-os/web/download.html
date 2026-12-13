@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070D22">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>MY LIFE OS — насб / установка</title>
+<style>
+:root{--bg:#070d22;--card:#0e1838;--line:rgba(130,160,255,.18);--ink:#eef2ff;--mut:#9aa7cc;--blue:#4c7dff;--violet:#5b5ff6;--gold:#e9b949;--green:#2ecc71}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#0c1638;border-bottom:1px solid var(--line);padding:28px 18px 22px;text-align:center}
+header img{width:132px;height:132px;border-radius:28px;box-shadow:0 0 34px rgba(91,95,246,.45)}
+h1{margin:12px 0 2px;font-size:30px;letter-spacing:.02em}h1 i{font-style:normal;color:var(--gold)}
+header p{margin:2px 0;color:#c9d3f5}.lock{display:inline-block;margin-top:10px;padding:6px 12px;border-radius:20px;background:rgba(46,204,113,.14);color:#9df0bf;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card.hi{border:2px solid var(--violet);box-shadow:0 0 26px rgba(91,95,246,.35)}
+h2{margin:0 0 4px;font-size:21px}.ru{color:var(--mut);font-size:14px}
+.btn{display:block;text-align:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;margin:12px 0}
+.btn.v{background:var(--violet)}
+ol{padding-left:20px;margin:8px 0}li{margin:5px 0}
+.qr{display:block;width:200px;height:200px;margin:12px auto 0;background:#fff;padding:8px;border-radius:14px}
+.note{max-width:960px;margin:0 auto 20px;padding:0 18px;color:var(--mut);font-size:14px}
+.note b{color:var(--ink)}a{color:#8fb0ff}
+footer{text-align:center;padding:18px;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/logo-512.png" alt="MY LIFE OS">
+  <h1>MY LIFE <i>OS</i></h1>
+  <p>Системаи идоракунии ҳаёти ман</p>
+  <p class="ru">Система управления моей жизнью</p>
+  <span class="lock">🔒 Ҳамаи маълумот танҳо дар телефони шумо · Все данные только на вашем телефоне</span>
+</header>
+<main>
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <a class="btn v" href="https://github.com/huquqtjk/huquq/releases/download/my-life-os/MyLifeOS.apk">Боргирии APK · Скачать APK</a>
+    <ol>
+      <li>Файли <b>MyLifeOS.apk</b>-ро кушоед. <span class="ru">Откройте файл.</span></li>
+      <li>Агар телефон пурсад, «Насб аз манбаъҳои номаълум»-ро иҷозат диҳед. <span class="ru">Разрешите установку из неизвестных источников.</span></li>
+      <li>«Насб» → «Кушодан». Огоҳиҳоро иҷозат диҳед — ёдраскуниҳо ҳатто вақте ки барнома пӯшида аст меоянд. <span class="ru">Разрешите уведомления — напоминания приходят даже при закрытом приложении.</span></li>
+    </ol>
+    <p class="ru">Роҳи дигар · Другой способ: <a href="./">барномаи веб</a> → менюи Chrome → «Насб кардани барнома / Установить приложение».</p>
+  </section>
+  <section class="card" id="iphone">
+    <h2>iPhone ва iPad</h2>
+    <a class="btn" href="./">Кушодани барнома · Открыть приложение</a>
+    <ol>
+      <li>Ин саҳифаро дар <b>Safari</b> кушоед. <span class="ru">Откройте в Safari.</span></li>
+      <li>«Кушодани барнома» → тугмаи «Поделиться» (квадрат бо тир). <span class="ru">Нажмите «Поделиться».</span></li>
+      <li>«На экран „Домой“» → «Добавить».</li>
+      <li>Барномаро аз экрани асосӣ кушоед ва маълумотро <b>дар он</b> ворид кунед — пас аз як бор кушодан бе интернет кор мекунад. <span class="ru">Открывайте с экрана «Домой» и вводите данные там — после первого запуска работает без интернета.</span></li>
+    </ol>
+  </section>
+  <section class="card" id="pc">
+    <h2>Компютер · Компьютер</h2>
+    <a class="btn" href="./">Кушодани барнома · Открыть</a>
+    <p>Дар Chrome ё Edge нишонаи «Насб»-ро дар сатри суроға пахш кунед. <span class="ru">В Chrome или Edge нажмите значок «Установить» в адресной строке.</span></p>
+    <img class="qr" src="qr/qr_download.png" alt="QR — Android ва iPhone">
+  </section>
+</main>
+<div class="note">
+  <p><b>Маълумот куҷо нигоҳ дошта мешавад?</b> Танҳо дар худи телефон (IndexedDB), ба интернет фиристода намешавад. Агар барномаро нест кунед ё телефонро иваз кунед, маълумот бо он меравад — дар <i>Танзимот → Маълумот</i> мунтазам «Нусхаи эҳтиётӣ (JSON)» гиред ва дар телефони нав «Барқарор кардан»-ро пахш кунед.</p>
+  <p class="ru"><b>Где хранятся данные?</b> Только на самом телефоне, в интернет не отправляются. При удалении приложения или смене телефона данные пропадут — регулярно делайте «Резервную копию (JSON)» в <i>Настройки → Данные</i> и восстанавливайте её на новом телефоне.</p>
+</div>
+<footer>Нақша · Молия (сомонӣ) · Хӯрок · Саломатӣ · Машқ · Ҳисобот · AI — тоҷикӣ ва русӣ</footer>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var id = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : "pc";
+  var el = document.getElementById(id);
+  if (el) { el.classList.add("hi"); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+})();
+</script>
+</body>
+</html>

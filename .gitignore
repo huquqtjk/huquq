@@ -26,3 +26,13 @@ tj-medical/android/app/build/
 tj-medical/android/app/src/main/assets/www/
 tj-medical/android/local.properties
 tj-medical/e2e-screens/
+
+# MY LIFE OS — файлҳои сохташуда
+my-life-os/android/.gradle/
+my-life-os/android/build/
+my-life-os/android/app/build/
+my-life-os/android/app/src/main/assets/www/
+my-life-os/android/local.properties
+my-life-os/web/vendor/
+my-life-os/server/.env
+my-life-os/server/backups/*.sql.gz

@@ -1,0 +1,92 @@
+# MY LIFE OS: санҷиши код ва сохтани APK барои Android.
+# APK дар Releases бо tag «my-life-os» нашр мешавад — суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/my-life-os/MyLifeOS.apk
+# Версияи веб (iPhone, Android, компютер) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/my-life-os/
+name: MY LIFE OS
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "my-life-os/**"
+      - ".github/workflows/my-life-os.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: my-life-os
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Санҷиши барнома
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: web/index.html аз манбаъҳо сохта шудааст
+        run: |
+          cp my-life-os/web/index.html /tmp/index.before.html
+          python3 my-life-os/src/build.py
+          cmp my-life-os/web/index.html /tmp/index.before.html || { echo "::error::web/index.html бо src мувофиқ нест — python3 my-life-os/src/build.py-ро иҷро кунед"; exit 1; }
+      - name: Синтаксиси JavaScript
+        run: |
+          node -e "const h=require('fs').readFileSync('my-life-os/web/index.html','utf8');const m=h.match(/<script>\{([\s\S]*?)\}<\/script>/);new Function(m[1]);console.log('JS ok')"
+          node --check my-life-os/web/sw.js
+      - name: Синтаксиси Python (сервер)
+        run: python3 -m py_compile $(find my-life-os/server -name "*.py")
+
+  apk:
+    name: APK барои Android
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Шрифтҳо ва китобхонаҳо барои кор бе интернет
+        run: python3 my-life-os/tools/vendor.py
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/mlo.jks"
+            echo "MLO_KEYSTORE_FILE=$RUNNER_TEMP/mlo.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд — APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          MLO_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          MLO_KEY_ALIAS: huquq
+        run: |
+          gradle -p my-life-os/android assembleRelease --no-daemon
+          cp my-life-os/android/app/build/outputs/apk/release/app-release.apk MyLifeOS.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyLifeOS-apk
+          path: MyLifeOS.apk
+      - name: Нашр дар Releases (tag my-life-os)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="MY LIFE OS — системаи идоракунии ҳаёти ман: нақша, молия (сомонӣ), хӯрок, саломатӣ, машқ, ҳисобот. Тоҷикӣ ва русӣ. Ҳамаи маълумот танҳо дар телефони шумо. Сохтан №${{ github.run_number }}."
+          if gh release view my-life-os >/dev/null 2>&1; then
+            gh release edit my-life-os --title "MY LIFE OS 1.1.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create my-life-os --target "${{ github.sha }}" --title "MY LIFE OS 1.1.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload my-life-os MyLifeOS.apk --clobber

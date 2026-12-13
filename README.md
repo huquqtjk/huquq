@@ -34,3 +34,14 @@
 - Як QR барои ҳамаи дастгоҳҳо: [`tj-medical/qr/TJ_MEDICAL_QR_all_devices.png`](tj-medical/qr/TJ_MEDICAL_QR_all_devices.png)
 
 Версияи намоишӣ бо маълумоти сохта; пароли ҳисобҳо: `Demo-2026-pass`.
+
+---
+
+## MY LIFE OS — системаи идоракунии ҳаёти ман
+
+Барномаи панҷум дар папкаи [`my-life-os/`](my-life-os/): нақшаи моҳона → ҳафтаина → ҳаррӯза → ҳарсоата, муҳосиби шахсӣ (сомонӣ), харид, хӯрок, саломатӣ, машқ, ҳисоботҳо (PDF, Excel) ва ёрдамчии AI. Тоҷикӣ ва русӣ. Ҳамаи маълумот танҳо дар телефони корбар нигоҳ дошта мешавад.
+
+- Саҳифаи насб (як QR барои Android ва iPhone): https://huquqtjk.github.io/huquq/my-life-os/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/my-life-os/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/my-life-os/MyLifeOS.apk
+

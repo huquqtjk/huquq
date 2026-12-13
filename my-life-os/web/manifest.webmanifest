@@ -1,0 +1,16 @@
+{
+  "name": "MY LIFE OS",
+  "short_name": "MY LIFE OS",
+  "description": "Системаи идоракунии ҳаёти ман — Система управления моей жизнью",
+  "lang": "tg",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070d22",
+  "theme_color": "#070d22",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

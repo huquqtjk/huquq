@@ -35,6 +35,8 @@ jobs:
           if [ -d tajik-inventor-academy/web ]; then cp -r tajik-inventor-academy/web _site/tajik-inventor-academy; fi
           # TJ MEDICAL: https://huquqtjk.github.io/huquq/tj-medical/
           if [ -d tj-medical/site ]; then cp -r tj-medical/site _site/tj-medical; fi
+          # MY LIFE OS: https://huquqtjk.github.io/huquq/my-life-os/
+          if [ -d my-life-os/web ]; then python3 my-life-os/tools/vendor.py || true; cp -r my-life-os/web _site/my-life-os; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
