@@ -29,7 +29,7 @@ class FacultyViewSet(BaseViewSet):
             "pages": FacultyPageSerializer(f.pages.filter(is_published=True), many=True).data,
             "leadership": LeadershipPositionSerializer(f.positions.all(), many=True).data,
             "departments": DepartmentSerializer(
-                f.departments.annotate(teacher_count=Count("teachers")), many=True).data,
+                f.departments.annotate(teacher_count=Count("teachers")).order_by("order", "name"), many=True).data,
             "specialties": SpecialtySerializer(f.specialties.all(), many=True).data,
         })
 
@@ -53,7 +53,8 @@ class DepartmentViewSet(BaseViewSet):
     lookup_field = "slug"
 
     def get_queryset(self):
-        qs = Department.objects.select_related("head").annotate(teacher_count=Count("teachers"))
+        # Meta.ordering дар дархостҳои GROUP BY истифода намешавад — тартиб ошкоро дода мешавад
+        qs = Department.objects.select_related("head").annotate(teacher_count=Count("teachers")).order_by("order", "name")
         return qs
 
     def get_serializer_class(self):

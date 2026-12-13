@@ -149,6 +149,8 @@ UPLOAD_LIMITS_MB = {
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 REST_FRAMEWORK = {
+    # «?format=docx|pdf» параметри содироти ҳуҷҷатҳо ва билетҳост, на интихоби renderer-и DRF
+    "URL_FORMAT_OVERRIDE": None,
     "DEFAULT_AUTHENTICATION_CLASSES": ("rest_framework_simplejwt.authentication.JWTAuthentication",),
     "DEFAULT_PERMISSION_CLASSES": ("apps.core.permissions.RolePermission",),
     "DEFAULT_FILTER_BACKENDS": (
