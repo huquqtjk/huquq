@@ -1,0 +1,108 @@
+# TJ LAW UNIVERSITY — Docker Compose
+#   cp .env.example .env   # қиматҳоро пур кунед
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [internal]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      MEDIA_ROOT: /app/media
+      USE_X_ACCEL_REDIRECT: "1"
+    volumes:
+      - media:/app/media
+      - static:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/health/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ""
+    restart: unless-stopped
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+    depends_on: [backend]
+    networks: [internal]
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/proxy_params_tj:/etc/nginx/proxy_params_tj:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+      - media:/srv/media:ro
+      - static:/srv/static:ro
+    depends_on: [backend, frontend]
+    networks: [internal]
+
+  # Нусхаи эҳтиётии ҳаррӯзаи пойгоҳи додаҳо ва файлҳо (нигоҳдорӣ — BACKUP_KEEP_DAYS рӯз)
+  backup:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - ./backups:/backups
+      - media:/srv/media:ro
+      - ./scripts/backup.sh:/usr/local/bin/backup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /usr/local/bin/backup.sh; sleep 86400; done"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [internal]
+
+  # Корҳои давравӣ: супоридани кӯшишҳои вақташон гузашта ва огоҳиномаҳо
+  scheduler:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      AUTO_MAKEMIGRATIONS: "0"
+    volumes:
+      - media:/app/media
+    entrypoint: ["/bin/sh", "-c", "while true; do python manage.py maintenance --expire-attempts; python manage.py maintenance --remind; sleep 600; done"]
+    depends_on: [backend]
+    networks: [internal]
+
+volumes:
+  pgdata:
+  media:
+  static:
+
+networks:
+  internal:

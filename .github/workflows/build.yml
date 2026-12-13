@@ -37,6 +37,8 @@ jobs:
           if [ -d tj-medical/site ]; then cp -r tj-medical/site _site/tj-medical; fi
           # MY LIFE OS: https://huquqtjk.github.io/huquq/my-life-os/
           if [ -d my-life-os/web ]; then python3 my-life-os/tools/vendor.py || true; cp -r my-life-os/web _site/my-life-os; fi
+          # TJ LAW UNIVERSITY: https://huquqtjk.github.io/huquq/tj-law-university/
+          if [ -d tj-law-university/site ]; then cp -r tj-law-university/site _site/tj-law-university; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

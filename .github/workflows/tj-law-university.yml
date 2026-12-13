@@ -1,0 +1,126 @@
+# TJ LAW UNIVERSITY — Факултети электронии ҳуқуқшиносӣ (папкаи tj-law-university/).
+# APK дар Releases бо tag «tj-law-university» нашр мешавад — суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/tj-law-university/TJ-LAW.apk
+# Версияи веб (iPhone, Android, компютер) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/tj-law-university/  (саҳифаи насб: download.html)
+name: TJ LAW UNIVERSITY
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "tj-law-university/**"
+      - ".github/workflows/tj-law-university.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tj-law-university
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK барои Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/tjl.jks"
+            echo "TJL_KEYSTORE_FILE=$RUNNER_TEMP/tjl.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд — APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          TJL_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          TJL_KEY_ALIAS: huquq
+        run: |
+          gradle -p tj-law-university/android assembleRelease --no-daemon
+          cp tj-law-university/android/app/build/outputs/apk/release/app-release.apk TJ-LAW.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TJ-LAW-apk
+          path: TJ-LAW.apk
+      - name: Нашр дар Releases (tag tj-law-university)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="TJ LAW UNIVERSITY — Факултети электронии ҳуқуқшиносӣ (ДМТ). Ҷадвали расмии нимсолаи 1-уми 2026–2027, кафедраҳо, қонунгузорӣ, забонҳо, масъалаҳо — бе интернет. Профил танҳо дар телефон. Сохтан №${{ github.run_number }}."
+          if gh release view tj-law-university >/dev/null 2>&1; then
+            gh release edit tj-law-university --title "TJ LAW 1.1.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create tj-law-university --target "${{ github.sha }}" --title "TJ LAW 1.1.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload tj-law-university TJ-LAW.apk --clobber
+
+  backend:
+    name: Сервер (Django + PostgreSQL) — санҷишҳо
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: tjlaw
+          POSTGRES_USER: tjlaw
+          POSTGRES_PASSWORD: tjlaw
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tjlaw" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_DB: tjlaw
+      POSTGRES_USER: tjlaw
+      POSTGRES_PASSWORD: tjlaw
+      POSTGRES_HOST: localhost
+      DJANGO_SECRET_KEY: ci-secret
+    defaults:
+      run:
+        working-directory: tj-law-university/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check --select F,E9 .
+      - run: python manage.py makemigrations core accounts faculty academics library legislation practice languages assessments research_career ai --settings=config.settings_test
+      - run: python manage.py migrate --settings=config.settings_test
+      - run: python manage.py seed_initial_data --settings=config.settings_test
+      - run: python -m pytest -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tj-law-migrations
+          path: tj-law-university/backend/apps/*/migrations/0*.py
+
+  web:
+    name: Сайт (Next.js) ва версияи мустақил
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tj-law-university/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npx next build
+      - name: Версияи мустақил аз манбаъ сохта мешавад
+        run: npm run standalone

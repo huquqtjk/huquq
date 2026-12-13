@@ -1,0 +1,23 @@
+{
+  "name": "TJ LAW UNIVERSITY — Факултети электронии ҳуқуқшиносӣ",
+  "short_name": "TJ LAW",
+  "description": "Платформаи таълимии Факултети ҳуқуқшиносии Донишгоҳи миллии Тоҷикистон",
+  "lang": "tg",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101C2C",
+  "theme_color": "#101C2C",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Ҷадвали дарсҳо", "url": "/schedule", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Китобхона", "url": "/library", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Қонунгузорӣ", "url": "/legislation", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

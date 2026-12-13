@@ -1,0 +1,10574 @@
+{
+ "meta": {
+  "source": "ҶАДВАЛИ МАШҒУЛИЯТҲОИ ДАРСӢ, ДМТ, факултети ҳуқуқшиносӣ, шуъбаи рӯзона",
+  "academic_year": "2026-2027",
+  "semester": 1,
+  "approved_by": "Муовини аввал, муовини ректор оид ба таълим Раҷабзода Ф.К.",
+  "dean": "Раҳмонзода М.Ҷ.",
+  "head_of_education": "Шарифзода И.М.",
+  "specialty_code": "1-24010200",
+  "shifts": {
+   "1": "Бастаи 1-ум (курсҳои 2 ва 4), 8:00–12:50",
+   "2": "Бастаи 2-юм (курсҳои 1 ва 3), 13:00–18:50"
+  }
+ },
+ "notes": [
+  {
+   "courses": [
+    3
+   ],
+   "day": "saturday",
+   "text": "Тайёрии ҳарбӣ (ҳамаи гурӯҳҳои курси 3)"
+  },
+  {
+   "courses": [
+    4
+   ],
+   "day": "thursday",
+   "text": "Тайёрии ҳарбӣ (ҳамаи гурӯҳҳои курси 4)"
+  },
+  {
+   "courses": [
+    1
+   ],
+   "day": "tuesday",
+   "text": "Дарсҳои тарбияи ҷисмонӣ рӯзҳои сешанбе аз соати 10:00 то 12:50"
+  }
+ ],
+ "groups": [
+  {
+   "code": "1-АБВ",
+   "course": 1,
+   "letters": "АБВ",
+   "language": "tg",
+   "shift": 2
+  },
+  {
+   "code": "1-ГДЕ",
+   "course": 1,
+   "letters": "ГДЕ",
+   "language": "tg",
+   "shift": 2
+  },
+  {
+   "code": "1-РУС",
+   "course": 1,
+   "letters": "РУС",
+   "language": "ru",
+   "shift": 2
+  },
+  {
+   "code": "2-ЁЖЗ",
+   "course": 2,
+   "letters": "ЁЖЗ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "2-АБВ",
+   "course": 2,
+   "letters": "АБВ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "2-ГДЕ",
+   "course": 2,
+   "letters": "ГДЕ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "2-РУС",
+   "course": 2,
+   "letters": "РУС",
+   "language": "ru",
+   "shift": 1
+  },
+  {
+   "code": "3-ЁЖЗ",
+   "course": 3,
+   "letters": "ЁЖЗ",
+   "language": "tg",
+   "shift": 2
+  },
+  {
+   "code": "3-АБВ",
+   "course": 3,
+   "letters": "АБВ",
+   "language": "tg",
+   "shift": 2
+  },
+  {
+   "code": "3-ГДЕ",
+   "course": 3,
+   "letters": "ГДЕ",
+   "language": "tg",
+   "shift": 2
+  },
+  {
+   "code": "3-КЛМ",
+   "course": 3,
+   "letters": "КЛМ",
+   "language": "tg",
+   "shift": 2
+  },
+  {
+   "code": "3-РУС",
+   "course": 3,
+   "letters": "РУС",
+   "language": "ru",
+   "shift": 2
+  },
+  {
+   "code": "4-ЁЖЗ",
+   "course": 4,
+   "letters": "ЁЖЗ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "4-АБВ",
+   "course": 4,
+   "letters": "АБВ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "4-ГДЕ",
+   "course": 4,
+   "letters": "ГДЕ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "4-КЛМ",
+   "course": 4,
+   "letters": "КЛМ",
+   "language": "tg",
+   "shift": 1
+  },
+  {
+   "code": "4-РУС",
+   "course": 4,
+   "letters": "РУС",
+   "language": "ru",
+   "shift": 1
+  }
+ ],
+ "rooms": [
+  "F-1",
+  "F-10",
+  "F-11",
+  "F-2",
+  "F-3",
+  "F-7",
+  "F-8",
+  "F-9",
+  "S-1",
+  "S-10",
+  "S-11",
+  "S-2",
+  "S-3",
+  "S-4",
+  "S-6",
+  "S-7",
+  "S-8",
+  "S-9"
+ ],
+ "subjects": [
+  {
+   "name_tg": "Диншиносӣ",
+   "name_ru": "Религиоведение",
+   "name_en": "Religious Studies",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Забони русӣ",
+   "name_ru": "Русский язык",
+   "name_en": "Russian Language",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Забони тоҷикӣ",
+   "name_ru": "Таджикский язык",
+   "name_en": "Tajik Language",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Забони хориҷӣ",
+   "name_ru": "Иностранный язык",
+   "name_en": "Foreign Language",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Мақомоти ҳифзи ҳуқуқ",
+   "name_ru": "Правоохранительные органы",
+   "name_en": "Law Enforcement Bodies",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Назарияи давлат ва ҳуқуқ",
+   "name_ru": "Теория государства и права",
+   "name_en": "Theory of State and Law",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Экология",
+   "name_ru": "Экология",
+   "name_en": "Ecology",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи римӣ",
+   "name_ru": "Римское право",
+   "name_en": "Roman Law",
+   "courses": [
+    1
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Криминология",
+   "name_ru": "Криминология",
+   "name_en": "Criminology",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Мантиқ",
+   "name_ru": "Логика",
+   "name_en": "Logic",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Назарияи иқтисодӣ",
+   "name_ru": "Экономическая теория",
+   "name_en": "Economic Theory",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Фалсафа",
+   "name_ru": "Философия",
+   "name_en": "Philosophy",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Этика ва эстетика",
+   "name_ru": "Этика и эстетика",
+   "name_en": "Ethics and Aesthetics",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "name_ru": "Конституционное право РТ и зарубежных стран",
+   "name_en": "Constitutional Law of the Republic of Tajikistan and Foreign Countries",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи маданӣ, қисми 1",
+   "name_ru": "Гражданское право, часть 1",
+   "name_en": "Civil Law, Part 1",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи ҷиноятӣ",
+   "name_ru": "Уголовное право",
+   "name_en": "Criminal Law",
+   "courses": [
+    2
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Криминалистика",
+   "name_ru": "Криминалистика",
+   "name_en": "Criminalistics",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "name_ru": "Механизмы защиты прав человека",
+   "name_en": "Human Rights Protection Mechanisms",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "name_ru": "История правовых и политических учений",
+   "name_en": "History of Political and Legal Thought",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи молия ва андоз",
+   "name_ru": "Финансовое и налоговое право",
+   "name_en": "Financial and Tax Law",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи мурофиаи маданӣ",
+   "name_ru": "Гражданское процессуальное право",
+   "name_en": "Civil Procedure Law",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "name_ru": "Уголовно-процессуальное право",
+   "name_en": "Criminal Procedure Law",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи оилавӣ",
+   "name_ru": "Семейное право",
+   "name_en": "Family Law",
+   "courses": [
+    3
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Назорати прокурорӣ",
+   "name_ru": "Прокурорский надзор",
+   "name_en": "Prosecutorial Supervision",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Низоми намояндагӣ",
+   "name_ru": "Представительная система",
+   "name_en": "Representative System",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Психологияи юридикӣ",
+   "name_ru": "Юридическая психология",
+   "name_en": "Legal Psychology",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "name_ru": "Оперативно-розыскная деятельность",
+   "name_en": "Operational-Search Activity",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи байналмилалии оммавӣ",
+   "name_ru": "Международное публичное право",
+   "name_en": "Public International Law",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "name_ru": "Предпринимательское и коммерческое право",
+   "name_en": "Business and Commercial Law",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  },
+  {
+   "name_tg": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "name_ru": "Экологическое и аграрное право",
+   "name_en": "Environmental and Agrarian Law",
+   "courses": [
+    4
+   ],
+   "languages": [
+    "ru",
+    "tg"
+   ]
+  }
+ ],
+ "teachers": [
+  {
+   "name": "Ёрзода З.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Абдулаҳадзода С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Абдуллозода Б.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Абдуллозода П.С.",
+   "aliases": [
+    "Абдуллозода П."
+   ],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Авзалов А.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Азамқулов Ф.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Азиззода У.А.",
+   "aliases": [
+    "Азиззода У."
+   ],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Азизов С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Азимов И.Р.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Айюбзода А.Ш.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент",
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Акбарова Д.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Аламуродова",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Ализода З.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Аминов Б.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Аминов Ф.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Амирзода Ф.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Амиров А.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Амирхон Ш.Т.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Амренова Ш.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Анвари С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Атакулоев У.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Аҳмадзода М.С.",
+   "aliases": [
+    "Аҳмадзода М."
+   ],
+   "title_hints": [
+    "дотсент",
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Баҳриддинзода С.Э.",
+   "aliases": [
+    "Бахриддинзода С.Э."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Бобобеков",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Бобоева М.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Бобозода У.Э.",
+   "aliases": [
+    "Бобозода У."
+   ],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Бобокалонов Ғ.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Вазизода С.О.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Вализода С.О.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Гадоев Б.С.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Гиёев Қ.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Гулмирзоева",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Давлатмандзода Э.Д.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Давлатов Б.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Диноршох А.М.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Зайниддинов С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Зубайдов З.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Ибодзода Г.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Иброҳимзода Д.Қ.",
+   "aliases": [
+    "Иброхимзода Д.К.",
+    "Иброҳимзода Д."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Иброҳимзода Ш.Ҳ.",
+   "aliases": [
+    "Иброҳимзода Ш."
+   ],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Имомов Ҳ.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Искандарзода И.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Искандаров З.Ҳ.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Искандаров Ш.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Исматзода И.Б.",
+   "aliases": [
+    "Исматзода И."
+   ],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Исматов Р.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Исмоилзода Р.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Исмонализода С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Исмонқулзода С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Калонзода Ф.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Камолзода Ш.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Камолов Ш.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Каримзода Х.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Каримов Н.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Каримова Н.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Куканов А.З.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Мавлоназарзода О.А.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Мадвализода К.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Маҳмудзода И.Т.",
+   "aliases": [
+    "Махмудзода И.Т."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Маҳмудзода М.А.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Маҷидзода З.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Маҷидова Р.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Мирбобоева Р.В.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Мирзамонзода Х.М.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Мирзоахмедов Ф.А.",
+   "aliases": [
+    "Мирзоахмедов Ф."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Мирзозода Қ.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Мирзомуродзода Д.Г.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Муминзода О.С.",
+   "aliases": [
+    "Муминзода О."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Муродзода У.У.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Муслимов",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Мухамедов Г.Б.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Назарзода А.Қ.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Назари М.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Нарзуллозода Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Насриддинзода С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Насриддинзода Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Нурулҳақ Қ.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Одиназода Н.Ҳ.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Одиназода У.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент",
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Остонаев Р.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Охунова Н.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Раҳимзода М.С.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Раҳимов О.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Раҳмон Д.С.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Раҳмон С.С.",
+   "aliases": [
+    "Рахмон С.С."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Раҳмонзода Н.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Раҷабалиев Ф.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Раҷабализода А.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Раҷабов А.",
+   "aliases": [
+    "Раджабов А."
+   ],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Ризоева С.К.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Розиқзода Д.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Розиқова",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Сабурзода Г.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Саиданварзода Қ.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Саидзода Ҳ.М.",
+   "aliases": [
+    "Саидзода Ҳ."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Саидмуродова Т.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Саидов М.Қ.",
+   "aliases": [
+    "Саидов М."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Саидов Н.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Сайфиддинзода Г.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Сайфуддинзода Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Салимзода С.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Саломзода И.И.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Салоҳиддинова С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Сангинов Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Сатторов Ғ.С.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Сафарзода Б.С.",
+   "aliases": [
+    "Сафарзода Б."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Сафарзода Н.Ф.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Сафаров",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Сафиева М.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Саъдизода Ҷ.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Собиров О.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Содиқов Ҳ.",
+   "aliases": [
+    "Содиков Х."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Соҳибзода М.М.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Сулаймонзода М.С.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Сулаймонов Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Тағойназаров Ш.Т.",
+   "aliases": [
+    "Тағойназаров Ш."
+   ],
+   "title_hints": []
+  },
+  {
+   "name": "Тоҷиддинзода М.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Тураҳасанов",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Файзуллозода А.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Фозилзода Н.А.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Фозилзода Н.Н.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Химматзода Х.Н.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Ходжаева Р.",
+   "aliases": [],
+   "title_hints": [
+    "муаллими калон"
+   ]
+  },
+  {
+   "name": "Холиқзода Ш.Л.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Холматиён К.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Холов Х.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Хоҷазода Н.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Худоёрзода Б.Т.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шайдуллозода М.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Шарипов М.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Шарипов Ч.К.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шарипова З.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Шарифзода И.М.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шарифзода Ф.Ш.",
+   "aliases": [
+    "Шарифзода Ф."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шаҳобиддинов Ш.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Шаҳобуддинов Ш.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шерализода М.",
+   "aliases": [],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Шерализода Ҷ.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шодиён И.Р.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Шоев Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Шоинбеков О.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Юлшошева",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Юсупов С.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Ямоқова З.Д.",
+   "aliases": [
+    "Ямокова З.Д."
+   ],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Яъқубзода С.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Ғайбуллозода Х.Ғ.",
+   "aliases": [
+    "Ғайбуллозода Х."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Ғанизода У.Ғ.",
+   "aliases": [
+    "Ғанизода У."
+   ],
+   "title_hints": [
+    "ассистент"
+   ]
+  },
+  {
+   "name": "Ғаффорзода И.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Ғаффорзода Ш.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Ғаюрзода Ш.К.",
+   "aliases": [],
+   "title_hints": [
+    "профессор"
+   ]
+  },
+  {
+   "name": "Қаландарзода М.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Қодирзода Ҷ.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Қодиров Н.А.",
+   "aliases": [
+    "Кодиров Н.А.",
+    "Қодиров Н."
+   ],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Қосимзода Ф.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Қувватзода С.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Қурбонализода Н.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Қурбонов Қ.Б.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  },
+  {
+   "name": "Ҳамдамов М.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Ҳасанов",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Ҳафиззода Д.",
+   "aliases": [],
+   "title_hints": []
+  },
+  {
+   "name": "Ҷоналоев М.",
+   "aliases": [],
+   "title_hints": [
+    "дотсент"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "group": "1-АБВ",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Диншиносӣ",
+   "subject_label": "Диншиносӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қаландарзода М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Диншиносӣ",
+   "subject_label": "Диншиносӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Нурулҳақ Қ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Диншиносӣ",
+   "subject_label": "Религиоведение",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Калонзода Ф.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Абдуллозода П.С.",
+     "title": ""
+    },
+    {
+     "name": "Исмонқулзода С.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабов А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-1",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-8",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аҳмадзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-2",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Файзуллозода А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "monday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-3",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ямоқова З.Д.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Диншиносӣ",
+   "subject_label": "Диншиносӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қаландарзода М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Диншиносӣ",
+   "subject_label": "Диншиносӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Нурулҳақ Қ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Диншиносӣ",
+   "subject_label": "Религиоведение",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Калонзода Ф.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-4",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шодиён И.Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-1",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-8",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аҳмадзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-2",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Файзуллозода А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "monday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-3",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ямоқова З.Д.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Забони тоҷикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Анвари С.",
+     "title": ""
+    },
+    {
+     "name": "Тураҳасанов",
+     "title": ""
+    },
+    {
+     "name": "Ғаффорзода Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Забони тоҷикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ҳафиззода Д.",
+     "title": ""
+    },
+    {
+     "name": "Муслимов",
+     "title": ""
+    },
+    {
+     "name": "Ҳасанов",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Забони русӣ",
+   "subject_label": "Русский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мухамедов Г.Б.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-4",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шодиён И.Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-1",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-8",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-2",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "monday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-3",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмы защиты прав человека",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобозода У.Э.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобоева М.",
+     "title": ""
+    },
+    {
+     "name": "Зайниддинов С.",
+     "title": ""
+    },
+    {
+     "name": "Сангинов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Забони тоҷикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Назари М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Забони русӣ",
+   "subject_label": "Русский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мухамедов Г.Б.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-4",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Назарзода А.Қ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мадвализода К.",
+     "title": ""
+    },
+    {
+     "name": "Хоҷазода Н.",
+     "title": ""
+    },
+    {
+     "name": "Остонаев Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-8",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-2",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "monday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-3",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмы защиты прав человека",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобозода У.Э.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-1",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмонзода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафаров",
+     "title": ""
+    },
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-2",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Назарияи давлат ва ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-3",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Правоохранительные органы",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабов А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-1",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": ""
+    },
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": ""
+    },
+    {
+     "name": "Сайфиддинзода Г.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-8",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-2",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "monday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-3",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмы защиты прав человека",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобозода У.Э.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "monday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "monday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-1",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": ""
+    },
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": ""
+    },
+    {
+     "name": "Сайфиддинзода Г.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "monday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Каримзода Х.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "monday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қурбонов Қ.Б.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "monday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-3",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "История правовых и политических учений",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Забони тоҷикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Анвари С.",
+     "title": ""
+    },
+    {
+     "name": "Тураҳасанов",
+     "title": ""
+    },
+    {
+     "name": "Ғаффорзода Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Атакулоев У.",
+     "title": ""
+    },
+    {
+     "name": "Гулмирзоева",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Забони русӣ",
+   "subject_label": "Русский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мухамедов Г.Б.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Абдуллозода П.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-1",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон Д.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳимзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-2",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Файзуллозода А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "tuesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Семейное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Забони тоҷикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобобеков",
+     "title": ""
+    },
+    {
+     "name": "Каримов Н.",
+     "title": ""
+    },
+    {
+     "name": "Акбарова Д.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юлшошева",
+     "title": ""
+    },
+    {
+     "name": "Аламуродова",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Забони русӣ",
+   "subject_label": "Русский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мухамедов Г.Б.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Абдуллозода П.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-1",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон Д.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳимзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Б.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "tuesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Семейное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Атакулоев У.",
+     "title": ""
+    },
+    {
+     "name": "Гулмирзоева",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Диншиносӣ",
+   "subject_label": "Диншиносӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қаландарзода М.",
+     "title": ""
+    },
+    {
+     "name": "Калонзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Таджикский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муслимов",
+     "title": ""
+    },
+    {
+     "name": "Ҳафиззода Д.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-4",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шодиён И.Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-1",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон Д.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-8",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Розиқзода Д.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Б.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "tuesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-3",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ямоқова З.Д.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юлшошева",
+     "title": ""
+    },
+    {
+     "name": "Розиқова",
+     "title": ""
+    },
+    {
+     "name": "Аламуродова",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидов М.Қ.",
+     "title": ""
+    },
+    {
+     "name": "Сабурзода Г.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Таджикский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муслимов",
+     "title": ""
+    },
+    {
+     "name": "Ҳафиззода Д.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-4",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шодиён И.Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳимзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Б.С.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Искандарзода И.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "tuesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-3",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "История правовых и политических учений",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-1",
+   "subject": "Диншиносӣ",
+   "subject_label": "Диншиносӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қаландарзода М.",
+     "title": ""
+    },
+    {
+     "name": "Калонзода Ф.",
+     "title": ""
+    },
+    {
+     "name": "Аминов Б.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Ҳуқуқи римӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода М.А.",
+     "title": ""
+    },
+    {
+     "name": "Тағойназаров Ш.Т.",
+     "title": ""
+    },
+    {
+     "name": "Нарзуллозода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-3",
+   "subject": "Диншиносӣ",
+   "subject_label": "Религиоведение",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Калонзода Ф.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-4",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саъдизода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Иброҳимзода Ш.Ҳ.",
+     "title": ""
+    },
+    {
+     "name": "Сайфуддинзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳимзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қурбонов Қ.Б.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "tuesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Уголовное процессуальное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "tuesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-4",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саъдизода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Иброҳимзода Ш.Ҳ.",
+     "title": ""
+    },
+    {
+     "name": "Сайфуддинзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "tuesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобокалонов Ғ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "tuesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "tuesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "tuesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Уголовное процессуальное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобоева М.",
+     "title": ""
+    },
+    {
+     "name": "Зайниддинов С.",
+     "title": ""
+    },
+    {
+     "name": "Сангинов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Ҳуқуқи римӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода М.А.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Забони русӣ",
+   "subject_label": "Русский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мухамедов Г.Б.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-4",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шодиён И.Р.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода Ф.",
+     "title": ""
+    },
+    {
+     "name": "Розиқзода Д.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳимзода М.С.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Шерализода М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-8",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аҳмадзода М.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-2",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Н.Ф.",
+     "title": ""
+    },
+    {
+     "name": "Азизов С.",
+     "title": ""
+    },
+    {
+     "name": "Вализода С.О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "wednesday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Гражданское процессуальное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Фозилзода Н.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмонзода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафаров",
+     "title": ""
+    },
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Ҳуқуқи римӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода М.А.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Забони русӣ",
+   "subject_label": "Русский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мухамедов Г.Б.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-4",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шодиён И.Р.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода Ф.",
+     "title": ""
+    },
+    {
+     "name": "Розиқзода Д.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-1",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳимзода М.С.",
+     "title": ""
+    },
+    {
+     "name": "Охунова Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-2",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Н.Ф.",
+     "title": ""
+    },
+    {
+     "name": "Азизов С.",
+     "title": ""
+    },
+    {
+     "name": "Вализода С.О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "wednesday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Гражданское процессуальное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Фозилзода Н.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Содиқов Ҳ.",
+     "title": "дот"
+    },
+    {
+     "name": "Азимов И.Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Забони тоҷикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ҳафиззода Д.",
+     "title": ""
+    },
+    {
+     "name": "Муслимов",
+     "title": ""
+    },
+    {
+     "name": "Ҳасанов",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Иностранный язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    },
+    {
+     "name": "Шоинбеков О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Айюбзода А.Ш.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-8",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Розиқзода Д.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-2",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Н.Ф.",
+     "title": ""
+    },
+    {
+     "name": "Азизов С.",
+     "title": ""
+    },
+    {
+     "name": "Вализода С.О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "wednesday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Гражданское процессуальное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Фозилзода Н.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Ҳуқуқи римӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Айюбзода А.Ш.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидов М.Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Иностранный язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    },
+    {
+     "name": "Шоинбеков О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-1",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон Д.С.",
+     "title": "проф"
+    },
+    {
+     "name": "Бобозода У.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-8",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Розиқзода Д.",
+     "title": ""
+    },
+    {
+     "name": "Азиззода У.А.",
+     "title": ""
+    },
+    {
+     "name": "Қувватзода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қурбонов Қ.Б.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "wednesday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-3",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "История правовых и политических учений",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Ҳуқуқи римӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Айюбзода А.Ш.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-2",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидов М.Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-3",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Иностранный язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    },
+    {
+     "name": "Шоинбеков О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-4",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саъдизода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Иброҳимзода Ш.Ҳ.",
+     "title": ""
+    },
+    {
+     "name": "Сайфуддинзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-1",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон Д.С.",
+     "title": "проф"
+    },
+    {
+     "name": "Бобозода У.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-8",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Розиқзода Д.",
+     "title": ""
+    },
+    {
+     "name": "Азиззода У.А.",
+     "title": ""
+    },
+    {
+     "name": "Қувватзода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "wednesday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-3",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "История правовых и политических учений",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "wednesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзомуродзода Д.Г.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "wednesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-1",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон Д.С.",
+     "title": "проф"
+    },
+    {
+     "name": "Бобозода У.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "wednesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Каримзода Х.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "wednesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "wednesday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Уголовное процессуальное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Содиқов Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Атакулоев У.",
+     "title": ""
+    },
+    {
+     "name": "Гулмирзоева",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Забони тоҷикӣ",
+   "subject_label": "Таджикский язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муслимов",
+     "title": ""
+    },
+    {
+     "name": "Ҳафиззода Д.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Содиқов Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юлшошева",
+     "title": ""
+    },
+    {
+     "name": "Аламуродова",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Иностранный язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    },
+    {
+     "name": "Шоинбеков О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "thursday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Атакулоев У.",
+     "title": ""
+    },
+    {
+     "name": "Гулмирзоева",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "thursday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобоева М.",
+     "title": ""
+    },
+    {
+     "name": "Зайниддинов С.",
+     "title": ""
+    },
+    {
+     "name": "Сангинов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "thursday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Содиқов Ҳ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юлшошева",
+     "title": ""
+    },
+    {
+     "name": "Розиқова",
+     "title": ""
+    },
+    {
+     "name": "Аламуродова",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмонзода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафаров",
+     "title": ""
+    },
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Римское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-4",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Назарзода А.Қ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-8",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров Ш.",
+     "title": ""
+    },
+    {
+     "name": "Шоев Ф.",
+     "title": ""
+    },
+    {
+     "name": "Бобозода У.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-2",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Н.Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "thursday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-3",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "История правовых и политических учений",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-1",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Назарияи давлат ва ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азиззода У.А.",
+     "title": ""
+    },
+    {
+     "name": "Қувватзода С.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-2",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Назарияи давлат ва ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-3",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Правоохранительные органы",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабов А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-4",
+   "subject": "Криминалистика",
+   "subject_label": "Криминалистика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Назарзода А.Қ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи мурофиаи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-8",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров Ш.",
+     "title": ""
+    },
+    {
+     "name": "Шоев Ф.",
+     "title": ""
+    },
+    {
+     "name": "Бобозода У.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-2",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Н.Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "thursday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-3",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "История правовых и политических учений",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "thursday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзамонзода Х.М.",
+     "title": ""
+    },
+    {
+     "name": "Искандарзода И.",
+     "title": ""
+    },
+    {
+     "name": "Исмонқулзода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "thursday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-1",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "thursday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-8",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров Ш.",
+     "title": ""
+    },
+    {
+     "name": "Шоев Ф.",
+     "title": ""
+    },
+    {
+     "name": "Бобозода У.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "thursday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-2",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафарзода Н.Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "thursday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Финансовое и налоговое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мавлоназарзода О.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Атакулоев У.",
+     "title": ""
+    },
+    {
+     "name": "Гулмирзоева",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобоева М.",
+     "title": ""
+    },
+    {
+     "name": "Зайниддинов С.",
+     "title": ""
+    },
+    {
+     "name": "Сангинов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Содиқов Ҳ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Айюбзода А.Ш.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-8",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Розиқзода Д.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "friday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Финансовое и налоговое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мавлоназарзода О.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юлшошева",
+     "title": ""
+    },
+    {
+     "name": "Розиқова",
+     "title": ""
+    },
+    {
+     "name": "Аламуродова",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмонзода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафаров",
+     "title": ""
+    },
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Экология",
+   "subject_label": "Экология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Содиқов Ҳ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-4",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саъдизода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Айюбзода А.Ш.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-8",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Розиқзода Д.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "friday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Финансовое и налоговое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мавлоназарзода О.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобоева М.",
+     "title": ""
+    },
+    {
+     "name": "Зайниддинов С.",
+     "title": ""
+    },
+    {
+     "name": "Сангинов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Атакулоев У.",
+     "title": ""
+    },
+    {
+     "name": "Гулмирзоева",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Теория государства и права",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзомуродзода Д.Г.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-1",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафиева М.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандарзода И.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "friday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Семейное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмонзода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафаров",
+     "title": ""
+    },
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Забони русӣ",
+   "subject_label": "Забони русӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юлшошева",
+     "title": ""
+    },
+    {
+     "name": "Аламуродова",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Римское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи оилавӣ",
+   "subject_label": "Ҳуқуқи оилавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзомуродзода Д.Г.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-1",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафиева М.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-2",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "friday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-3",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмы защиты прав человека",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобозода У.Э.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Ҳуқуқи римӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Айюбзода А.Ш.",
+     "title": ""
+    },
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": ""
+    },
+    {
+     "name": "Қосимзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-2",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Назарияи давлат ва ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Куканов А.З.",
+     "title": ""
+    },
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": ""
+    },
+    {
+     "name": "Сайфиддинзода Г.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи римӣ",
+   "subject_label": "Римское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-4",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саъдизода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобокалонов Ғ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи мурофиаи маданӣ",
+   "subject_label": "Ҳуқуқи мурофиаи маданӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    },
+    {
+     "name": "Остонаев Р.",
+     "title": ""
+    },
+    {
+     "name": "Охунова Н.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-2",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": ""
+    },
+    {
+     "name": "Розиқзода Д.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "friday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "S-3",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмы защиты прав человека",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобозода У.Э.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "3-АБВ",
+   "day": "friday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-4",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саъдизода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-ГДЕ",
+   "day": "friday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобокалонов Ғ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-ЁЖЗ",
+   "day": "friday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи молия ва андоз",
+   "subject_label": "Ҳуқуқи молия ва андоз",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Каримзода Х.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "3-КЛМ",
+   "day": "friday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-2",
+   "subject": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "subject_label": "Таърихи афкори сиёсӣ-ҳуқуқӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": ""
+    },
+    {
+     "name": "Розиқзода Д.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "3-РУС",
+   "day": "friday",
+   "start": "18:00",
+   "end": "18:50",
+   "room": "S-3",
+   "subject": "Механизмҳои ҳимояи ҳуқуқи инсон",
+   "subject_label": "Механизмы защиты прав человека",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобозода У.Э.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Назарияи давлат ва ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азиззода У.А.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Бобоева М.",
+     "title": ""
+    },
+    {
+     "name": "Зайниддинов С.",
+     "title": ""
+    },
+    {
+     "name": "Сангинов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Теория государства и права",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Назарияи давлат ва ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азиззода У.А.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Забони хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмонзода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафаров",
+     "title": ""
+    },
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Назарияи давлат ва ҳуқуқ",
+   "subject_label": "Теория государства и права",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Д.Қ.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Мақомоти ҳифзи ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров З.Ҳ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Мақомоти ҳифзи ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Иностранный язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    },
+    {
+     "name": "Шоинбеков О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Мақомоти ҳифзи ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Искандаров З.Ҳ.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Мақомоти ҳифзи ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": ""
+    },
+    {
+     "name": "Искандарзода И.",
+     "title": ""
+    },
+    {
+     "name": "Мадвализода К.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Забони хориҷӣ",
+   "subject_label": "Иностранный язык",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипова З.",
+     "title": ""
+    },
+    {
+     "name": "Шоинбеков О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-АБВ",
+   "day": "saturday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-1",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Мақомоти ҳифзи ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Искандарзода И.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "1-ГДЕ",
+   "day": "saturday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-2",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Мақомоти ҳифзи ҳуқуқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "1-РУС",
+   "day": "saturday",
+   "start": "17:00",
+   "end": "17:50",
+   "room": "F-3",
+   "subject": "Мақомоти ҳифзи ҳуқуқ",
+   "subject_label": "Правоохранительные органы",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабов А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-4",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-1",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғайбуллозода Х.Ғ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-3",
+   "subject": "Мантиқ",
+   "subject_label": "Логика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-1",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-2",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Давлатов Б.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": ""
+    },
+    {
+     "name": "Маҷидова Р.",
+     "title": ""
+    },
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-3",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Имомов Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "monday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Экологическое и аграрное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидмуродова Т.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-4",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-1",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғайбуллозода Х.Ғ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-3",
+   "subject": "Мантиқ",
+   "subject_label": "Логика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-1",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-2",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Давлатов Б.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": ""
+    },
+    {
+     "name": "Маҷидова Р.",
+     "title": ""
+    },
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-3",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Имомов Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "monday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Экологическое и аграрное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидмуродова Т.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-4",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-2",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юсупов С.",
+     "title": ""
+    },
+    {
+     "name": "гурӯҳи устодон",
+     "group": true
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-3",
+   "subject": "Фалсафа",
+   "subject_label": "Философия",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-1",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналхалқии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Одиназода Н.Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналхалқии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исматзода И.Б.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-3",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Файзуллозода А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "monday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-7",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Юридическая психология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юсупов С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-1",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ҷоналоев М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-2",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-3",
+   "subject": "Фалсафа",
+   "subject_label": "Философия",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-1",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналхалқии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Одиназода Н.Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналхалқии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исматзода И.Б.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-3",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Файзуллозода А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "monday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-7",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Юридическая психология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-4",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юсупов С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-1",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ҷоналоев М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-2",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-3",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Экономическая теория",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Каримова Н.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарифзода Ф.Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-2",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Абдуллозода П.С.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабов А.",
+     "title": ""
+    },
+    {
+     "name": "Авзалов А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-8",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аҳмадзода М.С.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналхалқии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Одиназода У.",
+     "title": ""
+    },
+    {
+     "name": "Қодиров Н.А.",
+     "title": ""
+    },
+    {
+     "name": "Исматзода И.Б.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "monday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-7",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Оперативно-розыскная деятельность",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғаюрзода Ш.К.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-1",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Уголовное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-1",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-2",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолов Ш.",
+     "title": ""
+    },
+    {
+     "name": "Яъқубзода С.",
+     "title": ""
+    },
+    {
+     "name": "Қодирзода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-8",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ёрзода З.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "tuesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-7",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Представительная система",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муродзода У.У.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғаюрзода Ш.К.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-1",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-3",
+   "subject": "Фалсафа",
+   "subject_label": "Философия",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-1",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-2",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолов Ш.",
+     "title": ""
+    },
+    {
+     "name": "Яъқубзода С.",
+     "title": ""
+    },
+    {
+     "name": "Қодирзода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-8",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ёрзода З.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "tuesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-7",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Представительная система",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муродзода У.У.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": ""
+    },
+    {
+     "name": "Шерализода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Салоҳиддинова С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-1",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шаҳобуддинов Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": ""
+    },
+    {
+     "name": "Мирзозода Қ.",
+     "title": ""
+    },
+    {
+     "name": "Исматов Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-3",
+   "subject": "Фалсафа",
+   "subject_label": "Философия",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-1",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-2",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Абдуллозода П.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-8",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Яъқубзода С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": ""
+    },
+    {
+     "name": "Исмонализода С.",
+     "title": ""
+    },
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "tuesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Экологическое и аграрное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидмуродова Т.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Хоҷазода Н.",
+     "title": ""
+    },
+    {
+     "name": "Охунова Н.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-1",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шаҳобуддинов Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-2",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Зубайдов З.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-3",
+   "subject": "Мантиқ",
+   "subject_label": "Логика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    },
+    {
+     "name": "Шарифзода И.М.",
+     "title": ""
+    },
+    {
+     "name": "Каримзода Х.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-2",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Абдуллозода П.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-8",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Яъқубзода С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": ""
+    },
+    {
+     "name": "Исмонализода С.",
+     "title": ""
+    },
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "tuesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-7",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Прокурорский надзор",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-4",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холов Х.",
+     "title": ""
+    },
+    {
+     "name": "Зубайдов З.",
+     "title": ""
+    },
+    {
+     "name": "Шаҳобиддинов Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": ""
+    },
+    {
+     "name": "Қурбонализода Н.",
+     "title": ""
+    },
+    {
+     "name": "Нарзуллозода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-2",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Зубайдов З.",
+     "title": ""
+    },
+    {
+     "name": "Аминов Ф.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-3",
+   "subject": "Фалсафа",
+   "subject_label": "Философия",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Шарипов Ч.К.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Уголовное право",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    },
+    {
+     "name": "Шарифзода И.М.",
+     "title": ""
+    },
+    {
+     "name": "Каримзода Х.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-2",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Авзалов А.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-8",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Яъқубзода С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "tuesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-7",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Юридическая психология",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-4",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холов Х.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолов Ш.",
+     "title": ""
+    },
+    {
+     "name": "Маҷидзода З.",
+     "title": ""
+    },
+    {
+     "name": "Саиданварзода Қ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-2",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    },
+    {
+     "name": "гурӯҳи устодон",
+     "group": true
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-3",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Экономическая теория",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Каримова Н.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-4",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холов Х.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-1",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    },
+    {
+     "name": "гурӯҳи устодон",
+     "group": true
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-2",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Гиёев Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-3",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Экономическая теория",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Каримова Н.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "wednesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-4",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    },
+    {
+     "name": "гурӯҳи устодон",
+     "group": true
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "wednesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холиқзода Ш.Л.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода С.",
+     "title": ""
+    },
+    {
+     "name": "Амиров А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "wednesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-2",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юсупов С.",
+     "title": ""
+    },
+    {
+     "name": "гурӯҳи устодон",
+     "group": true
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "wednesday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-3",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Зубайдов З.",
+     "title": ""
+    },
+    {
+     "name": "Аминов Ф.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холиқзода Ш.Л.",
+     "title": ""
+    },
+    {
+     "name": "Насриддинзода С.",
+     "title": ""
+    },
+    {
+     "name": "Амиров А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-2",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Юсупов С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-3",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-1",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-2",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Давлатов Б.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналхалқии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исматзода И.Б.",
+     "title": ""
+    },
+    {
+     "name": "Қодиров Н.А.",
+     "title": ""
+    },
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "wednesday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-7",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Оперативно-розыскная деятельность",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-4",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ҳамдамов М.",
+     "title": ""
+    },
+    {
+     "name": "Юсупов С.",
+     "title": ""
+    },
+    {
+     "name": "Раҳимов О.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-1",
+   "subject": "Назарияи иқтисодӣ",
+   "subject_label": "Назарияи иқтисодӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ҷоналоев М.",
+     "title": ""
+    },
+    {
+     "name": "Собиров О.",
+     "title": ""
+    },
+    {
+     "name": "Юсупов С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-2",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Гиёев Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-3",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика и эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холматиён К.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-1",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муминзода О.С.",
+     "title": ""
+    },
+    {
+     "name": "Шарифзода Ф.Ш.",
+     "title": ""
+    },
+    {
+     "name": "Саидмуродова Т.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-8",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирбобоева Р.В.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "wednesday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-7",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Оперативно-розыскная деятельность",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "thursday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-4",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "thursday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-1",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аминов Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "thursday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-2",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "thursday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Уголовное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "thursday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-4",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "thursday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-1",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аминов Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "thursday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-2",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика ва эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирхон Ш.Т.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "thursday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Уголовное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "thursday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "thursday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-1",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шаҳобуддинов Ш.",
+     "title": ""
+    },
+    {
+     "name": "Зубайдов З.",
+     "title": ""
+    },
+    {
+     "name": "Холов Х.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "thursday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-2",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Зубайдов З.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "thursday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-3",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "thursday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "thursday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "thursday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-2",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Зубайдов З.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "thursday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Гражданское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "thursday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исмоилзода Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "thursday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "thursday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Холиқзода Ш.Л.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "thursday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-2",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Зубайдов З.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "thursday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Гражданское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғаюрзода Ш.К.",
+     "title": ""
+    },
+    {
+     "name": "Қурбонализода Н.",
+     "title": ""
+    },
+    {
+     "name": "Нарзуллозода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холиқзода Ш.Л.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-2",
+   "subject": "Мантиқ",
+   "subject_label": "Мантиқ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Гиёев Қ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Уголовное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналмилалии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қодиров Н.А.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муминзода О.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-8",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Яъқубзода С.",
+     "title": ""
+    },
+    {
+     "name": "Қодирзода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Камолов Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-3",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "friday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-7",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Прокурорский надзор",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғаюрзода Ш.К.",
+     "title": ""
+    },
+    {
+     "name": "Қурбонализода Н.",
+     "title": ""
+    },
+    {
+     "name": "Нарзуллозода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холиқзода Ш.Л.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": ""
+    },
+    {
+     "name": "Мирзозода Қ.",
+     "title": ""
+    },
+    {
+     "name": "Исматов Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Гражданское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-1",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": ""
+    },
+    {
+     "name": "Искандарзода И.",
+     "title": ""
+    },
+    {
+     "name": "Мадвализода К.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муминзода О.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-8",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Яъқубзода С.",
+     "title": ""
+    },
+    {
+     "name": "Қодирзода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Камолов Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-3",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "friday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-7",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Прокурорский надзор",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исмоилзода Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-1",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аминов Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": ""
+    },
+    {
+     "name": "Ғаффорзода И.",
+     "title": ""
+    },
+    {
+     "name": "Нарзуллозода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Гражданское право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азамқулов Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ризоева С.К.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-8",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Хоҷазода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-3",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Имомов Ҳ.",
+     "title": ""
+    },
+    {
+     "name": "Ибодзода Г.",
+     "title": ""
+    },
+    {
+     "name": "Абдулаҳадзода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "friday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Предпринимательское и коммерческое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ходжаева Р.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Исмоилзода Р.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Ғаюрзода Ш.К.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-1",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аминов Ф.",
+     "title": "дот"
+    },
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": ""
+    },
+    {
+     "name": "Холов Х.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": ""
+    },
+    {
+     "name": "Ғаффорзода И.",
+     "title": ""
+    },
+    {
+     "name": "Нарзуллозода Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Гражданское право",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Химматзода Х.Н.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Азамқулов Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ризоева С.К.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-8",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Хоҷазода Н.",
+     "title": ""
+    },
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-3",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Имомов Ҳ.",
+     "title": ""
+    },
+    {
+     "name": "Ибодзода Г.",
+     "title": ""
+    },
+    {
+     "name": "Абдулаҳадзода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "friday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Предпринимательское и коммерческое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ходжаева Р.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-1",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Аминов Ф.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Худоёрзода Б.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Мирзоахмедов Ф.А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-1",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Азамқулов Ф.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналмилалии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Одиназода Н.Ҳ.",
+     "title": ""
+    },
+    {
+     "name": "Саломзода И.И.",
+     "title": ""
+    },
+    {
+     "name": "Одиназода У.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-8",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шайдуллозода М.",
+     "title": ""
+    },
+    {
+     "name": "Сафиева М.",
+     "title": ""
+    },
+    {
+     "name": "Сафарзода Б.С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-3",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Имомов Ҳ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-3",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "friday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Предпринимательское и коммерческое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ходжаева Р.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исмоилзода Р.",
+     "title": "дот"
+    },
+    {
+     "name": "Шарипов М.",
+     "title": ""
+    },
+    {
+     "name": "Абдуллозода Б.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи маданӣ, қисми 1",
+   "subject_label": "Ҳуқуқи маданӣ, қисми 1",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Саидзода Ҳ.М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шерализода Ҷ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Конституционное право РТ и зарубежных стран",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Диноршох А.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-1",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": ""
+    },
+    {
+     "name": "Салоҳиддинова С.",
+     "title": ""
+    },
+    {
+     "name": "Шерализода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-2",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолзода Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-8",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шайдуллозода М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналмилалии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Одиназода У.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-7",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Юридическая психология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-4",
+   "subject": "Ҳуқуқи ҷиноятӣ",
+   "subject_label": "Ҳуқуқи ҷиноятӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Исмоилзода Р.",
+     "title": "дот"
+    },
+    {
+     "name": "Шарипов М.",
+     "title": ""
+    },
+    {
+     "name": "Абдуллозода Б.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-1",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғайбуллозода Х.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Мадвализода К.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шерализода Ҷ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Конституционное право РТ и зарубежных стран",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Диноршох А.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-1",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": ""
+    },
+    {
+     "name": "Салоҳиддинова С.",
+     "title": ""
+    },
+    {
+     "name": "Шерализода Ҷ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-2",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолзода Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "S-8",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шайдуллозода М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналмилалии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Одиназода У.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-7",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Юридическая психология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-4",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолов Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-2",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шерализода Ҷ.",
+     "title": ""
+    },
+    {
+     "name": "Абдулаҳадзода С.",
+     "title": ""
+    },
+    {
+     "name": "Саиданварзода Қ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-3",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Конституционное право РТ и зарубежных стран",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Диноршох А.М.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-1",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Исмонқулзода С.",
+     "title": ""
+    },
+    {
+     "name": "Шерализода М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ризоева С.К.",
+     "title": ""
+    },
+    {
+     "name": "Каримзода Х.",
+     "title": ""
+    },
+    {
+     "name": "Исмонализода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "S-8",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аҳмадзода М.С.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-3",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Файзуллозода А.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "10:00",
+   "end": "10:50",
+   "room": "F-7",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Представительная система",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муродзода У.У.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-4",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-ГДЕ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-1",
+   "subject": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "subject_label": "Ҳуқуқи конститутсионии ҶТ ва мамлакатҳои хориҷӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Камолов Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "2-ЁЖЗ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-2",
+   "subject": "Криминология",
+   "subject_label": "Криминология",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Ғайбуллозода Х.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Остонаев Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-3",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика и эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холматиён К.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-1",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Исмонқулзода С.",
+     "title": ""
+    },
+    {
+     "name": "Шерализода М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ризоева С.К.",
+     "title": ""
+    },
+    {
+     "name": "Каримзода Х.",
+     "title": ""
+    },
+    {
+     "name": "Исмонализода С.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "S-8",
+   "subject": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "subject_label": "Фаъолияти оперативӣ-ҷустуҷӯӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Аҳмадзода М.С.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-3",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ёрзода З.",
+     "title": ""
+    },
+    {
+     "name": "Муминзода О.С.",
+     "title": ""
+    },
+    {
+     "name": "Саидов Н.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "11:00",
+   "end": "11:50",
+   "room": "F-7",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Представительная система",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Муродзода У.У.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "2-АБВ",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-4",
+   "subject": "Фалсафа",
+   "subject_label": "Фалсафа",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Раҷабалиев Ф.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "2-РУС",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-3",
+   "subject": "Этика ва эстетика",
+   "subject_label": "Этика и эстетика",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Холматиён К.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналмилалии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қодиров Н.А.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-2",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Ризоева С.К.",
+     "title": "дот"
+    },
+    {
+     "name": "Камолзода Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-2",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "denominator",
+   "teachers": []
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Салимзода С.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-3",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шерализода М.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-7",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Представительная система",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Муродзода У.У.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "12:00",
+   "end": "12:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Предпр. и коммер. право",
+   "week_parity": "denominator",
+   "teachers": [
+    {
+     "name": "Ходжаева Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Ҳуқуқи байналмилалии оммавӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қодиров Н.А.",
+     "title": ""
+    },
+    {
+     "name": "Сулаймонов Ф.",
+     "title": ""
+    },
+    {
+     "name": "Одиназода У.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-2",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Авзалов А.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Салимзода С.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабализода А.",
+     "title": ""
+    },
+    {
+     "name": "Амренова Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-3",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шерализода М.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Предпринимательское и коммерческое право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Ходжаева Р.",
+     "title": "с/п"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарифзода Ф.Ш.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-2",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабов А.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Авзалов А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Салимзода С.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабализода А.",
+     "title": ""
+    },
+    {
+     "name": "Амренова Ш.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-3",
+   "subject": "Назорати прокурорӣ",
+   "subject_label": "Назорати прокурорӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шерализода М.",
+     "title": ""
+    },
+    {
+     "name": "Исмонқулзода С.",
+     "title": ""
+    },
+    {
+     "name": "Остонаев Р.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Международное публичное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қодиров Н.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-1",
+   "subject": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "subject_label": "Ҳуқуқи экологӣ ва кишоварзӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Шарифзода Ф.Ш.",
+     "title": ""
+    },
+    {
+     "name": "Амренова Ш.",
+     "title": ""
+    },
+    {
+     "name": "Тоҷиддинзода М.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-2",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Раҷабов А.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    },
+    {
+     "name": "Авзалов А.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-3",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабов А.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "15:00",
+   "end": "15:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Международное публичное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қодиров Н.А.",
+     "title": "доц"
+    }
+   ]
+  },
+  {
+   "group": "4-АБВ",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-1",
+   "subject": "Низоми намояндагӣ",
+   "subject_label": "Низоми намояндагӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Сулаймонзода М.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "group": "4-ГДЕ",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-2",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "numerator",
+   "teachers": [
+    {
+     "name": "Авзалов А.",
+     "title": "м/к"
+    }
+   ]
+  },
+  {
+   "group": "4-ЁЖЗ",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "S-8",
+   "subject": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "subject_label": "Ҳуқуқи соҳибкорӣ ва тиҷорат",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Амирзода Ф.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "group": "4-КЛМ",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-3",
+   "subject": "Психологияи юридикӣ",
+   "subject_label": "Психологияи юридикӣ",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Баҳриддинзода С.Э.",
+     "title": ""
+    },
+    {
+     "name": "Раҷабов А.",
+     "title": ""
+    },
+    {
+     "name": "Ғанизода У.Ғ.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "group": "4-РУС",
+   "day": "saturday",
+   "start": "16:00",
+   "end": "16:50",
+   "room": "F-7",
+   "subject": "Ҳуқуқи байналмилалии оммавӣ",
+   "subject_label": "Международное публичное право",
+   "week_parity": "all",
+   "teachers": [
+    {
+     "name": "Қодиров Н.А.",
+     "title": "доц"
+    }
+   ]
+  }
+ ],
+ "electives": [
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-10",
+   "title": "Усули тафтиши ҷиноятҳои вазнин",
+   "teachers": [
+    {
+     "name": "Раҳмон С.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-2",
+   "title": "Проблемаҳои ҳуқуқи шартнома ва уҳдадорӣ",
+   "teachers": [
+    {
+     "name": "Соҳибзода М.М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-1",
+   "title": "Истеҳсолоти иҷро",
+   "teachers": [
+    {
+     "name": "Фозилзода Н.Н.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-11",
+   "title": "Ҳуқуқи занон",
+   "teachers": [
+    {
+     "name": "Вазизода С.О.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "13:00",
+   "end": "13:50",
+   "room": "S-7",
+   "title": "Танзими ҳуқуқии суғуртаи воситаи нақлиёт",
+   "teachers": [
+    {
+     "name": "Муминзода О.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-4",
+   "title": "Муқовимат бо терроризм ва экстремизм",
+   "teachers": [
+    {
+     "name": "Исматов Р.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-6",
+   "title": "Асосҳои ҳуқуқии андозбандии соҳибкорони хурду миёна",
+   "teachers": [
+    {
+     "name": "Шарифзода И.М.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-9",
+   "title": "Асосҳои ҳуқуқии сиёсати хориҷии Тоҷикистон",
+   "teachers": [
+    {
+     "name": "Исматзода И.Б.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-3",
+   "title": "Техникаи ҳуқуқӣ",
+   "teachers": [
+    {
+     "name": "Ализода З.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "course": 3,
+   "day": "thursday",
+   "start": "14:00",
+   "end": "14:50",
+   "room": "S-8",
+   "title": "Саҳми Пешвои миллат дар рушди қонунгузории интихоботӣ",
+   "teachers": [
+    {
+     "name": "Гадоев Б.С.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-11",
+   "title": "Ҳуқуқи кӯҳӣ",
+   "teachers": [
+    {
+     "name": "Саидмуродова Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-9",
+   "title": "Хизмати давлатӣ",
+   "teachers": [
+    {
+     "name": "Қодирзода Ҷ.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "S-10",
+   "title": "Ҳуқуқи рақобат",
+   "teachers": [
+    {
+     "name": "Давлатмандзода Э.Д.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-8",
+   "title": "Тактикаи амалҳои тафтишӣ ва ҳаракатҳои мурофиавӣ",
+   "teachers": [
+    {
+     "name": "Ямоқова З.Д.",
+     "title": "проф"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "08:00",
+   "end": "08:50",
+   "room": "F-10",
+   "title": "Ҳуқуқи гурезаҳо",
+   "teachers": [
+    {
+     "name": "Иброҳимзода Ш.Ҳ.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-3",
+   "title": "Уҳдадориҳо дар натиҷаи расонидани зарар",
+   "teachers": [
+    {
+     "name": "Тағойназаров Ш.Т.",
+     "title": ""
+    },
+    {
+     "name": "Мирзомуродзода Д.Г.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-2",
+   "title": "Ҷиноятҳо ба муқобили моликият",
+   "teachers": [
+    {
+     "name": "Сатторов Ғ.С.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-1",
+   "title": "Далел ва исбот дар мурофиаи ҷиноятӣ",
+   "teachers": [
+    {
+     "name": "Маҳмудзода И.Т.",
+     "title": "дот"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-7",
+   "title": "Ҳуқуқи шартномаҳои байналмилалӣ",
+   "teachers": [
+    {
+     "name": "Одиназода У.",
+     "title": "асс"
+    }
+   ]
+  },
+  {
+   "course": 4,
+   "day": "wednesday",
+   "start": "09:00",
+   "end": "09:50",
+   "room": "F-9",
+   "title": "Фаъолияти қонунгузорӣ",
+   "teachers": [
+    {
+     "name": "Азиззода У.А.",
+     "title": "проф"
+    }
+   ]
+  }
+ ]
+}

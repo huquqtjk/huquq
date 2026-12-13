@@ -45,3 +45,16 @@
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/my-life-os/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/my-life-os/MyLifeOS.apk
 
+
+---
+
+## TJ LAW UNIVERSITY — Факултети электронии ҳуқуқшиносӣ
+
+Барномаи шашум дар папкаи [`tj-law-university/`](tj-law-university/): платформаи Факултети ҳуқуқшиносии ДМТ — ҷадвали расмии нимсолаи 1-уми 2026–2027 (17 гурӯҳ, 480 дарс), 11 кафедра, омӯзгорон, фанҳо, феҳристи қонунгузорӣ, академияи забонҳо, масъалаҳо, симулятори мақомот, шаблонҳои ҳуҷҷат, касбҳо ва TJ LAW AI. Сервер (Django + PostgreSQL), сайт (Next.js), версияи мустақили бе интернет ва 9 ҳуҷҷат.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/tj-law-university/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/tj-law-university/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/tj-law-university/TJ-LAW.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`tj-law-university/qr/TJ_LAW_QR_all_devices.png`](tj-law-university/qr/TJ_LAW_QR_all_devices.png)
+
+Версияи мустақил: профил ва пешрафт танҳо дар телефон; имтиҳонҳои расмӣ, китобҳо ва панели идоракунӣ — дар версияи серверӣ.
