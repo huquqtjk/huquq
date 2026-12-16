@@ -58,3 +58,14 @@
 - Як QR барои ҳамаи дастгоҳҳо: [`tj-law-university/qr/TJ_LAW_QR_all_devices.png`](tj-law-university/qr/TJ_LAW_QR_all_devices.png)
 
 Версияи мустақил: профил ва пешрафт танҳо дар телефон; имтиҳонҳои расмӣ, китобҳо ва панели идоракунӣ — дар версияи серверӣ.
+
+---
+
+## EXAM MASTER — омодагӣ ба имтиҳонҳои тестӣ
+
+Барномаи ҳафтум дар папкаи [`exam-master/`](exam-master/): 320 саволи фанни «Таърихи афкори сиёсӣ-ҳуқуқӣ» бо калиди ҷавобҳо, имтиҳонҳои 5–25-савола (100 хол), омӯзиш аз рӯйи 16 мавзӯъ, такрори фосилавии хатоҳо, таҳлили натиҷаҳо ва панели Admin бо воридоти PDF, Word ва Excel. Тоҷикӣ ва русӣ, бе интернет. Developer: LAKIMOV.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/exam-master/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master/EXAM-MASTER.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`exam-master/qr/EXAM_MASTER_QR_all_devices.png`](exam-master/qr/EXAM_MASTER_QR_all_devices.png)
