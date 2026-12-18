@@ -1,0 +1,18 @@
+{
+  "id": "/huquq/exam-master-murofia/",
+  "name": "EXAM MASTER: Мурофиаи маданӣ",
+  "short_name": "EM Мурофиа",
+  "description": "Мураббии шахсии омодагӣ ба имтиҳон: Мурофиаи маданӣ",
+  "lang": "tg",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b1e",
+  "theme_color": "#14235a",
+  "categories": ["education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

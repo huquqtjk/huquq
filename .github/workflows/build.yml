@@ -41,6 +41,8 @@ jobs:
           if [ -d tj-law-university/site ]; then cp -r tj-law-university/site _site/tj-law-university; fi
           # EXAM MASTER: https://huquqtjk.github.io/huquq/exam-master/
           if [ -d exam-master/web ]; then cp -r exam-master/web _site/exam-master; fi
+          # EXAM MASTER: Мурофиаи маданӣ: https://huquqtjk.github.io/huquq/exam-master-murofia/
+          if [ -d exam-master-murofia/web ]; then cp -r exam-master-murofia/web _site/exam-master-murofia; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

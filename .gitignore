@@ -43,3 +43,8 @@ exam-master/android/build/
 exam-master/android/app/build/
 exam-master/android/app/src/main/assets/www/
 exam-master/android/local.properties
+exam-master-murofia/android/.gradle/
+exam-master-murofia/android/build/
+exam-master-murofia/android/app/build/
+exam-master-murofia/android/app/src/main/assets/www/
+exam-master-murofia/android/local.properties

@@ -69,3 +69,14 @@
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master/EXAM-MASTER.apk
 - Як QR барои ҳамаи дастгоҳҳо: [`exam-master/qr/EXAM_MASTER_QR_all_devices.png`](exam-master/qr/EXAM_MASTER_QR_all_devices.png)
+
+---
+
+## EXAM MASTER: Мурофиаи маданӣ
+
+Барномаи ҳаштум дар папкаи [`exam-master-murofia/`](exam-master-murofia/): 350 саволи фанни «Мурофиаи маданӣ» бо калиди ҷавобҳо, 16 мавзӯъ, ҳамон режимҳо ва имкониятҳои EXAM MASTER. Барномаи алоҳида: дар як телефон бо EXAM MASTER-и якум якҷоя кор мекунад. Тоҷикӣ ва русӣ, бе интернет. Developer: LAKIMOV.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/exam-master-murofia/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master-murofia/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master-murofia/EXAM-MASTER-MUROFIA.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`exam-master-murofia/qr/EXAM_MASTER_Murofia_QR_all_devices.png`](exam-master-murofia/qr/EXAM_MASTER_Murofia_QR_all_devices.png)
