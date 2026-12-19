@@ -80,3 +80,14 @@
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master-murofia/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master-murofia/EXAM-MASTER-MUROFIA.apk
 - Як QR барои ҳамаи дастгоҳҳо: [`exam-master-murofia/qr/EXAM_MASTER_Murofia_QR_all_devices.png`](exam-master-murofia/qr/EXAM_MASTER_Murofia_QR_all_devices.png)
+
+---
+
+## EXAM MASTER: Механизмҳои ҳимояи ҳуқуқи инсон
+
+Барномаи нуҳум дар папкаи [`exam-master-mhhi/`](exam-master-mhhi/): 400 саволи фанни «Механизмҳои ҳимояи ҳуқуқи инсон» (МҲҲИ) бо калиди ҷавобҳо, 18 мавзӯъ, ҳамон режимҳо ва имкониятҳои EXAM MASTER. Барномаи алоҳида: дар як телефон бо EXAM MASTER-ҳои дигар якҷоя кор мекунад. Тоҷикӣ ва русӣ, бе интернет. Developer: LAKIMOV.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/exam-master-mhhi/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master-mhhi/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master-mhhi/EXAM-MASTER-MHHI.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`exam-master-mhhi/qr/EXAM_MASTER_MHHI_QR_all_devices.png`](exam-master-mhhi/qr/EXAM_MASTER_MHHI_QR_all_devices.png)

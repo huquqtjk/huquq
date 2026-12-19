@@ -43,6 +43,8 @@ jobs:
           if [ -d exam-master/web ]; then cp -r exam-master/web _site/exam-master; fi
           # EXAM MASTER: Мурофиаи маданӣ: https://huquqtjk.github.io/huquq/exam-master-murofia/
           if [ -d exam-master-murofia/web ]; then cp -r exam-master-murofia/web _site/exam-master-murofia; fi
+          # EXAM MASTER: Механизмҳои ҳимояи ҳуқуқи инсон: https://huquqtjk.github.io/huquq/exam-master-mhhi/
+          if [ -d exam-master-mhhi/web ]; then cp -r exam-master-mhhi/web _site/exam-master-mhhi; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
