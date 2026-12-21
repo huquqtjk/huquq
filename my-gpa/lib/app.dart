@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/l10n/framework_localizations.dart';
@@ -89,6 +90,11 @@ class _MyGpaAppState extends State<MyGpaApp> {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
+            // Pages without an app bar need the bar colors too.
+            builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+              value: systemBars(Theme.of(context).brightness),
+              child: child!,
+            ),
             home: AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
               child: switch (app.stage) {

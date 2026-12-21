@@ -9,6 +9,19 @@ const String kBodyFont = 'Fira Sans';
 /// Digits of equal width, for columns of numbers.
 const List<FontFeature> kTabular = [FontFeature.tabularFigures()];
 
+/// Clear status bar and a navigation bar that continues the page.
+SystemUiOverlayStyle systemBars(Brightness brightness) {
+  final dark = brightness == Brightness.dark;
+  final icons = dark ? Brightness.light : Brightness.dark;
+  return SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: icons,
+    statusBarBrightness: brightness,
+    systemNavigationBarColor: dark ? AppColors.dark.surface : AppColors.light.surface,
+    systemNavigationBarIconBrightness: icons,
+  );
+}
+
 ThemeData buildTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
   final c = dark ? AppColors.dark : AppColors.light;
@@ -97,7 +110,7 @@ ThemeData buildTheme(Brightness brightness) {
       scrolledUnderElevation: 0,
       centerTitle: false,
       titleTextStyle: text.titleLarge,
-      systemOverlayStyle: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      systemOverlayStyle: systemBars(brightness),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: c.surface,

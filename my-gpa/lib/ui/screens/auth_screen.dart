@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../data/auth_repository.dart';
 import '../../state/scopes.dart';
 import '../widgets/common.dart';
@@ -116,7 +117,11 @@ class _AuthScreenState extends State<AuthScreen> {
     final app = context.app;
     final text = Theme.of(context).textTheme;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: systemBars(Theme.of(context).brightness).copyWith(
+        // The top of this page is navy in both themes.
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+      ),
       child: Scaffold(
         backgroundColor: Navy.deep,
         body: SafeArea(
