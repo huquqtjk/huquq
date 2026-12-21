@@ -114,21 +114,21 @@ class _WhatIfScreenState extends State<WhatIfScreen> {
               children: [
                 Text(context.t('whatif.note'), style: text.bodySmall),
                 const SizedBox(height: 12),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      for (var n = 1; n <= kSemesterCount; n++)
-                        Padding(
-                          padding: const EdgeInsets.only(right: 8),
-                          child: ChoiceChip(
-                            label: Text(context.t('semester.short', [n])),
-                            selected: n == semester,
-                            onSelected: (_) => setState(() => _semester = n),
-                          ),
-                        ),
-                    ],
-                  ),
+                Text(context.t('stats.semester'), style: text.titleSmall),
+                const SizedBox(height: 6),
+                SegmentedButton<int>(
+                  showSelectedIcon: false,
+                  expandedInsets: EdgeInsets.zero,
+                  style: const ButtonStyle(padding: WidgetStatePropertyAll(EdgeInsets.zero)),
+                  segments: [
+                    for (var n = 1; n <= kSemesterCount; n++)
+                      ButtonSegment(
+                        value: n,
+                        label: Text('$n', semanticsLabel: context.t('semester.n', [n])),
+                      ),
+                  ],
+                  selected: {semester},
+                  onSelectionChanged: (v) => setState(() => _semester = v.first),
                 ),
                 const SizedBox(height: 12),
                 for (final r in study.semesterResults(semester))

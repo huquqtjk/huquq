@@ -47,6 +47,7 @@ ThemeData buildTheme(Brightness brightness) {
     fontSize: size,
     fontWeight: weight,
     height: height,
+    letterSpacing: 0,
     color: c.text,
   );
   TextStyle body(double size, FontWeight weight, {double height = 1.4, Color? color}) => TextStyle(
@@ -54,6 +55,7 @@ ThemeData buildTheme(Brightness brightness) {
     fontSize: size,
     fontWeight: weight,
     height: height,
+    letterSpacing: 0,
     color: color ?? c.text,
   );
 
@@ -181,6 +183,7 @@ ThemeData buildTheme(Brightness brightness) {
       titleTextStyle: body(15, FontWeight.w500, height: 1.3),
       subtitleTextStyle: body(13, FontWeight.w400, color: c.textMuted),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+      minVerticalPadding: 12,
     ),
     sliderTheme: SliderThemeData(
       trackHeight: 4,

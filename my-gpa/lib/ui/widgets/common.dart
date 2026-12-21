@@ -88,9 +88,8 @@ class SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.only(top: 26, bottom: 10),
+      padding: EdgeInsets.only(top: action == null ? 26 : 18, bottom: action == null ? 10 : 2),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
             child: Column(

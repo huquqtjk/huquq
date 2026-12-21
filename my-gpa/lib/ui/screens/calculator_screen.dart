@@ -111,7 +111,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     ),
                   ),
                   SizedBox(
-                    width: 48,
+                    width: 44,
                     child: Text(
                       row.score == null ? '' : engine.scheme.bandFor(row.score!).letter,
                       textAlign: TextAlign.center,

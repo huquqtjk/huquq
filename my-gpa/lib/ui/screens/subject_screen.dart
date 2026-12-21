@@ -226,7 +226,8 @@ class _LiveResult extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final advice = _advice(context);
 
-    Widget cell(String value, String label, {Key? valueKey}) => Expanded(
+    Widget cell(String value, String label, {Key? valueKey, int flex = 3}) => Expanded(
+      flex: flex,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -261,6 +262,7 @@ class _LiveResult extends StatelessWidget {
                 ),
                 context.t(result.isComplete ? 'score.total' : 'score.soFar'),
                 valueKey: const ValueKey('live-total'),
+                flex: 5,
               ),
               cell(
                 result.letter ?? '–',

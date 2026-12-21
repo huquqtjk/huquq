@@ -263,7 +263,15 @@ class _ChartPainter extends CustomPainter {
       if (goal == null) return;
       _dashedLine(canvas, Offset(left, y(goal!)), Offset(size.width, y(goal!)), goalPaint);
       final label = _text(goalLabel!, colors.text, weight: FontWeight.w500);
-      final at = Offset(size.width - label.width - 2, y(goal!) - label.height - 3);
+      // The label sits at the right end, on the side that the data leaves free.
+      final nearby = [
+        for (var n = values.length ~/ 2 + 1; n <= values.length; n++) ?(values[n - 1] ?? predicted[n]),
+      ];
+      final below = nearby.isNotEmpty && nearby.last >= goal!;
+      final at = Offset(
+        size.width - label.width - 2,
+        below ? y(goal!) + 3 : y(goal!) - label.height - 3,
+      );
       canvas.drawRect(at & label.size, Paint()..color = colors.surface.withValues(alpha: .85));
       label.paint(canvas, at);
     }

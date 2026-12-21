@@ -136,12 +136,17 @@ class _SubjectCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final c = context.colors;
 
-    Widget score(String label, double? value, {bool strong = false}) => Expanded(
+    Widget score(
+      String label,
+      double? value, {
+      bool strong = false,
+      String Function(double?) format = formatScore,
+    }) => Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            formatScore(value),
+            format(value),
             style: TextStyle(
               fontFamily: strong ? kDisplayFont : kBodyFont,
               fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
@@ -194,7 +199,7 @@ class _SubjectCard extends StatelessWidget {
               score(context.t('score.r2Short'), s.rating2),
               score(context.t('score.exam'), s.exam),
               score(context.t('score.total'), result.total, strong: true),
-              score('GPA', result.gpa, strong: true),
+              score('GPA', result.gpa, strong: true, format: formatGpa),
             ],
           ),
         ],

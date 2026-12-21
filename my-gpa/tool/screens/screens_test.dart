@@ -1,6 +1,7 @@
 // Renders the main pages to PNG files, for the README and for visual checks:
 //   flutter test --update-goldens tool/screens/screens_test.dart
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_gpa/app.dart';
 import 'package:my_gpa/core/l10n/l10n.dart';
@@ -46,6 +47,9 @@ void main() {
   ]) {
     testWidgets('pages, $suffix', (tester) async {
       debugDisableShadows = false;
+      // Futures cached by an earlier test belong to its clock, which has stopped.
+      rootBundle.clear();
+      imageCache.clear();
       tester.view.physicalSize = const Size(780, 1688);
       tester.view.devicePixelRatio = 2;
       tester.view.padding = const FakeViewPadding(top: 88, bottom: 48);
