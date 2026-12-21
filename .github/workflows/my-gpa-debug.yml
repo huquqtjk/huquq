@@ -1,0 +1,28 @@
+name: MY GPA debug
+on:
+  push:
+    branches: [my-gpa-dev]
+    paths: [.github/workflows/my-gpa-debug.yml]
+defaults:
+  run:
+    working-directory: my-gpa
+jobs:
+  debug:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {file: test/reports_test.dart, name: ""}
+          - {file: test/app_test.dart, name: "create an account"}
+          - {file: test/app_test.dart, name: "lock"}
+          - {file: test/app_test.dart, name: "touch saved"}
+          - {file: test/app_test.dart, name: "all pages fit: tg, Size\\(430"}
+          - {file: tool/screens/screens_test.dart, name: "light"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: 3.35.7, channel: stable, cache: true}
+      - run: sudo apt-get update -q && sudo apt-get install -yq libsqlite3-dev >/dev/null
+      - run: flutter pub get >/dev/null
+      - run: timeout 170 flutter test --update-goldens -r expanded ${{ matrix.file }} --name "${{ matrix.name }}" 2>&1 | head -c 15000
