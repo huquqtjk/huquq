@@ -52,11 +52,11 @@ jobs:
           pip install --quiet openpyxl
           python3 tool/check_reports.py build/report_samples
       - name: Расми саҳифаҳо
-        if: always()
+        if: ${{ !cancelled() }}
         run: flutter test --update-goldens tool/screens/screens_test.dart
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: MyGPA-samples
           path: |
@@ -151,7 +151,7 @@ jobs:
           working-directory: my-gpa
           script: bash tool/emulator_check.sh
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: ${{ !cancelled() }}
         with:
           name: MyGPA-emulator
           path: my-gpa/emulator-out
