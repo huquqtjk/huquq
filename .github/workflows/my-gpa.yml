@@ -159,6 +159,7 @@ jobs:
 
   ios:
     name: Лоиҳаи iOS (IPA-и беимзо)
+    # Навбати macOS дар GitHub дароз шуда метавонад, бинобар ин APK онро интизор намешавад.
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
@@ -202,7 +203,7 @@ jobs:
   preview:
     name: Натиҷаҳо барои дидан
     needs: [test, web, emulator]
-    if: always() && github.ref == 'refs/heads/my-gpa-dev'
+    if: ${{ !cancelled() && github.ref == 'refs/heads/my-gpa-dev' }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -222,7 +223,7 @@ jobs:
 
   release:
     name: Нашр дар Releases (tag my-gpa)
-    needs: [test, apk, emulator, ios, web]
+    needs: [test, apk, emulator, web]
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-24.04
     defaults:
@@ -233,9 +234,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: MyGPA-apk
-      - uses: actions/download-artifact@v4
-        with:
-          name: MyGPA-ipa
       - name: Нашр
         env:
           GH_TOKEN: ${{ github.token }}
@@ -247,4 +245,20 @@ jobs:
           else
             gh release create my-gpa --target "${{ github.sha }}" --title "$TITLE" --notes "$NOTES" --latest=false
           fi
-          gh release upload my-gpa MyGPA.apk MyGPA-unsigned.ipa --clobber
+          gh release upload my-gpa MyGPA.apk --clobber
+
+  release-ios:
+    name: IPA-и беимзо ба Releases
+    needs: [release, ios]
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: MyGPA-ipa
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload my-gpa MyGPA-unsigned.ipa --clobber -R "${{ github.repository }}"

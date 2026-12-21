@@ -55,6 +55,11 @@ flutter:
     - assets/fonts/FiraSans-SemiBold.ttf
     - assets/fonts/Montserrat-Bold.ttf
   fonts:
+    # In a browser Flutter downloads Roboto unless the app has a font with that
+    # name. The alias keeps the web version free of outside requests.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/FiraSans-Regular.ttf
     - family: Fira Sans
       fonts:
         - asset: assets/fonts/FiraSans-Regular.ttf
