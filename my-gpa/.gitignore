@@ -23,3 +23,11 @@ key.properties
 # Pictures made by tool/screens
 /tool/screens/out/
 /tool/screens/failures/
+
+# Results of local and CI checks
+/apk/
+/emulator-out/
+/ipa/
+/MyGPA.apk
+/MyGPA-unsigned.ipa
+/permissions.txt

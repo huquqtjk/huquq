@@ -79,7 +79,7 @@ void main() {
 
   group('letters', () {
     test('every border of the nine-grade scale', () {
-      const borders = {
+      final borders = {
         100.0: 'A', 95.0: 'A', 94.99: 'A-', 90.0: 'A-', 89.99: 'B+', 85.0: 'B+', 84.99: 'B', //
         80.0: 'B', 79.99: 'B-', 75.0: 'B-', 74.99: 'C+', 70.0: 'C+', 69.99: 'C', 65.0: 'C',
         64.99: 'D', 50.0: 'D', 49.99: 'F', 0.0: 'F',

@@ -1,0 +1,245 @@
+# MY GPA (папкаи my-gpa/): барномаи Flutter барои ҳисоби балҳо, баҳоҳо ва GPA.
+# APK дар Releases бо tag «my-gpa» нашр мешавад, суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/my-gpa/MyGPA.apk
+# Версияи веб (iPhone, компютер) дар my-gpa/site/ аст ва бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/my-gpa/  (саҳифаи насб: download.html)
+name: MY GPA
+
+on:
+  push:
+    branches: [main, master, my-gpa-dev]
+    paths:
+      - "my-gpa/**"
+      - "!my-gpa/site/**"
+      - "!my-gpa/**.md"
+      - ".github/workflows/my-gpa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: 3.35.7
+
+concurrency:
+  group: my-gpa-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: my-gpa
+
+jobs:
+  test:
+    name: Санҷиши формулаҳо, база, забонҳо ва саҳифаҳо
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: sudo apt-get update -q && sudo apt-get install -yq libsqlite3-dev poppler-utils
+      - run: flutter pub get
+      - name: Ҳамаи матнҳо тарҷума шудаанд
+        run: python3 tool/check_strings.py
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - name: Санҷиши файлҳои PDF ва Excel
+        run: |
+          pip install --quiet openpyxl
+          python3 tool/check_reports.py build/report_samples
+      - name: Расми саҳифаҳо
+        if: always()
+        run: flutter test --update-goldens tool/screens/screens_test.dart
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MyGPA-samples
+          path: |
+            my-gpa/build/report_samples
+            my-gpa/tool/screens/out
+          if-no-files-found: ignore
+
+  apk:
+    name: APK барои Android
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/mygpa.jks"
+            echo "MYGPA_KEYSTORE_FILE=$RUNNER_TEMP/mygpa.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд, APK бо калиди debug имзо мешавад."
+          fi
+      - run: flutter pub get
+      - name: Сохтани APK
+        env:
+          MYGPA_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          MYGPA_KEY_ALIAS: huquq
+        run: |
+          flutter build apk --release --build-number=${{ github.run_number }}
+          cp build/app/outputs/flutter-apk/app-release.apk MyGPA.apk
+      - name: Санҷиши APK (имзо, иҷозатҳо, офлайн будан)
+        run: |
+          TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$TOOLS/aapt2" dump badging MyGPA.apk | grep -E "^package|dkVersion|^application-label:"
+          "$TOOLS/aapt2" dump permissions MyGPA.apk | tee permissions.txt
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::Барнома бояд офлайн бошад, вале APK иҷозати INTERNET мепурсад"; exit 1
+          fi
+          "$TOOLS/apksigner" verify --print-certs MyGPA.apk | grep -v "^WARNING"
+          ls -l MyGPA.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyGPA-apk
+          path: my-gpa/MyGPA.apk
+
+  emulator:
+    name: Санҷиш дар эмулятори Android
+    needs: apk
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: MyGPA-apk
+          path: my-gpa/apk
+      - name: Шитобдиҳии эмулятор
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - run: flutter pub get
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          working-directory: my-gpa
+          script: bash tool/emulator_check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: MyGPA-emulator
+          path: my-gpa/emulator-out
+          if-no-files-found: ignore
+
+  ios:
+    name: Лоиҳаи iOS (IPA-и беимзо)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+      - name: Бастани IPA-и беимзо
+        run: |
+          mkdir -p ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app ipa/Payload/
+          (cd ipa && zip -qry ../MyGPA-unsigned.ipa Payload)
+          ls -l MyGPA-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyGPA-ipa
+          path: my-gpa/MyGPA-unsigned.ipa
+
+  web:
+    name: Версияи веб (iPhone ва компютер)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href ./ --build-number=${{ github.run_number }}
+      - run: python3 tool/build_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyGPA-site
+          path: my-gpa/site
+
+  # Танҳо дар шохаи корӣ: натиҷаҳоро ба шохаи муваққатӣ мегузорад.
+  preview:
+    name: Натиҷаҳо барои дидан
+    needs: [test, web, emulator]
+    if: always() && github.ref == 'refs/heads/my-gpa-dev'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          pattern: MyGPA-*
+      - run: |
+          rm -rf out/MyGPA-apk out/MyGPA-ipa
+          git config user.name "Claude" && git config user.email "noreply@anthropic.com"
+          git checkout -q --orphan my-gpa-preview && git reset -q
+          git add -f out && git commit -qm "MY GPA: натиҷаҳои санҷиш" && git push -qf origin my-gpa-preview
+
+  release:
+    name: Нашр дар Releases (tag my-gpa)
+    needs: [test, apk, emulator, ios, web]
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: MyGPA-apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: MyGPA-ipa
+      - name: Нашр
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="MY GPA 1.0.${{ github.run_number }} (Android)"
+          NOTES=$(cat my-gpa/docs/release_notes.md; echo; echo "Сохтан №${{ github.run_number }}.")
+          if gh release view my-gpa >/dev/null 2>&1; then
+            gh release edit my-gpa --title "$TITLE" --notes "$NOTES" --latest=false
+          else
+            gh release create my-gpa --target "${{ github.sha }}" --title "$TITLE" --notes "$NOTES" --latest=false
+          fi
+          gh release upload my-gpa MyGPA.apk MyGPA-unsigned.ipa --clobber

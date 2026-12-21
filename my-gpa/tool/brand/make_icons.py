@@ -1,6 +1,6 @@
 """Builds every icon of the app from the original logo.
 
-    python3 tool/brand/make_icons.py [android] [ios]
+    python3 tool/brand/make_icons.py [android] [ios] [web]
 
 Needs Pillow, OpenCV and numpy. The app itself does not use this script.
 """
@@ -29,8 +29,8 @@ def field(size: int) -> np.ndarray:
     """Navy with the soft light of the original (brighter at the upper left)."""
     t = np.linspace(0, 1, size, dtype=np.float32)
     k = np.clip((t[None, :] + t[:, None]) / 2, 0, 1)[..., None]
-    a = np.array([56, 41, 11], np.float32)  # BGR
-    b = np.array([39, 26, 3], np.float32)
+    a = np.array([56, 42, 12], np.float32)  # BGR
+    b = np.array([33, 21, 1], np.float32)
     return (a * (1 - k) + b * k).astype(np.uint8)
 
 
@@ -40,8 +40,8 @@ def emblem(size: int, zoom: float) -> Image.Image:
     m = np.float32([[zoom, 0, size / 2 - cx * zoom], [0, zoom, size / 2 - cy * zoom]])
     flags = cv2.INTER_AREA if zoom < 1 else cv2.INTER_CUBIC
     art = cv2.warpAffine(logo, m, (size, size), flags=flags)
-    mask = cv2.erode(frame, np.ones((25, 25), np.uint8))
-    mask = cv2.GaussianBlur(mask, (0, 0), 14)
+    mask = cv2.erode(frame, np.ones((61, 61), np.uint8))
+    mask = cv2.GaussianBlur(mask, (0, 0), 30)
     mask = cv2.warpAffine(mask, m, (size, size), flags=cv2.INTER_LINEAR)
     k = (mask.astype(np.float32) / 255)[..., None]
     out = art.astype(np.float32) * k + field(size).astype(np.float32) * (1 - k)
@@ -103,3 +103,12 @@ if "ios" in sys.argv:
     for name, k in (("LaunchImage.png", 1), ("LaunchImage@2x.png", 2), ("LaunchImage@3x.png", 3)):
         scaled(full, 128 * k).save(launch / name)
     print("ios icons written")
+
+if "web" in sys.argv:
+    icons = root / "web/icons"
+    icons.mkdir(parents=True, exist_ok=True)
+    for name, size in (("icon-192", 192), ("icon-512", 512), ("apple-touch-icon", 180), ("icon-64", 64)):
+        scaled(full, size).save(icons / f"{name}.png")
+    # Maskable: the emblem stays inside the middle 80 percent.
+    scaled(emblem(1024, 1024 / 1330), 512).save(icons / "maskable-512.png")
+    print("web icons written")

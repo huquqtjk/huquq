@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_gpa/core/l10n/l10n.dart';
 import 'package:my_gpa/domain/grading.dart';

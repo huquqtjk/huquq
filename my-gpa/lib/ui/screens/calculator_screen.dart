@@ -4,7 +4,6 @@ import '../../core/format.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
-import '../../domain/gpa_engine.dart';
 import '../../domain/models.dart';
 import '../../state/scopes.dart';
 import '../widgets/common.dart';

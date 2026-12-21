@@ -5,14 +5,20 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The signing key comes from the environment (GitHub Secrets). Without it the
+// APK is signed with the debug key and is only good for testing.
+val keystorePath: String? = System.getenv("MYGPA_KEYSTORE_FILE")
+
 android {
-    namespace = "tj.huquq.my_gpa"
+    namespace = "tj.huquq.mygpa"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+        // flutter_local_notifications uses java.time on old Android versions.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
@@ -20,23 +26,36 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "tj.huquq.my_gpa"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        applicationId = "tj.huquq.mygpa"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
-    buildTypes {
-        release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+    signingConfigs {
+        if (keystorePath != null) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("MYGPA_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("MYGPA_KEY_ALIAS")
+                keyPassword = System.getenv("MYGPA_KEYSTORE_PASSWORD")
+            }
         }
     }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // The biometric prompt needs an AppCompat theme on Android 8 and older.
+    implementation("androidx.appcompat:appcompat:1.7.0")
 }
 
 flutter {
