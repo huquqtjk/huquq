@@ -35,6 +35,9 @@ dependencies:
   printing: ^5.13.4
   share_plus: ^10.1.4
   file_selector: ^1.0.3
+  # Used by pdf. Version 4.11 calls an archive API that the archive release
+  # for this Dart SDK does not have yet.
+  image: ">=4.3.0 <4.6.0"
 
 dev_dependencies:
   flutter_test:

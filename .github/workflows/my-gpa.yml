@@ -188,7 +188,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href /huquq/my-gpa/ --build-number=${{ github.run_number }}
-      - run: python3 tool/build_site.py
+      - run: python3 tool/build_site.py && cp pubspec.lock site/
       - uses: actions/upload-artifact@v4
         with:
           name: MyGPA-site
@@ -211,6 +211,7 @@ jobs:
           pattern: MyGPA-*
       - run: |
           rm -rf out/MyGPA-apk out/MyGPA-ipa
+          ls -R out | head -80
           git config user.name "Claude" && git config user.email "noreply@anthropic.com"
           git checkout -q --orphan my-gpa-preview && git reset -q
           git add -f out && git commit -qm "MY GPA: натиҷаҳои санҷиш" && git push -qf origin my-gpa-preview

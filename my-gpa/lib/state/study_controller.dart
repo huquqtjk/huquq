@@ -243,12 +243,21 @@ class StudyController extends ChangeNotifier {
 
   void _finished({required bool ok}) {
     _pending--;
+    if (_disposed) return;
     if (!ok) {
       _saveState = SaveState.failed;
     } else if (_pending == 0 && _saveState != SaveState.failed) {
       _saveState = SaveState.saved;
     }
     notifyListeners();
+  }
+
+  bool _disposed = false;
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
   }
 
   /// Completes when every change so far is stored.

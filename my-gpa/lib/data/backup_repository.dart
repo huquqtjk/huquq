@@ -117,7 +117,8 @@ class BackupRepository {
       }
       var hasActive = false;
       int? lastId;
-      for (final r in parsed.records) {
+      // Oldest first, so that new ids keep the order of the archive.
+      for (final r in parsed.records.reversed) {
         final activate = r.active && !hasActive;
         hasActive |= activate;
         lastId = await study.insertRecord(

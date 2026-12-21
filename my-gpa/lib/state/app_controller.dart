@@ -127,7 +127,9 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     study.removeListener(_onStudyChanged);
-    unawaited(_db?.close());
+    // The last changes are written before the database closes.
+    final db = _db;
+    if (db != null) unawaited(study.flush().then((_) => db.close()));
     study.dispose();
     super.dispose();
   }
