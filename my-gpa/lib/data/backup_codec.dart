@@ -35,21 +35,23 @@ class BackupCodec {
       secretKey: SecretKey(key),
       nonce: randomBytes(cipher.nonceLength),
     );
-    return utf8.encode(jsonEncode({
-      'magic': magic,
-      'version': formatVersion,
-      'kdf': {
-        'name': kdf.kind.name,
-        'm': kdf.memoryKiB,
-        't': kdf.iterations,
-        'p': kdf.parallelism,
-        'salt': base64Encode(salt),
-      },
-      'cipher': 'aes-256-gcm',
-      'nonce': base64Encode(box.nonce),
-      'mac': base64Encode(box.mac.bytes),
-      'data': base64Encode(box.cipherText),
-    }));
+    return utf8.encode(
+      jsonEncode({
+        'magic': magic,
+        'version': formatVersion,
+        'kdf': {
+          'name': kdf.kind.name,
+          'm': kdf.memoryKiB,
+          't': kdf.iterations,
+          'p': kdf.parallelism,
+          'salt': base64Encode(salt),
+        },
+        'cipher': 'aes-256-gcm',
+        'nonce': base64Encode(box.nonce),
+        'mac': base64Encode(box.mac.bytes),
+        'data': base64Encode(box.cipherText),
+      }),
+    );
   }
 
   Future<Map<String, Object?>> decode(List<int> bytes, String password) async {
@@ -70,10 +72,10 @@ class BackupCodec {
       final header = Map<String, Object?>.from(envelope['kdf']! as Map);
       final used = switch (header['name']) {
         'argon2id' => Kdf.argon2id(
-            memoryKiB: header['m']! as int,
-            iterations: header['t']! as int,
-            parallelism: header['p']! as int,
-          ),
+          memoryKiB: header['m']! as int,
+          iterations: header['t']! as int,
+          parallelism: header['p']! as int,
+        ),
         'pbkdf2' => Kdf.pbkdf2(iterations: header['t']! as int),
         _ => throw const BackupException(BackupProblem.damaged),
       };

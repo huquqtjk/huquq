@@ -113,8 +113,8 @@ class FakeFiles implements FileService {
 
 class TestPhone {
   TestPhone({String path = inMemoryDatabasePath, DateTime? now})
-      : database = FakeDatabase(path),
-        now = now ?? DateTime(2026, 12, 21, 18, 30);
+    : database = FakeDatabase(path),
+      now = now ?? DateTime(2026, 12, 21, 18, 30);
 
   final FakeDatabase database;
   final FakeBiometrics biometrics = FakeBiometrics();
@@ -123,16 +123,16 @@ class TestPhone {
   DateTime now;
 
   AppController controller() => AppController(
-        AppServices(
-          database: database,
-          biometrics: biometrics,
-          notifications: notifications,
-          files: files,
-          passwordKdf: fastKdf,
-          backupKdf: fastBackupKdf,
-          clock: () => now,
-        ),
-      );
+    AppServices(
+      database: database,
+      biometrics: biometrics,
+      notifications: notifications,
+      files: files,
+      passwordKdf: fastKdf,
+      backupKdf: fastBackupKdf,
+      clock: () => now,
+    ),
+  );
 }
 
 /// Loads the real fonts, so that screenshots show text instead of boxes.
@@ -148,10 +148,46 @@ Future<void> loadAppFonts() async {
 }
 
 const List<List<String>> demoNames = [
-  ['Назарияи давлат ва ҳуқуқ', 'Таърихи халқи тоҷик', 'Забони тоҷикӣ', 'Фалсафа', 'Забони англисӣ', 'Технологияи иттилоотӣ', 'Ҳуқуқи конститутсионӣ', 'Мантиқ'],
-  ['Таърихи давлат ва ҳуқуқ', 'Ҳуқуқи маъмурӣ', 'Забони русӣ', 'Сиёсатшиносӣ', 'Ҳуқуқи римӣ', 'Иқтисодиёт', 'Мақомоти ҳифзи ҳуқуқ', 'Тарбияи ҷисмонӣ'],
-  ['Ҳуқуқи гражданӣ 1', 'Ҳуқуқи ҷиноятӣ 1', 'Ҳуқуқи меҳнатӣ', 'Ҳуқуқи молиявӣ', 'Ҳуқуқи оилавӣ', 'Ҳуқуқи байналмилалӣ', 'Криминология', 'Омори ҳуқуқӣ'],
-  ['Ҳуқуқи гражданӣ 2', 'Ҳуқуқи ҷиноятӣ 2', 'Ҳуқуқи замин', 'Ҳуқуқи андоз', 'Ҳуқуқи экологӣ', 'Ҳуқуқи инсон', 'Тибби судӣ', 'Равоншиносии ҳуқуқӣ'],
+  [
+    'Назарияи давлат ва ҳуқуқ',
+    'Таърихи халқи тоҷик',
+    'Забони тоҷикӣ',
+    'Фалсафа',
+    'Забони англисӣ',
+    'Технологияи иттилоотӣ',
+    'Ҳуқуқи конститутсионӣ',
+    'Мантиқ',
+  ],
+  [
+    'Таърихи давлат ва ҳуқуқ',
+    'Ҳуқуқи маъмурӣ',
+    'Забони русӣ',
+    'Сиёсатшиносӣ',
+    'Ҳуқуқи римӣ',
+    'Иқтисодиёт',
+    'Мақомоти ҳифзи ҳуқуқ',
+    'Тарбияи ҷисмонӣ',
+  ],
+  [
+    'Ҳуқуқи гражданӣ 1',
+    'Ҳуқуқи ҷиноятӣ 1',
+    'Ҳуқуқи меҳнатӣ',
+    'Ҳуқуқи молиявӣ',
+    'Ҳуқуқи оилавӣ',
+    'Ҳуқуқи байналмилалӣ',
+    'Криминология',
+    'Омори ҳуқуқӣ',
+  ],
+  [
+    'Ҳуқуқи гражданӣ 2',
+    'Ҳуқуқи ҷиноятӣ 2',
+    'Ҳуқуқи замин',
+    'Ҳуқуқи андоз',
+    'Ҳуқуқи экологӣ',
+    'Ҳуқуқи инсон',
+    'Тибби судӣ',
+    'Равоншиносии ҳуқуқӣ',
+  ],
   ['Мурофиаи гражданӣ', 'Мурофиаи ҷиноятӣ', 'Криминалистика', 'Ҳуқуқи соҳибкорӣ', '', '', '', ''],
 ];
 

@@ -79,18 +79,22 @@ class _SubjectScreenState extends State<SubjectScreen> {
     final id = '${widget.semester}-$_position';
     final text = Theme.of(context).textTheme;
 
-    Widget score(String keyName, String label, double? value, Subject Function(double?) apply,
-            {bool last = false}) =>
-        Expanded(
-          child: NumberField(
-            key: ValueKey('$keyName-$id'),
-            label: label,
-            large: true,
-            value: value,
-            action: last ? TextInputAction.done : TextInputAction.next,
-            onChanged: (v) => _update(apply(v)),
-          ),
-        );
+    Widget score(
+      String keyName,
+      String label,
+      double? value,
+      Subject Function(double?) apply, {
+      bool last = false,
+    }) => Expanded(
+      child: NumberField(
+        key: ValueKey('$keyName-$id'),
+        label: label,
+        large: true,
+        value: value,
+        action: last ? TextInputAction.done : TextInputAction.next,
+        onChanged: (v) => _update(apply(v)),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -124,15 +128,27 @@ class _SubjectScreenState extends State<SubjectScreen> {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              score('r1', context.t('score.r1'), s.rating1,
-                  (v) => _subject.copyWith(rating1: () => v)),
+              score(
+                'r1',
+                context.t('score.r1'),
+                s.rating1,
+                (v) => _subject.copyWith(rating1: () => v),
+              ),
               const SizedBox(width: 10),
-              score('r2', context.t('score.r2'), s.rating2,
-                  (v) => _subject.copyWith(rating2: () => v)),
+              score(
+                'r2',
+                context.t('score.r2'),
+                s.rating2,
+                (v) => _subject.copyWith(rating2: () => v),
+              ),
               const SizedBox(width: 10),
-              score('exam', context.t('score.exam'), s.exam,
-                  (v) => _subject.copyWith(exam: () => v),
-                  last: true),
+              score(
+                'exam',
+                context.t('score.exam'),
+                s.exam,
+                (v) => _subject.copyWith(exam: () => v),
+                last: true,
+              ),
             ],
           ),
           const SizedBox(height: 8),
@@ -211,24 +227,24 @@ class _LiveResult extends StatelessWidget {
     final advice = _advice(context);
 
     Widget cell(String value, String label, {Key? valueKey}) => Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                key: valueKey,
-                style: const TextStyle(
-                  fontFamily: kDisplayFont,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 28,
-                  height: 1.15,
-                  color: Navy.text,
-                ),
-              ),
-              Text(label, style: text.bodySmall!.copyWith(color: Navy.textMuted)),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            key: valueKey,
+            style: const TextStyle(
+              fontFamily: kDisplayFont,
+              fontWeight: FontWeight.w700,
+              fontSize: 28,
+              height: 1.15,
+              color: Navy.text,
+            ),
           ),
-        );
+          Text(label, style: text.bodySmall!.copyWith(color: Navy.textMuted)),
+        ],
+      ),
+    );
 
     return Container(
       padding: const EdgeInsets.all(18),
@@ -240,9 +256,9 @@ class _LiveResult extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               cell(
-                formatScore(result.isComplete || result.subject.hasAnyScore
-                    ? result.accumulated
-                    : null),
+                formatScore(
+                  result.isComplete || result.subject.hasAnyScore ? result.accumulated : null,
+                ),
                 context.t(result.isComplete ? 'score.total' : 'score.soFar'),
                 valueKey: const ValueKey('live-total'),
               ),

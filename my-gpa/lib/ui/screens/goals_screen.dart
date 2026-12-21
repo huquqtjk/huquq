@@ -28,10 +28,7 @@ class GoalsScreen extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              color: Navy.field,
-              borderRadius: BorderRadius.circular(24),
-            ),
+            decoration: BoxDecoration(color: Navy.field, borderRadius: BorderRadius.circular(24)),
             child: Column(
               children: [
                 GRing(gpa: study.overall.gpa, max: max, goal: plan?.goal, size: 190),
@@ -86,15 +83,15 @@ class GoalsScreen extends StatelessWidget {
   }
 
   Widget _line(BuildContext context, String label, String value) => Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-        child: Row(
-          children: [
-            Expanded(child: Text(label)),
-            const SizedBox(width: 12),
-            Text(value, style: Theme.of(context).textTheme.titleMedium),
-          ],
-        ),
-      );
+    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+    child: Row(
+      children: [
+        Expanded(child: Text(label)),
+        const SizedBox(width: 12),
+        Text(value, style: Theme.of(context).textTheme.titleMedium),
+      ],
+    ),
+  );
 
   String _verdict(BuildContext context, GoalPlan plan) {
     final goal = formatGpa(plan.goal);

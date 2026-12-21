@@ -9,12 +9,12 @@ enum KdfKind { argon2id, pbkdf2 }
 /// A password-based key derivation function with its cost.
 class Kdf {
   const Kdf.argon2id({required this.memoryKiB, required this.iterations, this.parallelism = 1})
-      : kind = KdfKind.argon2id;
+    : kind = KdfKind.argon2id;
 
   const Kdf.pbkdf2({required this.iterations})
-      : kind = KdfKind.pbkdf2,
-        memoryKiB = 0,
-        parallelism = 1;
+    : kind = KdfKind.pbkdf2,
+      memoryKiB = 0,
+      parallelism = 1;
 
   /// Argon2id with the OWASP minimum cost: 19 MiB, 2 passes.
   static const Kdf standard = Kdf.argon2id(memoryKiB: 19456, iterations: 2);
@@ -49,33 +49,30 @@ Future<List<int>> _derive(_Job job) async {
   final secret = SecretKey(utf8.encode(job.password));
   final key = switch (job.kind) {
     KdfKind.argon2id => await Argon2id(
-        memory: job.m,
-        iterations: job.t,
-        parallelism: job.p,
-        hashLength: 32,
-      ).deriveKey(secretKey: secret, nonce: job.salt),
+      memory: job.m,
+      iterations: job.t,
+      parallelism: job.p,
+      hashLength: 32,
+    ).deriveKey(secretKey: secret, nonce: job.salt),
     KdfKind.pbkdf2 => await Pbkdf2(
-        macAlgorithm: Hmac.sha256(),
-        iterations: job.t,
-        bits: 256,
-      ).deriveKey(secretKey: secret, nonce: job.salt),
+      macAlgorithm: Hmac.sha256(),
+      iterations: job.t,
+      bits: 256,
+    ).deriveKey(secretKey: secret, nonce: job.salt),
   };
   return key.extractBytes();
 }
 
 /// Derives 32 bytes from a password. On phones this runs on a background
 /// isolate, so that the interface stays smooth.
-Future<List<int>> deriveKey(String password, List<int> salt, Kdf kdf) => compute(
-      _derive,
-      (
-        password: password,
-        salt: salt,
-        kind: kdf.kind,
-        m: kdf.memoryKiB,
-        t: kdf.iterations,
-        p: kdf.parallelism,
-      ),
-    );
+Future<List<int>> deriveKey(String password, List<int> salt, Kdf kdf) => compute(_derive, (
+  password: password,
+  salt: salt,
+  kind: kdf.kind,
+  m: kdf.memoryKiB,
+  t: kdf.iterations,
+  p: kdf.parallelism,
+));
 
 /// Stores passwords as `kind$m$t$p$salt$hash`. The password itself is never
 /// written anywhere.

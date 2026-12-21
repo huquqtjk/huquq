@@ -67,16 +67,13 @@ class _SemesterChartState extends State<SemesterChart> {
           height: 22,
           child: n == null
               ? (widget.predicted.isEmpty && widget.goal == null
-                  ? Text(context.t('chart.hint'), style: text.bodySmall)
-                  : _legend(context))
+                    ? Text(context.t('chart.hint'), style: text.bodySmall)
+                    : _legend(context))
               : Text.rich(
                   TextSpan(
                     children: [
                       TextSpan(text: '${context.t('semester.n', [n])}: '),
-                      TextSpan(
-                        text: widget.format(real ?? guess!),
-                        style: text.titleSmall,
-                      ),
+                      TextSpan(text: widget.format(real ?? guess!), style: text.titleSmall),
                       if (real == null) TextSpan(text: ' (${context.t('chart.forecast')})'),
                     ],
                   ),
@@ -119,10 +116,10 @@ class _SemesterChartState extends State<SemesterChart> {
     final c = context.colors;
     final style = Theme.of(context).textTheme.bodySmall;
     Widget key(bool dashed) => SizedBox(
-          width: 20,
-          height: 10,
-          child: CustomPaint(painter: _KeyPainter(c.teal, dashed: dashed)),
-        );
+      width: 20,
+      height: 10,
+      child: CustomPaint(painter: _KeyPainter(c.teal, dashed: dashed)),
+    );
     return Row(
       children: [
         key(false),
@@ -133,11 +130,7 @@ class _SemesterChartState extends State<SemesterChart> {
           key(true),
           const SizedBox(width: 6),
           Flexible(
-            child: Text(
-              context.t('chart.forecast'),
-              style: style,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(context.t('chart.forecast'), style: style, overflow: TextOverflow.ellipsis),
           ),
         ],
       ],
@@ -145,10 +138,10 @@ class _SemesterChartState extends State<SemesterChart> {
   }
 
   String _describe(BuildContext context) => [
-        widget.name,
-        for (final (i, v) in widget.values.indexed)
-          if (v != null) '${context.t('semester.n', [i + 1])}: ${widget.format(v)}',
-      ].join('. ');
+    widget.name,
+    for (final (i, v) in widget.values.indexed)
+      if (v != null) '${context.t('semester.n', [i + 1])}: ${widget.format(v)}',
+  ].join('. ');
 }
 
 class _KeyPainter extends CustomPainter {
@@ -175,14 +168,7 @@ class _KeyPainter extends CustomPainter {
   bool shouldRepaint(_KeyPainter old) => old.color != color || old.dashed != dashed;
 }
 
-void _dashedLine(
-  Canvas canvas,
-  Offset a,
-  Offset b,
-  Paint paint, {
-  double on = 6,
-  double off = 4,
-}) {
+void _dashedLine(Canvas canvas, Offset a, Offset b, Paint paint, {double on = 6, double off = 4}) {
   final length = (b - a).distance;
   if (length == 0) return;
   final step = (b - a) / length;
@@ -219,20 +205,19 @@ class _ChartPainter extends CustomPainter {
   static const double _bottom = 24;
   static const double _top = 16;
 
-  TextPainter _text(String text, Color color, {FontWeight weight = FontWeight.w400}) =>
-      TextPainter(
-        text: TextSpan(
-          text: text,
-          style: TextStyle(
-            fontFamily: kBodyFont,
-            fontSize: 12,
-            fontWeight: weight,
-            color: color,
-            fontFeatures: kTabular,
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
+  TextPainter _text(String text, Color color, {FontWeight weight = FontWeight.w400}) => TextPainter(
+    text: TextSpan(
+      text: text,
+      style: TextStyle(
+        fontFamily: kBodyFont,
+        fontSize: 12,
+        fontWeight: weight,
+        color: color,
+        fontFeatures: kTabular,
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -279,10 +264,7 @@ class _ChartPainter extends CustomPainter {
       _dashedLine(canvas, Offset(left, y(goal!)), Offset(size.width, y(goal!)), goalPaint);
       final label = _text(goalLabel!, colors.text, weight: FontWeight.w500);
       final at = Offset(size.width - label.width - 2, y(goal!) - label.height - 3);
-      canvas.drawRect(
-        at & label.size,
-        Paint()..color = colors.surface.withValues(alpha: .85),
-      );
+      canvas.drawRect(at & label.size, Paint()..color = colors.surface.withValues(alpha: .85));
       label.paint(canvas, at);
     }
 
@@ -409,8 +391,9 @@ class CountBars extends StatelessWidget {
                               height: 14,
                               decoration: BoxDecoration(
                                 color: c.teal,
-                                borderRadius:
-                                    const BorderRadius.horizontal(right: Radius.circular(4)),
+                                borderRadius: const BorderRadius.horizontal(
+                                  right: Radius.circular(4),
+                                ),
                               ),
                             ),
                           const SizedBox(width: 8),

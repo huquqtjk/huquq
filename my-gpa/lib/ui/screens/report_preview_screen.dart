@@ -58,16 +58,16 @@ class _ReportPreviewScreenState extends State<ReportPreviewScreen> {
   }
 
   Future<ExportFile> _pdfFile() async => ExportFile(
-        name: '${_data.fileName(fileDate(_data.createdAt))}.pdf',
-        mimeType: ExportFile.pdf,
-        bytes: await _pdf!,
-      );
+    name: '${_data.fileName(fileDate(_data.createdAt))}.pdf',
+    mimeType: ExportFile.pdf,
+    bytes: await _pdf!,
+  );
 
   ExportFile _xlsxFile() => ExportFile(
-        name: '${_data.fileName(fileDate(_data.createdAt))}.xlsx',
-        mimeType: ExportFile.xlsx,
-        bytes: buildXlsx(_data),
-      );
+    name: '${_data.fileName(fileDate(_data.createdAt))}.xlsx',
+    mimeType: ExportFile.xlsx,
+    bytes: buildXlsx(_data),
+  );
 
   Future<void> _print() async {
     final files = context.readApp.services.files;
@@ -85,76 +85,74 @@ class _ReportPreviewScreenState extends State<ReportPreviewScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(_data.title)),
-        body: FutureBuilder<Uint8List>(
-          future: _pdf,
-          builder: (context, snapshot) {
-            if (snapshot.hasError) {
-              return PageList(
-                children: [
-                  EmptyNote(icon: Icons.error_outline, text: context.t('export.failed')),
-                ],
-              );
-            }
-            if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
-            // The PDF renderer for browsers would have to be downloaded, and the
-            // web version must stay offline too.
-            if (kIsWeb) return _Outline(data: _data);
-            return PdfPreview(
-              build: (_) => snapshot.data!,
-              initialPageFormat: PdfPageFormat.a4,
-              useActions: false,
-              canChangePageFormat: false,
-              canChangeOrientation: false,
-              canDebug: false,
-              scrollViewDecoration: BoxDecoration(color: context.colors.background),
-              pdfPreviewPageDecoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: context.colors.line),
-              ),
-              onError: (context, _) => Padding(
-                padding: const EdgeInsets.all(kPagePadding),
-                child: Text(context.t('export.previewFailed')),
-              ),
-            );
-          },
-        ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(kPagePadding, 10, kPagePadding, 12),
-            child: Row(
-              children: [
-                Expanded(
-                  child: FilledButton.icon(
-                    style: FilledButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: _exportPdf,
-                    icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
-                    label: const Text('PDF'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: () => offerExport(context, _xlsxFile()),
-                    icon: const Icon(Icons.table_chart_outlined, size: 20),
-                    label: const Text('Excel'),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: _print,
-                    icon: const Icon(Icons.print_outlined, size: 20),
-                    label: Text(context.t('export.print')),
-                  ),
-                ),
-              ],
-            ),
+    appBar: AppBar(title: Text(_data.title)),
+    body: FutureBuilder<Uint8List>(
+      future: _pdf,
+      builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return PageList(
+            children: [EmptyNote(icon: Icons.error_outline, text: context.t('export.failed'))],
+          );
+        }
+        if (!snapshot.hasData) return const Center(child: CircularProgressIndicator());
+        // The PDF renderer for browsers would have to be downloaded, and the
+        // web version must stay offline too.
+        if (kIsWeb) return _Outline(data: _data);
+        return PdfPreview(
+          build: (_) => snapshot.data!,
+          initialPageFormat: PdfPageFormat.a4,
+          useActions: false,
+          canChangePageFormat: false,
+          canChangeOrientation: false,
+          canDebug: false,
+          scrollViewDecoration: BoxDecoration(color: context.colors.background),
+          pdfPreviewPageDecoration: BoxDecoration(
+            color: Colors.white,
+            border: Border.all(color: context.colors.line),
           ),
+          onError: (context, _) => Padding(
+            padding: const EdgeInsets.all(kPagePadding),
+            child: Text(context.t('export.previewFailed')),
+          ),
+        );
+      },
+    ),
+    bottomNavigationBar: SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(kPagePadding, 10, kPagePadding, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: _exportPdf,
+                icon: const Icon(Icons.picture_as_pdf_outlined, size: 20),
+                label: const Text('PDF'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: () => offerExport(context, _xlsxFile()),
+                icon: const Icon(Icons.table_chart_outlined, size: 20),
+                label: const Text('Excel'),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(padding: EdgeInsets.zero),
+                onPressed: _print,
+                icon: const Icon(Icons.print_outlined, size: 20),
+                label: Text(context.t('export.print')),
+              ),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Key figures of the document, where the PDF itself cannot be drawn.
@@ -169,15 +167,15 @@ class _Outline extends StatelessWidget {
     final summary = single == null ? data.overall : data.summaryOf(single);
     final text = Theme.of(context).textTheme;
     Widget line(String label, String value) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Row(
-            children: [
-              Expanded(child: Text(label)),
-              const SizedBox(width: 12),
-              Text(value, style: text.titleMedium),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          const SizedBox(width: 12),
+          Text(value, style: text.titleMedium),
+        ],
+      ),
+    );
     return PageList(
       children: [
         Text(context.t('report.webPreview'), style: text.bodySmall),

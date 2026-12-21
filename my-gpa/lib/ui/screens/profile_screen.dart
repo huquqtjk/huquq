@@ -42,26 +42,26 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   void _save(String _) => context.readApp.updateProfile(
-        fullName: _fullName.text,
-        university: _university.text,
-        faculty: _faculty.text,
-        specialty: _specialty.text,
-      );
+    fullName: _fullName.text,
+    university: _university.text,
+    faculty: _faculty.text,
+    specialty: _specialty.text,
+  );
 
   @override
   Widget build(BuildContext context) {
     Widget field(TextEditingController controller, String key, {bool last = false}) => Padding(
-          padding: const EdgeInsets.only(bottom: 14),
-          child: TextField(
-            key: ValueKey(key),
-            controller: controller,
-            textCapitalization: TextCapitalization.words,
-            textInputAction: last ? TextInputAction.done : TextInputAction.next,
-            inputFormatters: [LengthLimitingTextInputFormatter(120)],
-            decoration: InputDecoration(labelText: context.t(key)),
-            onChanged: _save,
-          ),
-        );
+      padding: const EdgeInsets.only(bottom: 14),
+      child: TextField(
+        key: ValueKey(key),
+        controller: controller,
+        textCapitalization: TextCapitalization.words,
+        textInputAction: last ? TextInputAction.done : TextInputAction.next,
+        inputFormatters: [LengthLimitingTextInputFormatter(120)],
+        decoration: InputDecoration(labelText: context.t(key)),
+        onChanged: _save,
+      ),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(context.t('profile.title'))),
       body: PageList(

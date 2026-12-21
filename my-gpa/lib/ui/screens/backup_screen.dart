@@ -45,77 +45,77 @@ class _BackupScreenState extends State<BackupScreen> {
   }
 
   Future<void> _create() => _run(() async {
-        final app = context.readApp;
-        final password = await showFormSheet<String>(
-          context,
-          (context) => const _PasswordForm(creating: true),
-        );
-        if (password == null) return;
-        final file = await app.createBackup(password);
-        if (!mounted) return;
-        if (await offerExport(context, file)) await app.markBackupDone();
-      });
+    final app = context.readApp;
+    final password = await showFormSheet<String>(
+      context,
+      (context) => const _PasswordForm(creating: true),
+    );
+    if (password == null) return;
+    final file = await app.createBackup(password);
+    if (!mounted) return;
+    if (await offerExport(context, file)) await app.markBackupDone();
+  });
 
   static String _problemKey(BackupProblem p) => switch (p) {
-        BackupProblem.notABackup => 'backup.notABackup',
-        BackupProblem.newerVersion => 'backup.newerVersion',
-        BackupProblem.wrongPassword => 'backup.wrongPassword',
-        BackupProblem.damaged => 'backup.damaged',
-      };
+    BackupProblem.notABackup => 'backup.notABackup',
+    BackupProblem.newerVersion => 'backup.newerVersion',
+    BackupProblem.wrongPassword => 'backup.wrongPassword',
+    BackupProblem.damaged => 'backup.damaged',
+  };
 
   Future<void> _restore() => _run(() async {
-        final app = context.readApp;
-        final List<int>? bytes;
-        try {
-          bytes = await app.services.files.pick();
-        } catch (_) {
-          if (mounted) showMessage(context, context.t('backup.cannotOpen'));
-          return;
-        }
-        if (bytes == null || !mounted) return;
-        final password = await showFormSheet<String>(
-          context,
-          (context) => const _PasswordForm(creating: false),
-        );
-        if (password == null) return;
-        try {
-          final payload = await app.readBackup(bytes, password);
-          final preview = app.previewBackup(payload);
-          if (!mounted) return;
-          final yes = await confirm(
-            context,
-            title: context.t('backup.confirmTitle'),
-            text: context.t('backup.confirmText', [
-              preview.owner,
-              preview.exportedAt == null ? '–' : formatDateTime(preview.exportedAt!),
-              preview.filledSubjects,
-            ]),
-            yes: context.t('backup.restore'),
-          );
-          if (!yes) return;
-          await app.restoreBackup(payload);
-          if (!mounted) return;
-          showMessage(context, context.t('backup.restored'));
-          await _refresh();
-        } on BackupException catch (e) {
-          if (mounted) showMessage(context, context.t(_problemKey(e.problem)));
-        }
-      });
+    final app = context.readApp;
+    final List<int>? bytes;
+    try {
+      bytes = await app.services.files.pick();
+    } catch (_) {
+      if (mounted) showMessage(context, context.t('backup.cannotOpen'));
+      return;
+    }
+    if (bytes == null || !mounted) return;
+    final password = await showFormSheet<String>(
+      context,
+      (context) => const _PasswordForm(creating: false),
+    );
+    if (password == null) return;
+    try {
+      final payload = await app.readBackup(bytes, password);
+      final preview = app.previewBackup(payload);
+      if (!mounted) return;
+      final yes = await confirm(
+        context,
+        title: context.t('backup.confirmTitle'),
+        text: context.t('backup.confirmText', [
+          preview.owner,
+          preview.exportedAt == null ? '–' : formatDateTime(preview.exportedAt!),
+          preview.filledSubjects,
+        ]),
+        yes: context.t('backup.restore'),
+      );
+      if (!yes) return;
+      await app.restoreBackup(payload);
+      if (!mounted) return;
+      showMessage(context, context.t('backup.restored'));
+      await _refresh();
+    } on BackupException catch (e) {
+      if (mounted) showMessage(context, context.t(_problemKey(e.problem)));
+    }
+  });
 
   Future<void> _restoreSnapshot(SnapshotInfo s) => _run(() async {
-        final app = context.readApp;
-        final yes = await confirm(
-          context,
-          title: context.t('backup.confirmTitle'),
-          text: context.t('backup.snapshotText', [formatDateTime(s.createdAt)]),
-          yes: context.t('backup.restore'),
-        );
-        if (!yes) return;
-        await app.restoreSnapshot(s.id);
-        if (!mounted) return;
-        showMessage(context, context.t('backup.restored'));
-        await _refresh();
-      });
+    final app = context.readApp;
+    final yes = await confirm(
+      context,
+      title: context.t('backup.confirmTitle'),
+      text: context.t('backup.snapshotText', [formatDateTime(s.createdAt)]),
+      yes: context.t('backup.restore'),
+    );
+    if (!yes) return;
+    await app.restoreSnapshot(s.id);
+    if (!mounted) return;
+    showMessage(context, context.t('backup.restored'));
+    await _refresh();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -224,41 +224,41 @@ class _PasswordFormState extends State<_PasswordForm> {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            context.t(widget.creating ? 'backup.newPassword' : 'backup.askPassword'),
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 8),
-          Text(context.t(widget.creating ? 'backup.newPasswordText' : 'backup.askPasswordText')),
-          const SizedBox(height: 16),
-          PasswordField(
-            controller: _password,
-            label: context.t('backup.password'),
-            error: _error,
-            isNew: widget.creating,
-            autofocus: true,
-            action: widget.creating ? TextInputAction.next : TextInputAction.done,
-            onSubmitted: widget.creating ? null : _submit,
-          ),
-          if (widget.creating) ...[
-            const SizedBox(height: 12),
-            PasswordField(
-              controller: _repeat,
-              label: context.t('auth.repeat'),
-              error: _repeatError,
-              isNew: true,
-              action: TextInputAction.done,
-              onSubmitted: _submit,
-            ),
-          ],
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _submit,
-            child: Text(context.t(widget.creating ? 'backup.create' : 'common.continue')),
-          ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        context.t(widget.creating ? 'backup.newPassword' : 'backup.askPassword'),
+        style: Theme.of(context).textTheme.headlineSmall,
+      ),
+      const SizedBox(height: 8),
+      Text(context.t(widget.creating ? 'backup.newPasswordText' : 'backup.askPasswordText')),
+      const SizedBox(height: 16),
+      PasswordField(
+        controller: _password,
+        label: context.t('backup.password'),
+        error: _error,
+        isNew: widget.creating,
+        autofocus: true,
+        action: widget.creating ? TextInputAction.next : TextInputAction.done,
+        onSubmitted: widget.creating ? null : _submit,
+      ),
+      if (widget.creating) ...[
+        const SizedBox(height: 12),
+        PasswordField(
+          controller: _repeat,
+          label: context.t('auth.repeat'),
+          error: _repeatError,
+          isNew: true,
+          action: TextInputAction.done,
+          onSubmitted: _submit,
+        ),
+      ],
+      const SizedBox(height: 16),
+      FilledButton(
+        onPressed: _submit,
+        child: Text(context.t(widget.creating ? 'backup.create' : 'common.continue')),
+      ),
+    ],
+  );
 }

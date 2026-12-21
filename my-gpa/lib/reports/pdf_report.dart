@@ -40,61 +40,67 @@ Future<Uint8List> buildPdf(ReportData data, ReportFonts fonts) {
       pw.TextStyle(font: font ?? regular, fontSize: size, color: color);
 
   pw.Widget header(pw.Context context) => pw.Container(
-        margin: const pw.EdgeInsets.only(bottom: 16),
-        padding: const pw.EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: pw.BoxDecoration(
-          color: _navy,
-          borderRadius: pw.BorderRadius.circular(8),
+    margin: const pw.EdgeInsets.only(bottom: 16),
+    padding: const pw.EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    decoration: pw.BoxDecoration(color: _navy, borderRadius: pw.BorderRadius.circular(8)),
+    child: pw.Row(
+      mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+      children: [
+        pw.Text(
+          data.title,
+          style: style(15, color: PdfColors.white, font: display),
         ),
-        child: pw.Row(
-          mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+        pw.Row(
           children: [
-            pw.Text(data.title, style: style(15, color: PdfColors.white, font: display)),
-            pw.Row(
-              children: [
-                pw.Text('MY ', style: style(12, color: PdfColors.white, font: display)),
-                pw.Text('GPA', style: style(12, color: _gold, font: display)),
-              ],
+            pw.Text(
+              'MY ',
+              style: style(12, color: PdfColors.white, font: display),
+            ),
+            pw.Text(
+              'GPA',
+              style: style(12, color: _gold, font: display),
             ),
           ],
         ),
-      );
+      ],
+    ),
+  );
 
   pw.Widget footer(pw.Context context) => pw.Container(
-        margin: const pw.EdgeInsets.only(top: 10),
-        padding: const pw.EdgeInsets.only(top: 6),
-        decoration: const pw.BoxDecoration(
-          border: pw.Border(top: pw.BorderSide(color: _line, width: .7)),
+    margin: const pw.EdgeInsets.only(top: 10),
+    padding: const pw.EdgeInsets.only(top: 6),
+    decoration: const pw.BoxDecoration(
+      border: pw.Border(top: pw.BorderSide(color: _line, width: .7)),
+    ),
+    child: pw.Row(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Expanded(
+          child: pw.Text(t('report.disclaimer'), style: style(8, color: _muted)),
         ),
-        child: pw.Row(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Expanded(
-              child: pw.Text(t('report.disclaimer'), style: style(8, color: _muted)),
-            ),
-            pw.SizedBox(width: 16),
-            pw.Text(
-              t('report.page', [context.pageNumber, context.pagesCount]),
-              style: style(8, color: _muted),
-            ),
-          ],
+        pw.SizedBox(width: 16),
+        pw.Text(
+          t('report.page', [context.pageNumber, context.pagesCount]),
+          style: style(8, color: _muted),
         ),
-      );
+      ],
+    ),
+  );
 
   final overall = data.overall;
   final single = data.kind == ReportKind.semester;
   final headline = single ? data.summaryOf(data.semester!) : overall;
 
   pw.Widget figure(String value, String label) => pw.Expanded(
-        child: pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Text(value, style: style(18, font: display)),
-            pw.SizedBox(height: 1),
-            pw.Text(label, style: style(8.5, color: _muted)),
-          ],
-        ),
-      );
+    child: pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        pw.Text(value, style: style(18, font: display)),
+        pw.SizedBox(height: 1),
+        pw.Text(label, style: style(8.5, color: _muted)),
+      ],
+    ),
+  );
 
   final intro = <pw.Widget>[
     pw.Table(
@@ -167,7 +173,9 @@ Future<Uint8List> buildPdf(ReportData data, ReportFonts fonts) {
               pw.Text(
                 t('report.scale', [
                   data.scheme.bands
-                      .map((b) => '${b.letter} ≥ ${formatScore(b.minScore)} (${formatGpa(b.points)})')
+                      .map(
+                        (b) => '${b.letter} ≥ ${formatScore(b.minScore)} (${formatGpa(b.points)})',
+                      )
                       .join(', '),
                 ]),
                 style: style(8.5, color: _muted),
@@ -201,14 +209,14 @@ typedef _Style = pw.TextStyle Function(double size, {PdfColor color, pw.Font? fo
 double? _oneDecimal(double? v) => v == null ? null : (v * 10).round() / 10;
 
 pw.Widget _cell(String text, pw.TextStyle style, {bool left = false}) => pw.Padding(
-      padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 3.2),
-      child: pw.Text(
-        text,
-        style: style,
-        textAlign: left ? pw.TextAlign.left : pw.TextAlign.center,
-        maxLines: 2,
-      ),
-    );
+  padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 3.2),
+  child: pw.Text(
+    text,
+    style: style,
+    textAlign: left ? pw.TextAlign.left : pw.TextAlign.center,
+    maxLines: 2,
+  ),
+);
 
 const pw.TableBorder _rules = pw.TableBorder(
   horizontalInside: pw.BorderSide(color: _line, width: .5),
@@ -260,9 +268,7 @@ pw.Widget _semester(ReportData data, int n, _Style style, pw.Font bold, pw.Font 
         children: [
           pw.TableRow(
             decoration: const pw.BoxDecoration(color: _soft),
-            children: [
-              for (final (i, h) in headers.indexed) _cell(h, head, left: i == 1),
-            ],
+            children: [for (final (i, h) in headers.indexed) _cell(h, head, left: i == 1)],
           ),
           for (final r in data.rowsOf(n))
             pw.TableRow(
@@ -299,12 +305,12 @@ pw.Widget _overview(
   final small = style(8.5);
   final strong = style(8.5, font: bold);
   List<pw.Widget> row(String name, GpaSummary s, pw.TextStyle st) => [
-        _cell(name, st, left: true),
-        _cell(formatGpa(s.gpa), strong),
-        _cell(formatScore(_oneDecimal(s.averageScore)), st),
-        _cell('${s.passed}/${s.total}', st),
-        _cell(formatScore(s.creditsPassed), st),
-      ];
+    _cell(name, st, left: true),
+    _cell(formatGpa(s.gpa), strong),
+    _cell(formatScore(_oneDecimal(s.averageScore)), st),
+    _cell('${s.passed}/${s.total}', st),
+    _cell(formatScore(s.creditsPassed), st),
+  ];
   return pw.Column(
     crossAxisAlignment: pw.CrossAxisAlignment.start,
     children: [

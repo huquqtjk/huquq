@@ -135,11 +135,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   // --- session -------------------------------------------------------------
 
   Future<void> register(String username, String password) async {
-    final user = await _auth.register(
-      username,
-      password,
-      recordTitle: l10n('records.firstTitle'),
-    );
+    final user = await _auth.register(username, password, recordTitle: l10n('records.firstTitle'));
     await _enter(user);
   }
 
@@ -178,8 +174,9 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
 
   void _applyUserPrefs(Map<String, String> prefs) {
     _remindersOn = prefs['reminders'] == '1';
-    _reminderInterval =
-        prefs['reminderInterval'] == 'daily' ? ReminderInterval.daily : ReminderInterval.weekly;
+    _reminderInterval = prefs['reminderInterval'] == 'daily'
+        ? ReminderInterval.daily
+        : ReminderInterval.weekly;
     final backup = int.tryParse(prefs['lastBackup'] ?? '');
     _lastBackupAt = backup == null ? null : DateTime.fromMillisecondsSinceEpoch(backup);
     _reminderSignature = null;
@@ -232,13 +229,13 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   // --- lock ----------------------------------------------------------------
 
   Future<bool> _askBiometrics() => services.biometrics.authenticate(
-        BiometricTexts(
-          title: l10n('app.name'),
-          reason: l10n('lock.reason'),
-          cancel: l10n('common.cancel'),
-          lockedOut: l10n('lock.lockedOut'),
-        ),
-      );
+    BiometricTexts(
+      title: l10n('app.name'),
+      reason: l10n('lock.reason'),
+      cancel: l10n('common.cancel'),
+      lockedOut: l10n('lock.lockedOut'),
+    ),
+  );
 
   /// Turns biometric entry on (after a successful check) or off.
   Future<bool> setBiometrics(bool on) async {
@@ -382,11 +379,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     final now = services.clock();
     _lastBackupAt = now;
     notifyListeners();
-    await _studyRepository.setUserSetting(
-      _user!.id,
-      'lastBackup',
-      '${now.millisecondsSinceEpoch}',
-    );
+    await _studyRepository.setUserSetting(_user!.id, 'lastBackup', '${now.millisecondsSinceEpoch}');
   }
 
   Future<Map<String, Object?>> readBackup(List<int> bytes, String password) =>

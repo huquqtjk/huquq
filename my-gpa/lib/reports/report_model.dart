@@ -35,17 +35,16 @@ class ReportData {
     required L10n l10n,
     required DateTime now,
     int? semester,
-  }) =>
-      ReportData(
-        kind: kind,
-        l10n: l10n,
-        account: account,
-        record: study.record,
-        scheme: study.scheme,
-        results: study.results,
-        createdAt: now,
-        semester: semester,
-      );
+  }) => ReportData(
+    kind: kind,
+    l10n: l10n,
+    account: account,
+    record: study.record,
+    scheme: study.scheme,
+    results: study.results,
+    createdAt: now,
+    semester: semester,
+  );
 
   final ReportKind kind;
   final L10n l10n;
@@ -78,41 +77,39 @@ class ReportData {
   GpaSummary get overall => engine.summarizeResults(results);
 
   String get title => switch (kind) {
-        ReportKind.transcript => l10n('report.transcript'),
-        ReportKind.full => l10n('report.full'),
-        ReportKind.semester => l10n('report.semester', [semester]),
-      };
+    ReportKind.transcript => l10n('report.transcript'),
+    ReportKind.full => l10n('report.full'),
+    ReportKind.semester => l10n('report.semester', [semester]),
+  };
 
   String nameOf(Subject s) =>
       s.name.trim().isEmpty ? l10n('subject.untitled', [s.position]) : s.name.trim();
 
   String statusOf(SubjectResult r) => l10n(switch (r.status) {
-        SubjectStatus.passed => 'status.passed',
-        SubjectStatus.failed => 'status.failed',
-        SubjectStatus.inProgress => 'status.inProgress',
-        SubjectStatus.empty => 'status.empty',
-      });
+    SubjectStatus.passed => 'status.passed',
+    SubjectStatus.failed => 'status.failed',
+    SubjectStatus.inProgress => 'status.inProgress',
+    SubjectStatus.empty => 'status.empty',
+  });
 
   /// Name, university and so on; blank fields are left out.
   List<(String, String)> get personLines => [
-        (l10n('profile.fullName'), account.displayName),
-        if (account.university.isNotEmpty) (l10n('profile.university'), account.university),
-        if (account.faculty.isNotEmpty) (l10n('profile.faculty'), account.faculty),
-        if (account.specialty.isNotEmpty) (l10n('profile.specialty'), account.specialty),
-        (l10n('records.name'), record.title),
-        (
-          l10n('settings.currentSemester'),
-          '${record.currentSemester} (${l10n('home.course', [
-                courseOfSemester(record.currentSemester),
-              ])})',
-        ),
-      ];
+    (l10n('profile.fullName'), account.displayName),
+    if (account.university.isNotEmpty) (l10n('profile.university'), account.university),
+    if (account.faculty.isNotEmpty) (l10n('profile.faculty'), account.faculty),
+    if (account.specialty.isNotEmpty) (l10n('profile.specialty'), account.specialty),
+    (l10n('records.name'), record.title),
+    (
+      l10n('settings.currentSemester'),
+      '${record.currentSemester} (${l10n('home.course', [courseOfSemester(record.currentSemester)])})',
+    ),
+  ];
 
   /// `MyGPA_Transcript_2026-12-21`, in Latin letters so that every phone and
   /// messenger keeps the name.
   String fileName(String date) => switch (kind) {
-        ReportKind.transcript => 'MyGPA_Transcript_$date',
-        ReportKind.full => 'MyGPA_Report_$date',
-        ReportKind.semester => 'MyGPA_Semester${semester}_$date',
-      };
+    ReportKind.transcript => 'MyGPA_Transcript_$date',
+    ReportKind.full => 'MyGPA_Report_$date',
+    ReportKind.semester => 'MyGPA_Semester${semester}_$date',
+  };
 }

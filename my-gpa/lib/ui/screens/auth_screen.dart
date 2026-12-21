@@ -10,13 +10,14 @@ import '../widgets/fields.dart';
 import 'start_screen.dart';
 
 String authProblemText(BuildContext context, AuthException e) => switch (e.problem) {
-      AuthProblem.usernameTooShort => context.t('auth.usernameShort', [AuthRepository.minUsername]),
-      AuthProblem.usernameTaken => context.t('auth.usernameTaken'),
-      AuthProblem.passwordTooShort => context.t('auth.passwordShort', [AuthRepository.minPassword]),
-      AuthProblem.wrongCredentials => context.t('auth.wrong'),
-      AuthProblem.tooManyAttempts =>
-        context.t('auth.wait', [((e.retryAfter?.inMilliseconds ?? 30000) / 1000).ceil()]),
-    };
+  AuthProblem.usernameTooShort => context.t('auth.usernameShort', [AuthRepository.minUsername]),
+  AuthProblem.usernameTaken => context.t('auth.usernameTaken'),
+  AuthProblem.passwordTooShort => context.t('auth.passwordShort', [AuthRepository.minPassword]),
+  AuthProblem.wrongCredentials => context.t('auth.wrong'),
+  AuthProblem.tooManyAttempts => context.t('auth.wait', [
+    ((e.retryAfter?.inMilliseconds ?? 30000) / 1000).ceil(),
+  ]),
+};
 
 /// Sign in, or create a local account. No phone number, no email.
 class AuthScreen extends StatefulWidget {
@@ -104,11 +105,11 @@ class _AuthScreenState extends State<AuthScreen> {
   }
 
   void _switchMode() => setState(() {
-        _creating = !_creating;
-        _usernameError = _passwordError = _repeatError = null;
-        _password.clear();
-        _repeat.clear();
-      });
+    _creating = !_creating;
+    _usernameError = _passwordError = _repeatError = null;
+    _password.clear();
+    _repeat.clear();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -134,9 +135,8 @@ class _AuthScreenState extends State<AuthScreen> {
                           padding: const EdgeInsets.only(top: 8, right: 12),
                           child: TextButton.icon(
                             style: TextButton.styleFrom(foregroundColor: Navy.text),
-                            onPressed: () => app.setLocale(
-                              app.l10n.isRussian ? L10n.tajik : L10n.russian,
-                            ),
+                            onPressed: () =>
+                                app.setLocale(app.l10n.isRussian ? L10n.tajik : L10n.russian),
                             icon: const Icon(Icons.language, size: 20),
                             label: Text(app.l10n.isRussian ? 'Тоҷикӣ' : 'Русский'),
                           ),
@@ -194,9 +194,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   controller: _username,
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
-                  autofillHints: [
-                    _creating ? AutofillHints.newUsername : AutofillHints.username,
-                  ],
+                  autofillHints: [_creating ? AutofillHints.newUsername : AutofillHints.username],
                   inputFormatters: [LengthLimitingTextInputFormatter(40)],
                   decoration: InputDecoration(
                     labelText: context.t('auth.username'),
@@ -264,16 +262,15 @@ class _AuthScreenState extends State<AuthScreen> {
 }
 
 /// Used by pages that ask for the password again.
-Future<T?> showFormSheet<T>(BuildContext context, WidgetBuilder builder) =>
-    showModalBottomSheet<T>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(kPagePadding, 0, kPagePadding, 24),
-          child: builder(context),
-        ),
-      ),
-    );
+Future<T?> showFormSheet<T>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<T>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  builder: (context) => Padding(
+    padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(kPagePadding, 0, kPagePadding, 24),
+      child: builder(context),
+    ),
+  ),
+);

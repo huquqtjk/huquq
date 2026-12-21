@@ -69,9 +69,7 @@ class DashboardScreen extends StatelessWidget {
           Panel(
             child: SemesterChart(
               name: 'GPA',
-              values: [
-                for (var n = 1; n <= kSemesterCount; n++) study.semester(n).gpa,
-              ],
+              values: [for (var n = 1; n <= kSemesterCount; n++) study.semester(n).gpa],
               max: study.scheme.maxGpa,
               goal: study.record.goalGpa,
               format: formatGpa,
@@ -93,7 +91,9 @@ class DashboardScreen extends StatelessWidget {
           if (current.every((r) => r.isComplete))
             EmptyNote(
               icon: Icons.task_alt,
-              text: context.t('home.semesterDone', [formatGpa(study.semester(study.currentSemester).gpa)]),
+              text: context.t('home.semesterDone', [
+                formatGpa(study.semester(study.currentSemester).gpa),
+              ]),
             )
           else
             PanelGroup(
@@ -136,34 +136,34 @@ class _Greeting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(context.t('home.hello'), style: Theme.of(context).textTheme.bodySmall),
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-              ],
+    children: [
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(context.t('home.hello'), style: Theme.of(context).textTheme.bodySmall),
+            Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.headlineMedium,
             ),
-          ),
-          IconButton(
-            tooltip: context.t('notify.title'),
-            onPressed: () => pushPage(context, const NotificationsScreen()),
-            icon: Badge(
-              isLabelVisible: missing > 0,
-              label: Text('$missing'),
-              backgroundColor: context.colors.gold,
-              textColor: AppColors.light.text,
-              child: const Icon(Icons.notifications_outlined),
-            ),
-          ),
-        ],
-      );
+          ],
+        ),
+      ),
+      IconButton(
+        tooltip: context.t('notify.title'),
+        onPressed: () => pushPage(context, const NotificationsScreen()),
+        icon: Badge(
+          isLabelVisible: missing > 0,
+          label: Text('$missing'),
+          backgroundColor: context.colors.gold,
+          textColor: AppColors.light.text,
+          child: const Icon(Icons.notifications_outlined),
+        ),
+      ),
+    ],
+  );
 }
 
 /// Navy field with the G gauge: the first thing a student looks for.
@@ -178,10 +178,7 @@ class _Hero extends StatelessWidget {
     final n = study.currentSemester;
     return Container(
       padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: Navy.field,
-        borderRadius: BorderRadius.circular(24),
-      ),
+      decoration: BoxDecoration(color: Navy.field, borderRadius: BorderRadius.circular(24)),
       child: Column(
         children: [
           Row(

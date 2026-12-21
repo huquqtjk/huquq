@@ -58,10 +58,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
         children: [
           Container(
             padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(
-              color: Navy.field,
-              borderRadius: BorderRadius.circular(20),
-            ),
+            decoration: BoxDecoration(color: Navy.field, borderRadius: BorderRadius.circular(20)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -82,10 +79,9 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                       ),
                       Text(
                         context.t('gpa.of', [formatGpa(engine.scheme.maxGpa)]),
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall!
-                            .copyWith(color: Navy.textMuted),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.bodySmall!.copyWith(color: Navy.textMuted),
                       ),
                     ],
                   ),
@@ -129,8 +125,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                   ),
                   IconButton(
                     tooltip: context.t('common.delete'),
-                    onPressed:
-                        _rows.length > 1 ? () => setState(() => _rows.remove(row)) : null,
+                    onPressed: _rows.length > 1 ? () => setState(() => _rows.remove(row)) : null,
                     icon: const Icon(Icons.close),
                   ),
                 ],

@@ -118,13 +118,13 @@ class GpaEngine {
 
   /// Result for a subject whose final score is already known.
   SubjectResult fromTotal(Subject s, double total) => SubjectResult(
-        subject: s,
-        status: total >= scheme.passScore ? SubjectStatus.passed : SubjectStatus.failed,
-        accumulated: total,
-        total: total,
-        band: scheme.bandFor(total),
-        gpa: scheme.pointsFor(total),
-      );
+    subject: s,
+    status: total >= scheme.passScore ? SubjectStatus.passed : SubjectStatus.failed,
+    accumulated: total,
+    total: total,
+    band: scheme.bandFor(total),
+    gpa: scheme.pointsFor(total),
+  );
 
   GpaSummary summarize(Iterable<Subject> subjects) => summarizeResults(subjects.map(evaluate));
 
@@ -174,9 +174,8 @@ class GpaEngine {
     if (scheme.weightExam <= 0) return null;
     if (scheme.weightRating1 > 0 && s.rating1 == null) return null;
     if (scheme.weightRating2 > 0 && s.rating2 == null) return null;
-    final got = ((s.rating1 ?? 0) * scheme.weightRating1 +
-            (s.rating2 ?? 0) * scheme.weightRating2) /
-        100;
+    final got =
+        ((s.rating1 ?? 0) * scheme.weightRating1 + (s.rating2 ?? 0) * scheme.weightRating2) / 100;
     final need = (target - got) / (scheme.weightExam / 100);
     return need <= 0 ? 0 : (need * 10 - 1e-6).ceilToDouble() / 10;
   }
@@ -203,8 +202,8 @@ class GpaEngine {
     final state = needed <= 1e-9
         ? GoalState.secured
         : needed > scheme.maxGpa + 1e-9
-            ? GoalState.outOfReach
-            : GoalState.possible;
+        ? GoalState.outOfReach
+        : GoalState.possible;
     return GoalPlan(
       goal: goal,
       current: now.gpa,

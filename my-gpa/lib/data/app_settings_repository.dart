@@ -11,9 +11,8 @@ class AppSettingsRepository {
     return {for (final r in rows) r['key']! as String: r['value']! as String};
   }
 
-  Future<void> set(String key, String value) => db.insert(
-        'app_settings',
-        {'key': key, 'value': value},
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+  Future<void> set(String key, String value) => db.insert('app_settings', {
+    'key': key,
+    'value': value,
+  }, conflictAlgorithm: ConflictAlgorithm.replace);
 }

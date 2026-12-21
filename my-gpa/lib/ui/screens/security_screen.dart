@@ -82,7 +82,8 @@ class SecurityScreen extends StatelessWidget {
           const SizedBox(height: 14),
           Text(
             context.t(app.isEncrypted ? 'security.note' : 'security.noteWeb'),
-            style: Theme.of(context).textTheme.bodySmall),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
           const SizedBox(height: 28),
           TextButton.icon(
             style: TextButton.styleFrom(foregroundColor: context.colors.red),
@@ -144,42 +145,39 @@ class _ChangePasswordState extends State<_ChangePassword> {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            context.t('security.changePassword'),
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 16),
-          PasswordField(
-            controller: _current,
-            label: context.t('security.currentPassword'),
-            error: _currentError,
-          ),
-          const SizedBox(height: 12),
-          PasswordField(
-            controller: _next,
-            label: context.t('security.newPassword'),
-            error: _nextError,
-            isNew: true,
-          ),
-          const SizedBox(height: 12),
-          PasswordField(
-            controller: _repeat,
-            label: context.t('auth.repeat'),
-            error: _repeatError,
-            isNew: true,
-            action: TextInputAction.done,
-            onSubmitted: _submit,
-          ),
-          const SizedBox(height: 16),
-          FilledButton(
-            onPressed: _busy ? null : _submit,
-            child: Text(context.t('security.changePassword')),
-          ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(context.t('security.changePassword'), style: Theme.of(context).textTheme.headlineSmall),
+      const SizedBox(height: 16),
+      PasswordField(
+        controller: _current,
+        label: context.t('security.currentPassword'),
+        error: _currentError,
+      ),
+      const SizedBox(height: 12),
+      PasswordField(
+        controller: _next,
+        label: context.t('security.newPassword'),
+        error: _nextError,
+        isNew: true,
+      ),
+      const SizedBox(height: 12),
+      PasswordField(
+        controller: _repeat,
+        label: context.t('auth.repeat'),
+        error: _repeatError,
+        isNew: true,
+        action: TextInputAction.done,
+        onSubmitted: _submit,
+      ),
+      const SizedBox(height: 16),
+      FilledButton(
+        onPressed: _busy ? null : _submit,
+        child: Text(context.t('security.changePassword')),
+      ),
+    ],
+  );
 }
 
 class _DeleteAccount extends StatefulWidget {
@@ -219,32 +217,29 @@ class _DeleteAccountState extends State<_DeleteAccount> {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            context.t('security.delete'),
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 8),
-          Text(context.t('security.deleteText')),
-          const SizedBox(height: 16),
-          PasswordField(
-            controller: _password,
-            label: context.t('auth.password'),
-            error: _error,
-            action: TextInputAction.done,
-            onSubmitted: _submit,
-          ),
-          const SizedBox(height: 16),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: context.colors.red,
-              foregroundColor: Theme.of(context).colorScheme.onError,
-            ),
-            onPressed: _busy ? null : _submit,
-            child: Text(context.t('security.deleteYes')),
-          ),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(context.t('security.delete'), style: Theme.of(context).textTheme.headlineSmall),
+      const SizedBox(height: 8),
+      Text(context.t('security.deleteText')),
+      const SizedBox(height: 16),
+      PasswordField(
+        controller: _password,
+        label: context.t('auth.password'),
+        error: _error,
+        action: TextInputAction.done,
+        onSubmitted: _submit,
+      ),
+      const SizedBox(height: 16),
+      FilledButton(
+        style: FilledButton.styleFrom(
+          backgroundColor: context.colors.red,
+          foregroundColor: Theme.of(context).colorScheme.onError,
+        ),
+        onPressed: _busy ? null : _submit,
+        child: Text(context.t('security.deleteYes')),
+      ),
+    ],
+  );
 }

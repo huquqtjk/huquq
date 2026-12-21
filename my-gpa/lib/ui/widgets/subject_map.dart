@@ -51,8 +51,9 @@ class SubjectMap extends StatelessWidget {
                             '$n',
                             style: text.labelMedium!.copyWith(
                               color: n == study.currentSemester ? c.text : c.textMuted,
-                              fontWeight:
-                                  n == study.currentSemester ? FontWeight.w600 : FontWeight.w400,
+                              fontWeight: n == study.currentSemester
+                                  ? FontWeight.w600
+                                  : FontWeight.w400,
                             ),
                           ),
                         ],
@@ -106,12 +107,9 @@ class StatusCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: margin,
-        child: CustomPaint(
-          size: Size.square(size),
-          painter: _CellPainter(status, context.colors),
-        ),
-      );
+    padding: margin,
+    child: CustomPaint(size: Size.square(size), painter: _CellPainter(status, context.colors)),
+  );
 }
 
 class _CellPainter extends CustomPainter {

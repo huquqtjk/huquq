@@ -25,42 +25,42 @@ class NotificationsScreen extends StatelessWidget {
             Text(context.t('notify.web'), style: Theme.of(context).textTheme.bodySmall)
           else
             PanelGroup(
-            children: [
-              SwitchListTile(
-                title: Text(context.t('notify.switch')),
-                subtitle: Text(context.t('notify.about')),
-                value: app.remindersOn,
-                onChanged: (on) async {
-                  final ok = await context.readApp.setReminders(on);
-                  if (!ok && context.mounted) {
-                    showMessage(context, context.t('notify.denied'));
-                  }
-                },
-              ),
-              if (app.remindersOn)
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: SegmentedButton<ReminderInterval>(
-                      showSelectedIcon: false,
-                      segments: [
-                        ButtonSegment(
-                          value: ReminderInterval.daily,
-                          label: Text(context.t('notify.daily')),
-                        ),
-                        ButtonSegment(
-                          value: ReminderInterval.weekly,
-                          label: Text(context.t('notify.weekly')),
-                        ),
-                      ],
-                      selected: {app.reminderInterval},
-                      onSelectionChanged: (v) => app.setReminderInterval(v.first),
+              children: [
+                SwitchListTile(
+                  title: Text(context.t('notify.switch')),
+                  subtitle: Text(context.t('notify.about')),
+                  value: app.remindersOn,
+                  onChanged: (on) async {
+                    final ok = await context.readApp.setReminders(on);
+                    if (!ok && context.mounted) {
+                      showMessage(context, context.t('notify.denied'));
+                    }
+                  },
+                ),
+                if (app.remindersOn)
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<ReminderInterval>(
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: ReminderInterval.daily,
+                            label: Text(context.t('notify.daily')),
+                          ),
+                          ButtonSegment(
+                            value: ReminderInterval.weekly,
+                            label: Text(context.t('notify.weekly')),
+                          ),
+                        ],
+                        selected: {app.reminderInterval},
+                        onSelectionChanged: (v) => app.setReminderInterval(v.first),
+                      ),
                     ),
                   ),
-                ),
-            ],
-          ),
+              ],
+            ),
           if (missing.isEmpty) ...[
             const SizedBox(height: 14),
             EmptyNote(icon: Icons.task_alt, text: context.t('notify.none')),
@@ -74,10 +74,8 @@ class NotificationsScreen extends StatelessWidget {
                     title: Text(subjectName(context, r.subject)),
                     subtitle: Text(missingText(context, study, r.subject)),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => pushPage(
-                      context,
-                      SubjectScreen(semester: n, position: r.subject.position),
-                    ),
+                    onTap: () =>
+                        pushPage(context, SubjectScreen(semester: n, position: r.subject.position)),
                   ),
               ],
             ),

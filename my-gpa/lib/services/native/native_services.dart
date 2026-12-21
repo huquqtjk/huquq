@@ -5,8 +5,8 @@ import 'encrypted_database.dart';
 import 'local_notifications.dart';
 
 AppServices deviceServices() => AppServices(
-      database: EncryptedDatabaseOpener(),
-      biometrics: DeviceBiometricService(),
-      notifications: LocalNotificationService(),
-      files: DeviceFileService(),
-    );
+  database: EncryptedDatabaseOpener(),
+  biometrics: DeviceBiometricService(),
+  notifications: LocalNotificationService(),
+  files: DeviceFileService(),
+);

@@ -73,11 +73,8 @@ class SettingsScreen extends StatelessWidget {
               item(
                 Icons.rule,
                 context.t('grading.title'),
-                subtitle: '${context.t('grading.weightsLine', [
-                      formatScore(scheme.weightRating1),
-                      formatScore(scheme.weightRating2),
-                      formatScore(scheme.weightExam),
-                    ])}${scheme.confirmed ? '' : '\n${context.t('formula.unconfirmedTitle')}'}',
+                subtitle:
+                    '${context.t('grading.weightsLine', [formatScore(scheme.weightRating1), formatScore(scheme.weightRating2), formatScore(scheme.weightExam)])}${scheme.confirmed ? '' : '\n${context.t('formula.unconfirmedTitle')}'}',
                 onTap: () => pushPage(context, const GradingScreen()),
               ),
             ],

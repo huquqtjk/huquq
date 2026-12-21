@@ -12,15 +12,14 @@ Subject subject({
   double? r2,
   double? exam,
   double credits = 3,
-}) =>
-    Subject(
-      semester: semester,
-      position: position,
-      rating1: r1,
-      rating2: r2,
-      exam: exam,
-      credits: credits,
-    );
+}) => Subject(
+  semester: semester,
+  position: position,
+  rating1: r1,
+  rating2: r2,
+  exam: exam,
+  credits: credits,
+);
 
 void main() {
   const engine = GpaEngine(GradingScheme());
@@ -134,10 +133,7 @@ void main() {
 
     test('can leave failed subjects out', () {
       const e = GpaEngine(GradingScheme(countFailed: false));
-      final g = e.summarize([
-        subject(r1: 80, r2: 80, exam: 80),
-        subject(r1: 10, r2: 10, exam: 10),
-      ]);
+      final g = e.summarize([subject(r1: 80, r2: 80, exam: 80), subject(r1: 10, r2: 10, exam: 10)]);
       expect(g.gpa, 3);
       expect(g.failed, 1);
     });
@@ -205,10 +201,7 @@ void main() {
     test('the advised score always passes', () {
       final random = Random(7);
       for (var i = 0; i < 500; i++) {
-        final s = subject(
-          r1: random.nextInt(1001) / 10,
-          r2: random.nextInt(1001) / 10,
-        );
+        final s = subject(r1: random.nextInt(1001) / 10, r2: random.nextInt(1001) / 10);
         final need = engine.examNeededFor(s, 50)!;
         if (need > 100) continue;
         expect(engine.evaluate(s.copyWith(exam: () => need)).status, SubjectStatus.passed);
@@ -218,11 +211,11 @@ void main() {
 
   group('goal', () {
     List<Subject> half(double score) => [
-          for (final b in Subject.blankSet())
-            b.semester <= 4
-                ? b.copyWith(rating1: () => score, rating2: () => score, exam: () => score)
-                : b,
-        ];
+      for (final b in Subject.blankSet())
+        b.semester <= 4
+            ? b.copyWith(rating1: () => score, rating2: () => score, exam: () => score)
+            : b,
+    ];
 
     test('says what the remaining average must be', () {
       final plan = engine.planGoal(half(80), 3.5); // half of the credits at 3.0
@@ -245,15 +238,15 @@ void main() {
 
   group('forecast', () {
     List<Subject> semesters(List<double> scores) => [
-          for (final b in Subject.blankSet())
-            b.semester <= scores.length
-                ? b.copyWith(
-                    rating1: () => scores[b.semester - 1],
-                    rating2: () => scores[b.semester - 1],
-                    exam: () => scores[b.semester - 1],
-                  )
-                : b,
-        ];
+      for (final b in Subject.blankSet())
+        b.semester <= scores.length
+            ? b.copyWith(
+                rating1: () => scores[b.semester - 1],
+                rating2: () => scores[b.semester - 1],
+                exam: () => scores[b.semester - 1],
+              )
+            : b,
+    ];
 
     test('needs results', () {
       expect(engine.forecast(Subject.blankSet()), isNull);

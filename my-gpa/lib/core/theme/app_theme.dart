@@ -43,19 +43,19 @@ ThemeData buildTheme(Brightness brightness) {
   );
 
   TextStyle display(double size, FontWeight weight, {double height = 1.2}) => TextStyle(
-        fontFamily: kDisplayFont,
-        fontSize: size,
-        fontWeight: weight,
-        height: height,
-        color: c.text,
-      );
+    fontFamily: kDisplayFont,
+    fontSize: size,
+    fontWeight: weight,
+    height: height,
+    color: c.text,
+  );
   TextStyle body(double size, FontWeight weight, {double height = 1.4, Color? color}) => TextStyle(
-        fontFamily: kBodyFont,
-        fontSize: size,
-        fontWeight: weight,
-        height: height,
-        color: color ?? c.text,
-      );
+    fontFamily: kBodyFont,
+    fontSize: size,
+    fontWeight: weight,
+    height: height,
+    color: color ?? c.text,
+  );
 
   final text = TextTheme(
     displayLarge: display(44, FontWeight.w700, height: 1.05),
@@ -76,9 +76,9 @@ ThemeData buildTheme(Brightness brightness) {
   );
 
   OutlineInputBorder border(Color color, [double width = 1]) => OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(color: color, width: width),
-      );
+    borderRadius: BorderRadius.circular(12),
+    borderSide: BorderSide(color: color, width: width),
+  );
 
   return ThemeData(
     useMaterial3: true,
@@ -111,9 +111,8 @@ ThemeData buildTheme(Brightness brightness) {
         ),
       ),
       iconTheme: WidgetStateProperty.resolveWith(
-        (states) => IconThemeData(
-          color: states.contains(WidgetState.selected) ? c.teal : c.textMuted,
-        ),
+        (states) =>
+            IconThemeData(color: states.contains(WidgetState.selected) ? c.teal : c.textMuted),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(

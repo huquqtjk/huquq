@@ -16,13 +16,13 @@ class ReportsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final account = context.app.account;
     Widget item(IconData icon, String title, String about, ReportKind kind) => ListTile(
-          contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
-          leading: Icon(icon, color: context.colors.teal, size: 28),
-          title: Text(title),
-          subtitle: Text(about),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => pushPage(context, ReportPreviewScreen(kind: kind)),
-        );
+      contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+      leading: Icon(icon, color: context.colors.teal, size: 28),
+      title: Text(title),
+      subtitle: Text(about),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => pushPage(context, ReportPreviewScreen(kind: kind)),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(context.t('reports.title'))),
       body: PageList(

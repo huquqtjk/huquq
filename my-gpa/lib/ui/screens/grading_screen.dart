@@ -38,9 +38,9 @@ class _GradingScreenState extends State<GradingScreen> {
       _set(_scheme.copyWith(bands: [..._scheme.bands]..[index] = band));
 
   void _preset(GradingScheme next) => setState(() {
-        _draft = next;
-        _generation++;
-      });
+    _draft = next;
+    _generation++;
+  });
 
   void _save() {
     context.readStudy.saveScheme(_scheme.copyWith(confirmed: true));
@@ -49,18 +49,18 @@ class _GradingScreenState extends State<GradingScreen> {
   }
 
   static String _problemKey(SchemeProblem p) => switch (p) {
-        SchemeProblem.weightsNotHundred => 'problem.weightsNotHundred',
-        SchemeProblem.weightOutOfRange => 'problem.weightOutOfRange',
-        SchemeProblem.bandScoreOutOfRange => 'problem.bandScoreOutOfRange',
-        SchemeProblem.bandPointsOutOfRange => 'problem.bandPointsOutOfRange',
-        SchemeProblem.bandsNotDescending => 'problem.bandsNotDescending',
-        SchemeProblem.pointsNotDescending => 'problem.pointsNotDescending',
-        SchemeProblem.lowestBandNotZero => 'problem.lowestBandNotZero',
-        SchemeProblem.emptyLetter => 'problem.emptyLetter',
-        SchemeProblem.duplicateLetter => 'problem.duplicateLetter',
-        SchemeProblem.passScoreOutOfRange => 'problem.passScoreOutOfRange',
-        SchemeProblem.linearMaxOutOfRange => 'problem.linearMaxOutOfRange',
-      };
+    SchemeProblem.weightsNotHundred => 'problem.weightsNotHundred',
+    SchemeProblem.weightOutOfRange => 'problem.weightOutOfRange',
+    SchemeProblem.bandScoreOutOfRange => 'problem.bandScoreOutOfRange',
+    SchemeProblem.bandPointsOutOfRange => 'problem.bandPointsOutOfRange',
+    SchemeProblem.bandsNotDescending => 'problem.bandsNotDescending',
+    SchemeProblem.pointsNotDescending => 'problem.pointsNotDescending',
+    SchemeProblem.lowestBandNotZero => 'problem.lowestBandNotZero',
+    SchemeProblem.emptyLetter => 'problem.emptyLetter',
+    SchemeProblem.duplicateLetter => 'problem.duplicateLetter',
+    SchemeProblem.passScoreOutOfRange => 'problem.passScoreOutOfRange',
+    SchemeProblem.linearMaxOutOfRange => 'problem.linearMaxOutOfRange',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -70,15 +70,15 @@ class _GradingScreenState extends State<GradingScreen> {
     final hundred = !problems.contains(SchemeProblem.weightsNotHundred);
 
     Widget weight(String key, double value, GradingScheme Function(double) apply) => Expanded(
-          child: NumberField(
-            key: ValueKey('$key-$_generation'),
-            label: context.t(key),
-            large: true,
-            allowEmpty: false,
-            value: value,
-            onChanged: (v) => _set(apply(v!)),
-          ),
-        );
+      child: NumberField(
+        key: ValueKey('$key-$_generation'),
+        label: context.t(key),
+        large: true,
+        allowEmpty: false,
+        value: value,
+        onChanged: (v) => _set(apply(v!)),
+      ),
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(context.t('grading.title'))),
@@ -154,12 +154,15 @@ class _GradingScreenState extends State<GradingScreen> {
           Wrap(
             spacing: 8,
             children: [
-              for (final (a, b, x) in const [(25.0, 25.0, 50.0), (30.0, 30.0, 40.0), (20.0, 20.0, 60.0)])
+              for (final (a, b, x) in const [
+                (25.0, 25.0, 50.0),
+                (30.0, 30.0, 40.0),
+                (20.0, 20.0, 60.0),
+              ])
                 ActionChip(
                   label: Text('${a.round()} + ${b.round()} + ${x.round()}'),
-                  onPressed: () => _preset(
-                    s.copyWith(weightRating1: a, weightRating2: b, weightExam: x),
-                  ),
+                  onPressed: () =>
+                      _preset(s.copyWith(weightRating1: a, weightRating2: b, weightExam: x)),
                 ),
             ],
           ),
@@ -310,11 +313,11 @@ class _LetterFieldState extends State<_LetterField> {
 
   @override
   Widget build(BuildContext context) => TextField(
-        controller: _controller,
-        inputFormatters: [LengthLimitingTextInputFormatter(3)],
-        textInputAction: TextInputAction.next,
-        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-        decoration: InputDecoration(labelText: context.t('score.letter')),
-        onChanged: (v) => widget.onChanged(v.trim()),
-      );
+    controller: _controller,
+    inputFormatters: [LengthLimitingTextInputFormatter(3)],
+    textInputAction: TextInputAction.next,
+    style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+    decoration: InputDecoration(labelText: context.t('score.letter')),
+    onChanged: (v) => widget.onChanged(v.trim()),
+  );
 }

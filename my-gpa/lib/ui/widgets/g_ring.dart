@@ -21,7 +21,8 @@ class GRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final still = MediaQuery.disableAnimationsOf(context);
     return Semantics(
-      label: '${context.t('gpa.overall')}: ${formatGpa(gpa)} ${context.t('gpa.of', [formatGpa(max)])}',
+      label:
+          '${context.t('gpa.overall')}: ${formatGpa(gpa)} ${context.t('gpa.of', [formatGpa(max)])}',
       excludeSemantics: true,
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: gpa ?? 0),

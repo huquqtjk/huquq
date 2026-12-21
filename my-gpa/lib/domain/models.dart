@@ -51,43 +51,42 @@ class Subject {
     double? Function()? rating2,
     double? Function()? exam,
     double? credits,
-  }) =>
-      Subject(
-        id: id ?? this.id,
-        semester: semester,
-        position: position,
-        name: name ?? this.name,
-        rating1: rating1 == null ? this.rating1 : rating1(),
-        rating2: rating2 == null ? this.rating2 : rating2(),
-        exam: exam == null ? this.exam : exam(),
-        credits: credits ?? this.credits,
-      );
+  }) => Subject(
+    id: id ?? this.id,
+    semester: semester,
+    position: position,
+    name: name ?? this.name,
+    rating1: rating1 == null ? this.rating1 : rating1(),
+    rating2: rating2 == null ? this.rating2 : rating2(),
+    exam: exam == null ? this.exam : exam(),
+    credits: credits ?? this.credits,
+  );
 
   Map<String, Object?> toJson() => {
-        'semester': semester,
-        'position': position,
-        'name': name,
-        'r1': rating1,
-        'r2': rating2,
-        'exam': exam,
-        'credits': credits,
-      };
+    'semester': semester,
+    'position': position,
+    'name': name,
+    'r1': rating1,
+    'r2': rating2,
+    'exam': exam,
+    'credits': credits,
+  };
 
   static Subject fromJson(Map<String, Object?> json) => Subject(
-        semester: (json['semester']! as num).toInt(),
-        position: (json['position']! as num).toInt(),
-        name: json['name'] as String? ?? '',
-        rating1: (json['r1'] as num?)?.toDouble(),
-        rating2: (json['r2'] as num?)?.toDouble(),
-        exam: (json['exam'] as num?)?.toDouble(),
-        credits: (json['credits'] as num?)?.toDouble() ?? kDefaultCredits,
-      );
+    semester: (json['semester']! as num).toInt(),
+    position: (json['position']! as num).toInt(),
+    name: json['name'] as String? ?? '',
+    rating1: (json['r1'] as num?)?.toDouble(),
+    rating2: (json['r2'] as num?)?.toDouble(),
+    exam: (json['exam'] as num?)?.toDouble(),
+    credits: (json['credits'] as num?)?.toDouble() ?? kDefaultCredits,
+  );
 
   /// The 64 empty subjects of a new study record.
   static List<Subject> blankSet() => [
-        for (var s = 1; s <= kSemesterCount; s++)
-          for (var p = 1; p <= kSubjectsPerSemester; p++) Subject(semester: s, position: p),
-      ];
+    for (var s = 1; s <= kSemesterCount; s++)
+      for (var p = 1; p <= kSubjectsPerSemester; p++) Subject(semester: s, position: p),
+  ];
 }
 
 /// One full course of study (8 semesters). A student can start a new one
@@ -138,15 +137,14 @@ class UserAccount {
     String? specialty,
     bool? biometricEnabled,
     int? activeRecordId,
-  }) =>
-      UserAccount(
-        id: id,
-        username: username,
-        fullName: fullName ?? this.fullName,
-        university: university ?? this.university,
-        faculty: faculty ?? this.faculty,
-        specialty: specialty ?? this.specialty,
-        biometricEnabled: biometricEnabled ?? this.biometricEnabled,
-        activeRecordId: activeRecordId ?? this.activeRecordId,
-      );
+  }) => UserAccount(
+    id: id,
+    username: username,
+    fullName: fullName ?? this.fullName,
+    university: university ?? this.university,
+    faculty: faculty ?? this.faculty,
+    specialty: specialty ?? this.specialty,
+    biometricEnabled: biometricEnabled ?? this.biometricEnabled,
+    activeRecordId: activeRecordId ?? this.activeRecordId,
+  );
 }

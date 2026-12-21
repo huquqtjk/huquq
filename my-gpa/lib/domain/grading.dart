@@ -17,10 +17,10 @@ class GradeBand {
   Map<String, Object?> toJson() => {'letter': letter, 'min': minScore, 'points': points};
 
   static GradeBand fromJson(Map<String, Object?> json) => GradeBand(
-        json['letter']! as String,
-        (json['min']! as num).toDouble(),
-        (json['points']! as num).toDouble(),
-      );
+    json['letter']! as String,
+    (json['min']! as num).toDouble(),
+    (json['points']! as num).toDouble(),
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -138,9 +138,9 @@ class GradingScheme {
   }
 
   double pointsFor(double score) => switch (method) {
-        GpaMethod.letterScale => bandFor(score).points,
-        GpaMethod.linear => score / 100 * linearMax,
-      };
+    GpaMethod.letterScale => bandFor(score).points,
+    GpaMethod.linear => score / 100 * linearMax,
+  };
 
   List<SchemeProblem> validate() {
     final problems = <SchemeProblem>{};
@@ -192,30 +192,29 @@ class GradingScheme {
     double? linearMax,
     bool? countFailed,
     bool? confirmed,
-  }) =>
-      GradingScheme(
-        weightRating1: weightRating1 ?? this.weightRating1,
-        weightRating2: weightRating2 ?? this.weightRating2,
-        weightExam: weightExam ?? this.weightExam,
-        bands: bands ?? this.bands,
-        passScore: passScore ?? this.passScore,
-        method: method ?? this.method,
-        linearMax: linearMax ?? this.linearMax,
-        countFailed: countFailed ?? this.countFailed,
-        confirmed: confirmed ?? this.confirmed,
-      );
+  }) => GradingScheme(
+    weightRating1: weightRating1 ?? this.weightRating1,
+    weightRating2: weightRating2 ?? this.weightRating2,
+    weightExam: weightExam ?? this.weightExam,
+    bands: bands ?? this.bands,
+    passScore: passScore ?? this.passScore,
+    method: method ?? this.method,
+    linearMax: linearMax ?? this.linearMax,
+    countFailed: countFailed ?? this.countFailed,
+    confirmed: confirmed ?? this.confirmed,
+  );
 
   Map<String, Object?> toJson() => {
-        'w1': weightRating1,
-        'w2': weightRating2,
-        'wx': weightExam,
-        'bands': [for (final b in bands) b.toJson()],
-        'pass': passScore,
-        'method': method.name,
-        'linearMax': linearMax,
-        'countFailed': countFailed,
-        'confirmed': confirmed,
-      };
+    'w1': weightRating1,
+    'w2': weightRating2,
+    'wx': weightExam,
+    'bands': [for (final b in bands) b.toJson()],
+    'pass': passScore,
+    'method': method.name,
+    'linearMax': linearMax,
+    'countFailed': countFailed,
+    'confirmed': confirmed,
+  };
 
   static GradingScheme fromJson(Map<String, Object?> json) {
     double number(String key, double fallback) => (json[key] as num?)?.toDouble() ?? fallback;
@@ -226,10 +225,7 @@ class GradingScheme {
       weightExam: number('wx', 50),
       bands: rawBands == null
           ? nineGradeBands
-          : [
-              for (final b in rawBands)
-                GradeBand.fromJson(Map<String, Object?>.from(b! as Map)),
-            ],
+          : [for (final b in rawBands) GradeBand.fromJson(Map<String, Object?>.from(b! as Map))],
       passScore: number('pass', 50),
       method: GpaMethod.values.firstWhere(
         (m) => m.name == json['method'],

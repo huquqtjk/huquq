@@ -115,22 +115,20 @@ class StudyRepository {
   // --- settings ------------------------------------------------------------
 
   Future<Map<String, String>> userSettings(int userId, {DatabaseExecutor? executor}) async {
-    final rows =
-        await (executor ?? db).query('user_settings', where: 'user_id = ?', whereArgs: [userId]);
+    final rows = await (executor ?? db).query(
+      'user_settings',
+      where: 'user_id = ?',
+      whereArgs: [userId],
+    );
     return {for (final r in rows) r['key']! as String: r['value']! as String};
   }
 
-  Future<void> setUserSetting(
-    int userId,
-    String key,
-    String value, {
-    DatabaseExecutor? executor,
-  }) =>
-      (executor ?? db).insert(
-        'user_settings',
-        {'user_id': userId, 'key': key, 'value': value},
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+  Future<void> setUserSetting(int userId, String key, String value, {DatabaseExecutor? executor}) =>
+      (executor ?? db).insert('user_settings', {
+        'user_id': userId,
+        'key': key,
+        'value': value,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
 
   Future<GradingScheme> gradingScheme(int userId) async {
     final raw = (await userSettings(userId))['grading'];
@@ -149,29 +147,29 @@ class StudyRepository {
   // --- mapping -------------------------------------------------------------
 
   static Map<String, Object?> _values(Subject s) => {
-        'name': s.name,
-        'rating1': s.rating1,
-        'rating2': s.rating2,
-        'exam': s.exam,
-        'credits': s.credits,
-      };
+    'name': s.name,
+    'rating1': s.rating1,
+    'rating2': s.rating2,
+    'exam': s.exam,
+    'credits': s.credits,
+  };
 
   static StudyRecord _record(Map<String, Object?> r) => StudyRecord(
-        id: r['id']! as int,
-        title: r['title']! as String,
-        currentSemester: r['current_semester']! as int,
-        goalGpa: (r['goal_gpa'] as num?)?.toDouble(),
-        createdAt: DateTime.fromMillisecondsSinceEpoch(r['created_at']! as int),
-      );
+    id: r['id']! as int,
+    title: r['title']! as String,
+    currentSemester: r['current_semester']! as int,
+    goalGpa: (r['goal_gpa'] as num?)?.toDouble(),
+    createdAt: DateTime.fromMillisecondsSinceEpoch(r['created_at']! as int),
+  );
 
   static Subject _subject(Map<String, Object?> r) => Subject(
-        id: r['id']! as int,
-        semester: r['semester']! as int,
-        position: r['position']! as int,
-        name: r['name']! as String,
-        rating1: (r['rating1'] as num?)?.toDouble(),
-        rating2: (r['rating2'] as num?)?.toDouble(),
-        exam: (r['exam'] as num?)?.toDouble(),
-        credits: (r['credits']! as num).toDouble(),
-      );
+    id: r['id']! as int,
+    semester: r['semester']! as int,
+    position: r['position']! as int,
+    name: r['name']! as String,
+    rating1: (r['rating1'] as num?)?.toDouble(),
+    rating2: (r['rating2'] as num?)?.toDouble(),
+    exam: (r['exam'] as num?)?.toDouble(),
+    credits: (r['credits']! as num).toDouble(),
+  );
 }

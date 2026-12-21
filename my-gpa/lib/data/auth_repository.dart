@@ -107,17 +107,17 @@ class AuthRepository {
       db.delete('users', where: 'id = ?', whereArgs: [userId]);
 
   Future<void> updateProfile(UserAccount user) => db.update(
-        'users',
-        {
-          'full_name': user.fullName.trim(),
-          'university': user.university.trim(),
-          'faculty': user.faculty.trim(),
-          'specialty': user.specialty.trim(),
-          'biometric_enabled': user.biometricEnabled ? 1 : 0,
-        },
-        where: 'id = ?',
-        whereArgs: [user.id],
-      );
+    'users',
+    {
+      'full_name': user.fullName.trim(),
+      'university': user.university.trim(),
+      'faculty': user.faculty.trim(),
+      'specialty': user.specialty.trim(),
+      'biometric_enabled': user.biometricEnabled ? 1 : 0,
+    },
+    where: 'id = ?',
+    whereArgs: [user.id],
+  );
 
   Future<UserAccount?> byId(int id) async {
     final row = await _rowById(id);
@@ -167,13 +167,13 @@ class AuthRepository {
   }
 
   static UserAccount _user(Map<String, Object?> r) => UserAccount(
-        id: r['id']! as int,
-        username: r['username']! as String,
-        fullName: r['full_name']! as String,
-        university: r['university']! as String,
-        faculty: r['faculty']! as String,
-        specialty: r['specialty']! as String,
-        biometricEnabled: r['biometric_enabled'] == 1,
-        activeRecordId: r['active_record_id'] as int?,
-      );
+    id: r['id']! as int,
+    username: r['username']! as String,
+    fullName: r['full_name']! as String,
+    university: r['university']! as String,
+    faculty: r['faculty']! as String,
+    specialty: r['specialty']! as String,
+    biometricEnabled: r['biometric_enabled'] == 1,
+    activeRecordId: r['active_record_id'] as int?,
+  );
 }

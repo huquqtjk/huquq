@@ -66,40 +66,40 @@ class _MyGpaAppState extends State<MyGpaApp> {
 
   @override
   Widget build(BuildContext context) => AppScope(
-        notifier: widget.controller,
-        child: StudyScope(
-          notifier: widget.controller.study,
-          child: Builder(
-            builder: (context) {
-              final app = context.app;
-              return MaterialApp(
-                navigatorKey: _navigator,
-                title: 'MY GPA',
-                debugShowCheckedModeBanner: false,
-                theme: buildTheme(Brightness.light),
-                darkTheme: buildTheme(Brightness.dark),
-                themeMode: app.themeMode,
-                locale: app.locale,
-                supportedLocales: L10n.supported,
-                localizationsDelegates: const [
-                  L10n.delegate,
-                  ...tajikFrameworkDelegates,
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
-                home: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 250),
-                  child: switch (app.stage) {
-                    AppStage.booting => const StartScreen(key: ValueKey('booting')),
-                    AppStage.failed => const StartScreen(key: ValueKey('failed'), failed: true),
-                    AppStage.signedOut => const AuthScreen(key: ValueKey('auth')),
-                    AppStage.signedIn => const HomeShell(key: ValueKey('home')),
-                  },
-                ),
-              );
-            },
-          ),
-        ),
-      );
+    notifier: widget.controller,
+    child: StudyScope(
+      notifier: widget.controller.study,
+      child: Builder(
+        builder: (context) {
+          final app = context.app;
+          return MaterialApp(
+            navigatorKey: _navigator,
+            title: 'MY GPA',
+            debugShowCheckedModeBanner: false,
+            theme: buildTheme(Brightness.light),
+            darkTheme: buildTheme(Brightness.dark),
+            themeMode: app.themeMode,
+            locale: app.locale,
+            supportedLocales: L10n.supported,
+            localizationsDelegates: const [
+              L10n.delegate,
+              ...tajikFrameworkDelegates,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: switch (app.stage) {
+                AppStage.booting => const StartScreen(key: ValueKey('booting')),
+                AppStage.failed => const StartScreen(key: ValueKey('failed'), failed: true),
+                AppStage.signedOut => const AuthScreen(key: ValueKey('auth')),
+                AppStage.signedIn => const HomeShell(key: ValueKey('home')),
+              },
+            ),
+          );
+        },
+      ),
+    ),
+  );
 }

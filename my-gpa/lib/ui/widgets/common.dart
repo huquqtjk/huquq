@@ -20,22 +20,22 @@ class PageList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) {
-          final side = box.maxWidth > kMaxContentWidth + 2 * kPagePadding
-              ? (box.maxWidth - kMaxContentWidth) / 2
-              : kPagePadding;
-          return ListView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            padding: EdgeInsets.fromLTRB(
-              side,
-              top,
-              side,
-              bottom + MediaQuery.paddingOf(context).bottom,
-            ),
-            children: children,
-          );
-        },
+    builder: (context, box) {
+      final side = box.maxWidth > kMaxContentWidth + 2 * kPagePadding
+          ? (box.maxWidth - kMaxContentWidth) / 2
+          : kPagePadding;
+      return ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(
+          side,
+          top,
+          side,
+          bottom + MediaQuery.paddingOf(context).bottom,
+        ),
+        children: children,
       );
+    },
+  );
 }
 
 /// A surface with a hairline border.
@@ -153,25 +153,25 @@ class LetterBadge extends StatelessWidget {
 }
 
 String statusText(BuildContext context, SubjectStatus status) => context.t(switch (status) {
-      SubjectStatus.passed => 'status.passed',
-      SubjectStatus.failed => 'status.failed',
-      SubjectStatus.inProgress => 'status.inProgress',
-      SubjectStatus.empty => 'status.empty',
-    });
+  SubjectStatus.passed => 'status.passed',
+  SubjectStatus.failed => 'status.failed',
+  SubjectStatus.inProgress => 'status.inProgress',
+  SubjectStatus.empty => 'status.empty',
+});
 
 IconData statusIcon(SubjectStatus status) => switch (status) {
-      SubjectStatus.passed => Icons.check_circle,
-      SubjectStatus.failed => Icons.cancel,
-      SubjectStatus.inProgress => Icons.timelapse,
-      SubjectStatus.empty => Icons.radio_button_unchecked,
-    };
+  SubjectStatus.passed => Icons.check_circle,
+  SubjectStatus.failed => Icons.cancel,
+  SubjectStatus.inProgress => Icons.timelapse,
+  SubjectStatus.empty => Icons.radio_button_unchecked,
+};
 
 Color statusColor(AppColors c, SubjectStatus status) => switch (status) {
-      SubjectStatus.passed => c.teal,
-      SubjectStatus.failed => c.red,
-      SubjectStatus.inProgress => c.gold,
-      SubjectStatus.empty => c.textMuted,
-    };
+  SubjectStatus.passed => c.teal,
+  SubjectStatus.failed => c.red,
+  SubjectStatus.inProgress => c.gold,
+  SubjectStatus.empty => c.textMuted,
+};
 
 class StatusLabel extends StatelessWidget {
   const StatusLabel(this.status, {super.key});
@@ -180,18 +180,15 @@ class StatusLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(statusIcon(status), size: 16, color: statusColor(context.colors, status)),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              statusText(context, status),
-              style: Theme.of(context).textTheme.labelMedium,
-            ),
-          ),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(statusIcon(status), size: 16, color: statusColor(context.colors, status)),
+      const SizedBox(width: 6),
+      Flexible(
+        child: Text(statusText(context, status), style: Theme.of(context).textTheme.labelMedium),
+      ),
+    ],
+  );
 }
 
 /// The typed name, or "Subject N" while the student has not named it.
@@ -220,10 +217,7 @@ class StatValue extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: text.bodySmall!.copyWith(
-            color: onNavy ? Navy.textMuted : null,
-            height: 1.25,
-          ),
+          style: text.bodySmall!.copyWith(color: onNavy ? Navy.textMuted : null, height: 1.25),
         ),
       ],
     );
@@ -241,31 +235,31 @@ class EmptyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Panel(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: context.colors.textMuted),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(text),
-                  if (action != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: TextButton(
-                        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                        onPressed: onAction,
-                        child: Text(action!),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ],
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: context.colors.textMuted),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(text),
+              if (action != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: TextButton(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    onPressed: onAction,
+                    child: Text(action!),
+                  ),
+                ),
+            ],
+          ),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 /// Highlighted note, used for the unconfirmed formula and for warnings.
@@ -332,16 +326,16 @@ class PanelGroup extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Panel(
-        padding: EdgeInsets.zero,
-        child: Column(
-          children: [
-            for (final (i, child) in children.indexed) ...[
-              if (i > 0) const Divider(indent: 16, endIndent: 16),
-              child,
-            ],
-          ],
-        ),
-      );
+    padding: EdgeInsets.zero,
+    child: Column(
+      children: [
+        for (final (i, child) in children.indexed) ...[
+          if (i > 0) const Divider(indent: 16, endIndent: 16),
+          child,
+        ],
+      ],
+    ),
+  );
 }
 
 void showMessage(BuildContext context, String text, {String? action, VoidCallback? onAction}) {

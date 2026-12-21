@@ -25,18 +25,14 @@ class StatsScreen extends StatelessWidget {
       appBar: AppBar(title: Text(context.t('tab.stats'))),
       body: done.isEmpty
           ? PageList(
-              children: [
-                EmptyNote(icon: Icons.insights, text: context.t('stats.empty')),
-              ],
+              children: [EmptyNote(icon: Icons.insights, text: context.t('stats.empty'))],
             )
           : PageList(
               children: [
                 Panel(
                   child: SemesterChart(
                     name: 'GPA',
-                    values: [
-                      for (var n = 1; n <= kSemesterCount; n++) study.semester(n).gpa,
-                    ],
+                    values: [for (var n = 1; n <= kSemesterCount; n++) study.semester(n).gpa],
                     predicted: forecast?.predictedSemesters ?? const {},
                     goal: study.record.goalGpa,
                     max: study.scheme.maxGpa,
@@ -105,10 +101,9 @@ class _ForecastPanel extends StatelessWidget {
                 Text(context.t('forecast.title'), style: text.titleSmall),
                 const SizedBox(height: 2),
                 Text(
-                  context.t(
-                    forecast.usesTrend ? 'forecast.trend' : 'forecast.average',
-                    [forecast.semestersUsed],
-                  ),
+                  context.t(forecast.usesTrend ? 'forecast.trend' : 'forecast.average', [
+                    forecast.semestersUsed,
+                  ]),
                   style: text.bodySmall,
                 ),
               ],
@@ -143,31 +138,35 @@ class _ComparisonState extends State<_Comparison> {
     ];
     // Until the student chooses: the two latest semesters with results.
     final b = _b ?? (filled.isEmpty ? 2 : filled.last);
-    final a = _a ??
-        (filled.length > 1 ? filled[filled.length - 2] : (b > 1 ? b - 1 : b + 1));
+    final a = _a ?? (filled.length > 1 ? filled[filled.length - 2] : (b > 1 ? b - 1 : b + 1));
     final first = study.semester(a), second = study.semester(b);
     final text = Theme.of(context).textTheme;
 
     Widget picker(int value, ValueChanged<int?> onChanged) => DropdownButtonHideUnderline(
-          child: DropdownButton<int>(
-            value: value,
-            isExpanded: true,
-            dropdownColor: context.colors.surface,
-            borderRadius: BorderRadius.circular(12),
-            style: text.titleSmall,
-            items: [
-              for (var n = 1; n <= kSemesterCount; n++)
-                DropdownMenuItem(
-                  value: n,
-                  child: Text(context.t('semester.short', [n]), overflow: TextOverflow.ellipsis),
-                ),
-            ],
-            onChanged: onChanged,
-          ),
-        );
+      child: DropdownButton<int>(
+        value: value,
+        isExpanded: true,
+        dropdownColor: context.colors.surface,
+        borderRadius: BorderRadius.circular(12),
+        style: text.titleSmall,
+        items: [
+          for (var n = 1; n <= kSemesterCount; n++)
+            DropdownMenuItem(
+              value: n,
+              child: Text(context.t('semester.short', [n]), overflow: TextOverflow.ellipsis),
+            ),
+        ],
+        onChanged: onChanged,
+      ),
+    );
 
-    TableRow row(String label, double? x, double? y, String Function(double?) format,
-        {bool higherIsBetter = true}) {
+    TableRow row(
+      String label,
+      double? x,
+      double? y,
+      String Function(double?) format, {
+      bool higherIsBetter = true,
+    }) {
       final known = x != null && y != null;
       final delta = (y ?? 0) - (x ?? 0);
       final flat = !known || delta.abs() < .005;
@@ -178,8 +177,14 @@ class _ComparisonState extends State<_Comparison> {
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Text(label, style: text.bodySmall),
           ),
-          Text(format(x), style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: kTabular)),
-          Text(format(y), style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: kTabular)),
+          Text(
+            format(x),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: kTabular),
+          ),
+          Text(
+            format(y),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: kTabular),
+          ),
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -220,22 +225,30 @@ class _ComparisonState extends State<_Comparison> {
               Text(context.t('stats.semester'), style: text.bodySmall),
               picker(a, (v) => setState(() => _a = v)),
               picker(b, (v) => setState(() => _b = v)),
-              Text(
-                context.t('stats.change'),
-                style: text.bodySmall,
-                textAlign: TextAlign.end,
-              ),
+              Text(context.t('stats.change'), style: text.bodySmall, textAlign: TextAlign.end),
             ],
           ),
           row('GPA', first.gpa, second.gpa, formatGpa),
           row(context.t('home.average'), first.averageScore, second.averageScore, oneDecimal),
-          row(context.t('semester.passed'), first.passed.toDouble(), second.passed.toDouble(),
-              formatScore),
-          row(context.t('stats.failed'), first.failed.toDouble(), second.failed.toDouble(),
-              formatScore,
-              higherIsBetter: false),
-          row(context.t('stats.creditsEarned'), first.creditsPassed, second.creditsPassed,
-              formatScore),
+          row(
+            context.t('semester.passed'),
+            first.passed.toDouble(),
+            second.passed.toDouble(),
+            formatScore,
+          ),
+          row(
+            context.t('stats.failed'),
+            first.failed.toDouble(),
+            second.failed.toDouble(),
+            formatScore,
+            higherIsBetter: false,
+          ),
+          row(
+            context.t('stats.creditsEarned'),
+            first.creditsPassed,
+            second.creditsPassed,
+            formatScore,
+          ),
         ],
       ),
     );
@@ -249,25 +262,25 @@ class _Ranking extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => PanelGroup(
-        children: [
-          for (final r in results)
-            ListTile(
-              leading: LetterBadge(r, size: 38),
-              title: Text(subjectName(context, r.subject), maxLines: 2),
-              subtitle: Text(context.t('semester.n', [r.subject.semester])),
-              trailing: Text(
-                formatScore(r.total),
-                style: const TextStyle(
-                  fontFamily: kDisplayFont,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 17,
-                ),
-              ),
-              onTap: () => pushPage(
-                context,
-                SubjectScreen(semester: r.subject.semester, position: r.subject.position),
-              ),
+    children: [
+      for (final r in results)
+        ListTile(
+          leading: LetterBadge(r, size: 38),
+          title: Text(subjectName(context, r.subject), maxLines: 2),
+          subtitle: Text(context.t('semester.n', [r.subject.semester])),
+          trailing: Text(
+            formatScore(r.total),
+            style: const TextStyle(
+              fontFamily: kDisplayFont,
+              fontWeight: FontWeight.w700,
+              fontSize: 17,
             ),
-        ],
-      );
+          ),
+          onTap: () => pushPage(
+            context,
+            SubjectScreen(semester: r.subject.semester, position: r.subject.position),
+          ),
+        ),
+    ],
+  );
 }

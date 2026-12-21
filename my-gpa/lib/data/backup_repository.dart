@@ -36,7 +36,7 @@ class BackupPreview {
 /// restore points inside the (encrypted) database.
 class BackupRepository {
   BackupRepository(this.db, this.study, {DateTime Function()? clock})
-      : _now = clock ?? DateTime.now;
+    : _now = clock ?? DateTime.now;
 
   static const int keptSnapshots = 10;
 
@@ -147,7 +147,8 @@ class BackupRepository {
     });
     await db.delete(
       'snapshots',
-      where: 'user_id = ? AND id NOT IN '
+      where:
+          'user_id = ? AND id NOT IN '
           '(SELECT id FROM snapshots WHERE user_id = ? ORDER BY created_at DESC, id DESC LIMIT ?)',
       whereArgs: [userId, userId, keptSnapshots],
     );
@@ -190,8 +191,7 @@ class BackupRepository {
       'snapshots',
       where: 'id = ? AND user_id = ?',
       whereArgs: [snapshotId, userId],
-    ))
-        .single;
+    )).single;
     final payload = Map<String, Object?>.from(jsonDecode(row['payload']! as String) as Map);
     await importUser(userId, payload);
   }
@@ -209,8 +209,9 @@ class BackupRepository {
       };
       final grading = settings['grading'];
       if (grading != null) {
-        final scheme =
-            GradingScheme.fromJson(Map<String, Object?>.from(jsonDecode(grading) as Map));
+        final scheme = GradingScheme.fromJson(
+          Map<String, Object?>.from(jsonDecode(grading) as Map),
+        );
         if (scheme.validate().isNotEmpty) throw const FormatException('grading');
       }
       final records = <_ParsedRecord>[];
@@ -224,17 +225,19 @@ class BackupRepository {
         }
         final semester = (r['currentSemester']! as num).toInt();
         if (semester < 1 || semester > kSemesterCount) throw const FormatException('semester');
-        records.add(_ParsedRecord(
-          title: r['title']! as String,
-          currentSemester: semester,
-          goalGpa: (r['goalGpa'] as num?)?.toDouble(),
-          createdAt: DateTime.fromMillisecondsSinceEpoch((r['createdAt']! as num).toInt()),
-          active: r['active'] as bool? ?? false,
-          subjects: [
-            for (final blank in Subject.blankSet())
-              byPlace[(blank.semester, blank.position)] ?? blank,
-          ],
-        ));
+        records.add(
+          _ParsedRecord(
+            title: r['title']! as String,
+            currentSemester: semester,
+            goalGpa: (r['goalGpa'] as num?)?.toDouble(),
+            createdAt: DateTime.fromMillisecondsSinceEpoch((r['createdAt']! as num).toInt()),
+            active: r['active'] as bool? ?? false,
+            subjects: [
+              for (final blank in Subject.blankSet())
+                byPlace[(blank.semester, blank.position)] ?? blank,
+            ],
+          ),
+        );
       }
       if (records.isEmpty) throw const FormatException('records');
       return _ParsedBackup(

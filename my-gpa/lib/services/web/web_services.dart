@@ -17,13 +17,13 @@ import '../password_hasher.dart';
 
 /// The installable web version (iPhone without the App Store, computers).
 AppServices deviceServices() => AppServices(
-      database: BrowserDatabaseOpener(),
-      biometrics: NoBiometrics(),
-      notifications: NoNotifications(),
-      files: BrowserFileService(),
-      // Web Crypto runs PBKDF2 natively; Argon2 has no browser support.
-      passwordKdf: Kdf.portable,
-    );
+  database: BrowserDatabaseOpener(),
+  biometrics: NoBiometrics(),
+  notifications: NoNotifications(),
+  files: BrowserFileService(),
+  // Web Crypto runs PBKDF2 natively; Argon2 has no browser support.
+  passwordKdf: Kdf.portable,
+);
 
 /// The same SQLite, compiled to WebAssembly and stored in IndexedDB.
 class BrowserDatabaseOpener implements DatabaseOpener {
@@ -34,14 +34,14 @@ class BrowserDatabaseOpener implements DatabaseOpener {
 
   @override
   Future<Database> open() => databaseFactoryFfiWebNoWebWorker.openDatabase(
-        _name,
-        options: OpenDatabaseOptions(
-          version: schema.schemaVersion,
-          onConfigure: schema.configure,
-          onCreate: schema.create,
-          onUpgrade: schema.upgrade,
-        ),
-      );
+    _name,
+    options: OpenDatabaseOptions(
+      version: schema.schemaVersion,
+      onConfigure: schema.configure,
+      onCreate: schema.create,
+      onUpgrade: schema.upgrade,
+    ),
+  );
 
   @override
   Future<void> setAside() async => _name = 'recovered_${schema.databaseFileName}';

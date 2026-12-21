@@ -109,12 +109,7 @@ class RecordsScreen extends StatelessWidget {
 }
 
 class _TitleForm extends StatefulWidget {
-  const _TitleForm({
-    required this.title,
-    required this.initial,
-    required this.button,
-    this.text,
-  });
+  const _TitleForm({required this.title, required this.initial, required this.button, this.text});
 
   final String title;
   final String? text;
@@ -141,21 +136,21 @@ class _TitleFormState extends State<_TitleForm> {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(widget.title, style: Theme.of(context).textTheme.headlineSmall),
-          if (widget.text != null) ...[const SizedBox(height: 8), Text(widget.text!)],
-          const SizedBox(height: 16),
-          TextField(
-            controller: _controller,
-            autofocus: true,
-            inputFormatters: [LengthLimitingTextInputFormatter(60)],
-            decoration: InputDecoration(labelText: context.t('records.name')),
-            onSubmitted: (_) => _submit(),
-          ),
-          const SizedBox(height: 16),
-          FilledButton(onPressed: _submit, child: Text(widget.button)),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(widget.title, style: Theme.of(context).textTheme.headlineSmall),
+      if (widget.text != null) ...[const SizedBox(height: 8), Text(widget.text!)],
+      const SizedBox(height: 16),
+      TextField(
+        controller: _controller,
+        autofocus: true,
+        inputFormatters: [LengthLimitingTextInputFormatter(60)],
+        decoration: InputDecoration(labelText: context.t('records.name')),
+        onSubmitted: (_) => _submit(),
+      ),
+      const SizedBox(height: 16),
+      FilledButton(onPressed: _submit, child: Text(widget.button)),
+    ],
+  );
 }

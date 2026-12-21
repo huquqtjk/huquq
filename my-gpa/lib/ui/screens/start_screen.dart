@@ -13,13 +13,9 @@ class StartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: failed ? null : Navy.deep,
-        body: SafeArea(
-          child: Center(
-            child: failed ? const _Failure() : const Emblem(size: 128),
-          ),
-        ),
-      );
+    backgroundColor: failed ? null : Navy.deep,
+    body: SafeArea(child: Center(child: failed ? const _Failure() : const Emblem(size: 128))),
+  );
 }
 
 /// The app icon.
@@ -30,14 +26,14 @@ class Emblem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(size * .22),
-        child: Image.asset(
-          'assets/images/emblem.png',
-          width: size,
-          height: size,
-          semanticLabel: 'MY GPA',
-        ),
-      );
+    borderRadius: BorderRadius.circular(size * .22),
+    child: Image.asset(
+      'assets/images/emblem.png',
+      width: size,
+      height: size,
+      semanticLabel: 'MY GPA',
+    ),
+  );
 }
 
 class _Failure extends StatelessWidget {
@@ -45,43 +41,43 @@ class _Failure extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Icon(Icons.storage_rounded, size: 44, color: context.colors.red),
-              const SizedBox(height: 16),
-              Text(
-                context.t('boot.failedTitle'),
-                style: Theme.of(context).textTheme.headlineMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 8),
-              Text(context.t('boot.failedText'), textAlign: TextAlign.center),
-              const SizedBox(height: 24),
-              FilledButton(
-                onPressed: context.readApp.retryBoot,
-                child: Text(context.t('common.retry')),
-              ),
-              const SizedBox(height: 10),
-              OutlinedButton(
-                onPressed: () async {
-                  final app = context.readApp;
-                  final yes = await confirm(
-                    context,
-                    title: context.t('boot.freshTitle'),
-                    text: context.t('boot.freshText'),
-                    yes: context.t('boot.freshYes'),
-                    destructive: true,
-                  );
-                  if (yes) await app.startFresh();
-                },
-                child: Text(context.t('boot.freshYes')),
-              ),
-            ],
+    padding: const EdgeInsets.all(24),
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 440),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Icon(Icons.storage_rounded, size: 44, color: context.colors.red),
+          const SizedBox(height: 16),
+          Text(
+            context.t('boot.failedTitle'),
+            style: Theme.of(context).textTheme.headlineMedium,
+            textAlign: TextAlign.center,
           ),
-        ),
-      );
+          const SizedBox(height: 8),
+          Text(context.t('boot.failedText'), textAlign: TextAlign.center),
+          const SizedBox(height: 24),
+          FilledButton(
+            onPressed: context.readApp.retryBoot,
+            child: Text(context.t('common.retry')),
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton(
+            onPressed: () async {
+              final app = context.readApp;
+              final yes = await confirm(
+                context,
+                title: context.t('boot.freshTitle'),
+                text: context.t('boot.freshText'),
+                yes: context.t('boot.freshYes'),
+                destructive: true,
+              );
+              if (yes) await app.startFresh();
+            },
+            child: Text(context.t('boot.freshYes')),
+          ),
+        ],
+      ),
+    ),
+  );
 }

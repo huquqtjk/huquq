@@ -38,7 +38,9 @@ Uint8List buildXlsx(ReportData data) {
 
   final summary = _Sheet(t('xlsx.summary'), [34, 14, 16, 16, 18, 16])
     ..add([_Cell(data.title, _Look.title)])
-    ..add([_Cell(t('report.created', [formatDateTime(data.createdAt)]), _Look.muted)])
+    ..add([
+      _Cell(t('report.created', [formatDateTime(data.createdAt)]), _Look.muted),
+    ])
     ..add([]);
   for (final (label, value) in data.personLines) {
     summary.add([_Cell(label, _Look.muted), _Cell(value)]);
@@ -54,13 +56,13 @@ Uint8List buildXlsx(ReportData data) {
       _Cell(t('stats.creditsEarned'), _Look.head),
     ]);
   List<_Cell> line(String name, GpaSummary s, {bool strong = false}) => [
-        _Cell(name, strong ? _Look.strong : _Look.normal),
-        _Cell(s.gpa, strong ? _Look.strongGpa : _Look.gpa),
-        _Cell(s.averageScore, strong ? _Look.strongScore : _Look.score),
-        _Cell(s.passed, _Look.number),
-        _Cell(s.failed, _Look.number),
-        _Cell(s.creditsPassed, _Look.score),
-      ];
+    _Cell(name, strong ? _Look.strong : _Look.normal),
+    _Cell(s.gpa, strong ? _Look.strongGpa : _Look.gpa),
+    _Cell(s.averageScore, strong ? _Look.strongScore : _Look.score),
+    _Cell(s.passed, _Look.number),
+    _Cell(s.failed, _Look.number),
+    _Cell(s.creditsPassed, _Look.score),
+  ];
   final list = single ? [data.semester!] : [for (var n = 1; n <= kSemesterCount; n++) n];
   for (final n in list) {
     summary.add(line(t('semester.n', [n]), data.summaryOf(n)));
@@ -136,30 +138,34 @@ const String _pkg = 'http://schemas.openxmlformats.org/package/2006';
 
 Uint8List _workbook(List<_Sheet> sheets) {
   final zip = ZipWriter();
-  zip.addText('[Content_Types].xml', '''
-$_xml<Types xmlns="$_pkg/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${[
-    for (var i = 1; i <= sheets.length; i++)
-      '<Override PartName="/xl/worksheets/sheet$i.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>',
-  ].join()}</Types>''');
-  zip.addText('_rels/.rels',
-      '$_xml<Relationships xmlns="$_pkg/relationships"><Relationship Id="rId1" Type="$_rel/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  zip.addText(
+    '[Content_Types].xml',
+    '''
+$_xml<Types xmlns="$_pkg/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${[for (var i = 1; i <= sheets.length; i++) '<Override PartName="/xl/worksheets/sheet$i.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'].join()}</Types>''',
+  );
+  zip.addText(
+    '_rels/.rels',
+    '$_xml<Relationships xmlns="$_pkg/relationships"><Relationship Id="rId1" Type="$_rel/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+  );
   final names = StringBuffer();
   for (final (i, s) in sheets.indexed) {
     if (s.filter == null) continue;
-    final range = s.filter!.replaceAllMapped(RegExp('([A-Z]+)([0-9]+)'), (m) => '\$${m[1]}\$${m[2]}');
+    final range = s.filter!.replaceAllMapped(
+      RegExp('([A-Z]+)([0-9]+)'),
+      (m) => '\$${m[1]}\$${m[2]}',
+    );
     names.write(
-        '<definedName name="_xlnm._FilterDatabase" localSheetId="$i" hidden="1">\'${_escape(s.name)}\'!$range</definedName>');
+      '<definedName name="_xlnm._FilterDatabase" localSheetId="$i" hidden="1">\'${_escape(s.name)}\'!$range</definedName>',
+    );
   }
-  zip.addText('xl/workbook.xml',
-      '$_xml<workbook xmlns="$_main" xmlns:r="$_rel"><sheets>${[
-        for (final (i, s) in sheets.indexed)
-          '<sheet name="${_escape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>',
-      ].join()}</sheets>${names.isEmpty ? '' : '<definedNames>$names</definedNames>'}</workbook>');
-  zip.addText('xl/_rels/workbook.xml.rels',
-      '$_xml<Relationships xmlns="$_pkg/relationships">${[
-        for (var i = 1; i <= sheets.length; i++)
-          '<Relationship Id="rId$i" Type="$_rel/worksheet" Target="worksheets/sheet$i.xml"/>',
-      ].join()}<Relationship Id="rId${sheets.length + 1}" Type="$_rel/styles" Target="styles.xml"/></Relationships>');
+  zip.addText(
+    'xl/workbook.xml',
+    '$_xml<workbook xmlns="$_main" xmlns:r="$_rel"><sheets>${[for (final (i, s) in sheets.indexed) '<sheet name="${_escape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>'].join()}</sheets>${names.isEmpty ? '' : '<definedNames>$names</definedNames>'}</workbook>',
+  );
+  zip.addText(
+    'xl/_rels/workbook.xml.rels',
+    '$_xml<Relationships xmlns="$_pkg/relationships">${[for (var i = 1; i <= sheets.length; i++) '<Relationship Id="rId$i" Type="$_rel/worksheet" Target="worksheets/sheet$i.xml"/>'].join()}<Relationship Id="rId${sheets.length + 1}" Type="$_rel/styles" Target="styles.xml"/></Relationships>',
+  );
   zip.addText('xl/styles.xml', _styles);
   for (final (i, s) in sheets.indexed) {
     zip.addText('xl/worksheets/sheet${i + 1}.xml', _sheetXml(s));
@@ -176,8 +182,10 @@ String _sheetXml(_Sheet sheet) {
     out.write(' showGridLines="0"/>');
   } else {
     final row = sheet.frozenRow!;
-    out.write('><pane ySplit="$row" topLeftCell="A${row + 1}" activePane="bottomLeft" '
-        'state="frozen"/></sheetView>');
+    out.write(
+      '><pane ySplit="$row" topLeftCell="A${row + 1}" activePane="bottomLeft" '
+      'state="frozen"/></sheetView>',
+    );
   }
   out.write('</sheetViews><sheetFormatPr defaultRowHeight="16"/><cols>');
   for (final (i, w) in sheet.widths.indexed) {
@@ -195,20 +203,25 @@ String _sheetXml(_Sheet sheet) {
       } else if (value is num) {
         out.write('<c r="$ref" s="$style"><v>$value</v></c>');
       } else {
-        out.write('<c r="$ref" s="$style" t="inlineStr"><is><t xml:space="preserve">'
-            '${_escape('$value')}</t></is></c>');
+        out.write(
+          '<c r="$ref" s="$style" t="inlineStr"><is><t xml:space="preserve">'
+          '${_escape('$value')}</t></is></c>',
+        );
       }
     }
     out.write('</row>');
   }
   out.write('</sheetData>');
   if (sheet.filter != null) out.write('<autoFilter ref="${sheet.filter}"/>');
-  out.write('<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>'
-      '<pageSetup paperSize="9" orientation="landscape"/></worksheet>');
+  out.write(
+    '<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/>'
+    '<pageSetup paperSize="9" orientation="landscape"/></worksheet>',
+  );
   return out.toString();
 }
 
-const String _styles = '$_xml<styleSheet xmlns="$_main">'
+const String _styles =
+    '$_xml<styleSheet xmlns="$_main">'
     '<fonts count="5">'
     '<font><sz val="11"/><color rgb="FF07202F"/><name val="Calibri"/><family val="2"/></font>'
     '<font><b/><sz val="16"/><color rgb="FF08263A"/><name val="Calibri"/><family val="2"/></font>'

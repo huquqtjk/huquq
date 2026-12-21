@@ -162,9 +162,7 @@ class StudyController extends ChangeNotifier {
   }
 
   void renameRecord(int recordId, String title) {
-    _records = [
-      for (final r in _records) r.id == recordId ? _copy(r, title: title) : r,
-    ];
+    _records = [for (final r in _records) r.id == recordId ? _copy(r, title: title) : r];
     _record = _records.firstWhere((r) => r.id == record.id);
     _write((repo) => repo.updateRecord(recordId, title: title));
     notifyListeners();
@@ -214,14 +212,13 @@ class StudyController extends ChangeNotifier {
     String? title,
     int? currentSemester,
     double? Function()? goal,
-  }) =>
-      StudyRecord(
-        id: r.id,
-        title: title ?? r.title,
-        currentSemester: currentSemester ?? r.currentSemester,
-        goalGpa: goal == null ? r.goalGpa : goal(),
-        createdAt: r.createdAt,
-      );
+  }) => StudyRecord(
+    id: r.id,
+    title: title ?? r.title,
+    currentSemester: currentSemester ?? r.currentSemester,
+    goalGpa: goal == null ? r.goalGpa : goal(),
+    createdAt: r.createdAt,
+  );
 
   // --- autosave ------------------------------------------------------------
 
@@ -231,15 +228,17 @@ class StudyController extends ChangeNotifier {
     if (repo == null) return;
     _pending++;
     _saveState = SaveState.saving;
-    _queue = _queue.then((_) => action(repo)).then<void>(
-      (_) => _finished(ok: true),
-      onError: (Object error, StackTrace stack) {
-        FlutterError.reportError(
-          FlutterErrorDetails(exception: error, stack: stack, library: 'autosave'),
+    _queue = _queue
+        .then((_) => action(repo))
+        .then<void>(
+          (_) => _finished(ok: true),
+          onError: (Object error, StackTrace stack) {
+            FlutterError.reportError(
+              FlutterErrorDetails(exception: error, stack: stack, library: 'autosave'),
+            );
+            _finished(ok: false);
+          },
         );
-        _finished(ok: false);
-      },
-    );
   }
 
   void _finished({required bool ok}) {

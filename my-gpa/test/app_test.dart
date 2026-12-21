@@ -108,8 +108,7 @@ void main() {
     await tester.tap(find.text('Фани 1'));
     await settle(tester);
 
-    String live(String key) =>
-        tester.widget<Text>(find.byKey(ValueKey('live-$key'))).data!;
+    String live(String key) => tester.widget<Text>(find.byKey(ValueKey('live-$key'))).data!;
 
     await tester.enterText(find.byKey(const ValueKey('subject-name')), 'Мантиқ');
     await tester.enterText(find.byKey(const ValueKey('r1-1-1')), '80');
@@ -145,10 +144,7 @@ void main() {
     await tester.pageBack();
     await settle(tester);
     // (4 x 3.33 + 3 x 2.33) / 7 = 2.901
-    expect(
-      tester.widget<Text>(find.byKey(const ValueKey('semester-gpa'))).data,
-      '2.90',
-    );
+    expect(tester.widget<Text>(find.byKey(const ValueKey('semester-gpa'))).data, '2.90');
     expect(find.text('Мантиқ'), findsOneWidget);
   });
 
@@ -215,8 +211,7 @@ void main() {
     );
     push(tester, const GradingScreen());
     await settle(tester);
-    FilledButton save() =>
-        tester.widget<FilledButton>(find.byKey(const ValueKey('save-grading')));
+    FilledButton save() => tester.widget<FilledButton>(find.byKey(const ValueKey('save-grading')));
     expect(app.study.overall.averageScore, 75);
     await tester.enterText(find.byKey(const ValueKey('score.exam-0')), '40');
     await settle(tester);
@@ -254,20 +249,20 @@ void main() {
   // --- every page, in both languages, on small and large screens -----------
 
   List<(String, Widget)> pages() => const [
-        ('semester', SemesterScreen(number: 5)),
-        ('subject', SubjectScreen(semester: 5, position: 2)),
-        ('calculator', CalculatorScreen()),
-        ('what-if', WhatIfScreen()),
-        ('goals', GoalsScreen()),
-        ('reports', ReportsScreen()),
-        ('backup', BackupScreen()),
-        ('profile', ProfileScreen()),
-        ('grading', GradingScreen()),
-        ('security', SecurityScreen()),
-        ('records', RecordsScreen()),
-        ('notifications', NotificationsScreen()),
-        ('about', AboutScreen()),
-      ];
+    ('semester', SemesterScreen(number: 5)),
+    ('subject', SubjectScreen(semester: 5, position: 2)),
+    ('calculator', CalculatorScreen()),
+    ('what-if', WhatIfScreen()),
+    ('goals', GoalsScreen()),
+    ('reports', ReportsScreen()),
+    ('backup', BackupScreen()),
+    ('profile', ProfileScreen()),
+    ('grading', GradingScreen()),
+    ('security', SecurityScreen()),
+    ('records', RecordsScreen()),
+    ('notifications', NotificationsScreen()),
+    ('about', AboutScreen()),
+  ];
 
   Iterable<String> texts(WidgetTester tester) sync* {
     for (final t in tester.widgetList<RichText>(find.byType(RichText, skipOffstage: false))) {

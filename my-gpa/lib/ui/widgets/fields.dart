@@ -60,8 +60,7 @@ class _NumberFieldState extends State<NumberField> {
     super.initState();
     _focus.addListener(() {
       if (_focus.hasFocus) {
-        _controller.selection =
-            TextSelection(baseOffset: 0, extentOffset: _controller.text.length);
+        _controller.selection = TextSelection(baseOffset: 0, extentOffset: _controller.text.length);
       }
     });
   }
@@ -104,32 +103,33 @@ class _NumberFieldState extends State<NumberField> {
 
   @override
   Widget build(BuildContext context) => TextField(
-        controller: _controller,
-        focusNode: _focus,
-        keyboardType: numberKeyboard,
-        inputFormatters: numberFormatters,
-        textInputAction: widget.action,
-        onSubmitted: widget.onSubmitted == null ? null : (_) => widget.onSubmitted!(),
-        textAlign: widget.large ? TextAlign.center : TextAlign.start,
-        style: widget.large
-            ? const TextStyle(
-                fontFamily: kDisplayFont,
-                fontWeight: FontWeight.w700,
-                fontSize: 24,
-                height: 1.2,
-              )
-            : const TextStyle(fontSize: 16, fontFeatures: kTabular),
-        onChanged: _changed,
-        decoration: InputDecoration(
-          labelText: widget.label,
-          hintText: widget.large ? '–' : null,
-          floatingLabelAlignment:
-              widget.large ? FloatingLabelAlignment.center : FloatingLabelAlignment.start,
-          floatingLabelBehavior: widget.large ? FloatingLabelBehavior.always : null,
-          suffixText: widget.suffix,
-          errorText: _error,
-        ),
-      );
+    controller: _controller,
+    focusNode: _focus,
+    keyboardType: numberKeyboard,
+    inputFormatters: numberFormatters,
+    textInputAction: widget.action,
+    onSubmitted: widget.onSubmitted == null ? null : (_) => widget.onSubmitted!(),
+    textAlign: widget.large ? TextAlign.center : TextAlign.start,
+    style: widget.large
+        ? const TextStyle(
+            fontFamily: kDisplayFont,
+            fontWeight: FontWeight.w700,
+            fontSize: 24,
+            height: 1.2,
+          )
+        : const TextStyle(fontSize: 16, fontFeatures: kTabular),
+    onChanged: _changed,
+    decoration: InputDecoration(
+      labelText: widget.label,
+      hintText: widget.large ? '–' : null,
+      floatingLabelAlignment: widget.large
+          ? FloatingLabelAlignment.center
+          : FloatingLabelAlignment.start,
+      floatingLabelBehavior: widget.large ? FloatingLabelBehavior.always : null,
+      suffixText: widget.suffix,
+      errorText: _error,
+    ),
+  );
 }
 
 /// Credits with minus and plus buttons.
@@ -143,10 +143,10 @@ class CreditStepper extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     Widget button(IconData icon, String tip, double next) => IconButton(
-          tooltip: tip,
-          onPressed: next < 0 || next > kMaxCredits ? null : () => onChanged(next),
-          icon: Icon(icon),
-        );
+      tooltip: tip,
+      onPressed: next < 0 || next > kMaxCredits ? null : () => onChanged(next),
+      icon: Icon(icon),
+    );
     return Container(
       decoration: BoxDecoration(
         color: c.surfaceAlt,
@@ -207,24 +207,24 @@ class _PasswordFieldState extends State<PasswordField> {
 
   @override
   Widget build(BuildContext context) => TextField(
-        controller: widget.controller,
-        obscureText: !_visible,
-        autofocus: widget.autofocus,
-        enableSuggestions: false,
-        autocorrect: false,
-        textInputAction: widget.action,
-        autofillHints: [widget.isNew ? AutofillHints.newPassword : AutofillHints.password],
-        onSubmitted: widget.onSubmitted == null ? null : (_) => widget.onSubmitted!(),
-        decoration: InputDecoration(
-          labelText: widget.label,
-          errorText: widget.error,
-          helperText: widget.helper,
-          prefixIcon: const Icon(Icons.lock_outline),
-          suffixIcon: IconButton(
-            tooltip: context.t(_visible ? 'password.hide' : 'password.show'),
-            onPressed: () => setState(() => _visible = !_visible),
-            icon: Icon(_visible ? Icons.visibility_off_outlined : Icons.visibility_outlined),
-          ),
-        ),
-      );
+    controller: widget.controller,
+    obscureText: !_visible,
+    autofocus: widget.autofocus,
+    enableSuggestions: false,
+    autocorrect: false,
+    textInputAction: widget.action,
+    autofillHints: [widget.isNew ? AutofillHints.newPassword : AutofillHints.password],
+    onSubmitted: widget.onSubmitted == null ? null : (_) => widget.onSubmitted!(),
+    decoration: InputDecoration(
+      labelText: widget.label,
+      errorText: widget.error,
+      helperText: widget.helper,
+      prefixIcon: const Icon(Icons.lock_outline),
+      suffixIcon: IconButton(
+        tooltip: context.t(_visible ? 'password.hide' : 'password.show'),
+        onPressed: () => setState(() => _visible = !_visible),
+        icon: Icon(_visible ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+      ),
+    ),
+  );
 }

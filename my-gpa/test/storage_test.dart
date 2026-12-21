@@ -71,12 +71,7 @@ void main() {
       ..setCurrentSemester(6)
       ..setGoal(3.5)
       ..saveScheme(
-        const GradingScheme(
-          weightRating1: 30,
-          weightRating2: 30,
-          weightExam: 40,
-          confirmed: true,
-        ),
+        const GradingScheme(weightRating1: 30, weightRating2: 30, weightExam: 40, confirmed: true),
       );
     await app.study.flush();
     expect(app.study.saveState, SaveState.saved);
@@ -93,8 +88,10 @@ void main() {
     expect(app.study.record.goalGpa, 3.5);
     expect(app.study.scheme.weightExam, 40);
     final last = app.study.subject(8, 8);
-    expect((last.name, last.rating1, last.rating2, last.exam, last.credits),
-        ('Фан 8.8', 68.0, 78.0, 80.5, 8.0));
+    expect(
+      (last.name, last.rating1, last.rating2, last.exam, last.credits),
+      ('Фан 8.8', 68.0, 78.0, 80.5, 8.0),
+    );
     app.dispose();
   });
 
@@ -313,9 +310,7 @@ void main() {
     expect(phone.notifications.interval, ReminderInterval.daily);
     for (var p = 1; p <= 8; p++) {
       app.study.updateSubject(
-        app.study
-            .subject(1, p)
-            .copyWith(rating1: () => 80, rating2: () => 80, exam: () => 80),
+        app.study.subject(1, p).copyWith(rating1: () => 80, rating2: () => 80, exam: () => 80),
       );
     }
     await app.study.flush();

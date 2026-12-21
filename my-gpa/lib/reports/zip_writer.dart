@@ -78,6 +78,5 @@ class ZipWriter {
   }
 
   static List<int> _u16(int v) => [v & 0xFF, (v >> 8) & 0xFF];
-  static List<int> _u32(int v) =>
-      [v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF, (v >> 24) & 0xFF];
+  static List<int> _u32(int v) => [v & 0xFF, (v >> 8) & 0xFF, (v >> 16) & 0xFF, (v >> 24) & 0xFF];
 }

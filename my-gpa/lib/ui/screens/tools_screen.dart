@@ -15,13 +15,13 @@ class ToolsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget tool(IconData icon, String key, Widget page) => ListTile(
-          contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
-          leading: Icon(icon, color: context.colors.teal, size: 28),
-          title: Text(context.t('$key.title')),
-          subtitle: Text(context.t('$key.about')),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () => pushPage(context, page),
-        );
+      contentPadding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
+      leading: Icon(icon, color: context.colors.teal, size: 28),
+      title: Text(context.t('$key.title')),
+      subtitle: Text(context.t('$key.about')),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => pushPage(context, page),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(context.t('tab.tools'))),
       body: PageList(

@@ -13,16 +13,16 @@ class AboutScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     Widget part(String key) => Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(context.t('$key.title'), style: text.titleMedium),
-              const SizedBox(height: 4),
-              Text(context.t('$key.text')),
-            ],
-          ),
-        );
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(context.t('$key.title'), style: text.titleMedium),
+          const SizedBox(height: 4),
+          Text(context.t('$key.text')),
+        ],
+      ),
+    );
     return Scaffold(
       appBar: AppBar(title: Text(context.t('about.title'))),
       body: PageList(
@@ -45,10 +45,7 @@ class AboutScreen extends StatelessWidget {
               context: context,
               applicationName: 'MY GPA',
               applicationVersion: appVersion,
-              applicationIcon: const Padding(
-                padding: EdgeInsets.all(12),
-                child: Emblem(size: 72),
-              ),
+              applicationIcon: const Padding(padding: EdgeInsets.all(12), child: Emblem(size: 72)),
             ),
             child: Text(context.t('about.licenses')),
           ),

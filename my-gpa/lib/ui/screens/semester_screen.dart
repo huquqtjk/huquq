@@ -31,10 +31,8 @@ class SemesterScreen extends StatelessWidget {
           IconButton(
             tooltip: context.t('report.semester', [number]),
             icon: const Icon(Icons.description_outlined),
-            onPressed: () => pushPage(
-              context,
-              ReportPreviewScreen(kind: ReportKind.semester, semester: number),
-            ),
+            onPressed: () =>
+                pushPage(context, ReportPreviewScreen(kind: ReportKind.semester, semester: number)),
           ),
           const SizedBox(width: 4),
         ],
@@ -75,59 +73,56 @@ class _Summary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(18),
-        decoration: BoxDecoration(
-          color: Navy.field,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              flex: 4,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    formatGpa(summary.gpa),
-                    key: const ValueKey('semester-gpa'),
-                    style: const TextStyle(
-                      fontFamily: kDisplayFont,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 38,
-                      height: 1.05,
-                      color: Navy.text,
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    context.t('semester.gpa'),
-                    style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Navy.textMuted),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              flex: 3,
-              child: StatValue(
-                onNavy: true,
-                value: formatScore(
-                  summary.averageScore == null ? null : (summary.averageScore! * 10).round() / 10,
+    padding: const EdgeInsets.all(18),
+    decoration: BoxDecoration(color: Navy.field, borderRadius: BorderRadius.circular(20)),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          flex: 4,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                formatGpa(summary.gpa),
+                key: const ValueKey('semester-gpa'),
+                style: const TextStyle(
+                  fontFamily: kDisplayFont,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 38,
+                  height: 1.05,
+                  color: Navy.text,
                 ),
-                label: context.t('semester.average'),
               ),
-            ),
-            Expanded(
-              flex: 3,
-              child: StatValue(
-                onNavy: true,
-                value: '${summary.passed}/$kSubjectsPerSemester',
-                label: context.t('semester.passed'),
+              const SizedBox(height: 2),
+              Text(
+                context.t('semester.gpa'),
+                style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Navy.textMuted),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      );
+        Expanded(
+          flex: 3,
+          child: StatValue(
+            onNavy: true,
+            value: formatScore(
+              summary.averageScore == null ? null : (summary.averageScore! * 10).round() / 10,
+            ),
+            label: context.t('semester.average'),
+          ),
+        ),
+        Expanded(
+          flex: 3,
+          child: StatValue(
+            onNavy: true,
+            value: '${summary.passed}/$kSubjectsPerSemester',
+            label: context.t('semester.passed'),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _SubjectCard extends StatelessWidget {
@@ -142,25 +137,25 @@ class _SubjectCard extends StatelessWidget {
     final c = context.colors;
 
     Widget score(String label, double? value, {bool strong = false}) => Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                formatScore(value),
-                style: TextStyle(
-                  fontFamily: strong ? kDisplayFont : kBodyFont,
-                  fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
-                  fontSize: 16,
-                  height: 1.2,
-                  fontFeatures: kTabular,
-                  color: value == null ? c.textMuted : c.text,
-                ),
-              ),
-              const SizedBox(height: 1),
-              Text(label, style: text.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            formatScore(value),
+            style: TextStyle(
+              fontFamily: strong ? kDisplayFont : kBodyFont,
+              fontWeight: strong ? FontWeight.w700 : FontWeight.w500,
+              fontSize: 16,
+              height: 1.2,
+              fontFeatures: kTabular,
+              color: value == null ? c.textMuted : c.text,
+            ),
           ),
-        );
+          const SizedBox(height: 1),
+          Text(label, style: text.labelSmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ],
+      ),
+    );
 
     return Panel(
       padding: const EdgeInsets.all(14),
@@ -189,10 +184,7 @@ class _SubjectCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Text(
-                context.t('credits.short', [formatScore(s.credits)]),
-                style: text.bodySmall,
-              ),
+              Text(context.t('credits.short', [formatScore(s.credits)]), style: text.bodySmall),
             ],
           ),
           const SizedBox(height: 12),
