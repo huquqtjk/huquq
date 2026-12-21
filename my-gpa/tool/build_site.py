@@ -1,6 +1,6 @@
 """Prepares the installable web version for GitHub Pages.
 
-    flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href ./
+    flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href /huquq/my-gpa/
     python3 tool/build_site.py
 
 Copies build/web to site/, drops the files that are never requested and writes

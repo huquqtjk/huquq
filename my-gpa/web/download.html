@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04141f">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>MY GPA: насб кардан</title>
+<meta name="description" content="MY GPA барои Android, iPhone ва компютер: балҳо, баҳоҳо ва GPA дар 8 семестр, бе интернет.">
+<style>
+:root{--bg:#04141f;--card:#08263a;--line:#1f4d61;--ink:#f2f8f9;--mut:#a9c3cd;--teal:#63cbd0;--gold:#f3be64}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{text-align:center;padding:28px 18px 4px}
+header img{width:148px;height:148px;border-radius:33px}
+h1{margin:16px 0 4px;font-size:25px;line-height:1.2;text-wrap:balance}
+header p{margin:4px auto;max-width:32em;color:var(--mut)}
+main{max-width:940px;margin:0 auto;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+section{border:1px solid var(--line);border-radius:18px;padding:18px}
+section.here{background:var(--card);border-color:var(--teal);grid-column:1/-1}
+h2{margin:0 0 4px;font-size:20px}
+.btn{display:block;text-align:center;background:var(--teal);color:#04222a;text-decoration:none;font-weight:700;padding:15px;border-radius:12px;margin:12px 0;font-size:17px}
+section:not(.here) .btn{background:none;color:var(--ink);border:1px solid var(--line)}
+ol{padding-left:22px;margin:8px 0}li{margin:7px 0}
+.ru{color:var(--mut);font-size:14px}
+a{color:var(--teal)}
+.qr{display:block;width:210px;height:210px;margin:12px auto 0;border-radius:14px}
+.note{max-width:940px;margin:0 auto;padding:0 18px 32px;color:var(--mut);font-size:14.5px}
+.note p{margin:8px 0;max-width:70ch}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <img src="icons/icon-512.png" alt="MY GPA" width="148" height="148">
+  <h1>Баҳоҳо ва GPA дар телефони шумо</h1>
+  <p>8 семестр ва 64 фан. Баъди насб бе интернет кор мекунад.</p>
+  <p class="ru">Оценки и GPA за 8 семестров и 64 предмета. После установки работает без интернета.</p>
+</header>
+<main>
+  <section id="android">
+    <h2>Android</h2>
+    <a class="btn" href="https://github.com/huquqtjk/huquq/releases/download/my-gpa/MyGPA.apk">Боргирии барнома (APK)</a>
+    <ol>
+      <li>Файли <b>MyGPA.apk</b>-ро кушоед. <span class="ru">Откройте скачанный файл.</span></li>
+      <li>Агар телефон пурсад, насби барномаҳоро аз ин манбаъ иҷозат диҳед. <span class="ru">Если телефон спросит, разрешите установку из этого источника.</span></li>
+      <li>«Насб»-ро пахш кунед, баъд «Кушодан». <span class="ru">Нажмите «Установить», затем «Открыть».</span></li>
+    </ol>
+    <p class="ru">Android 7.0 ва навтар. Барнома иҷозати интернет намепурсад.</p>
+  </section>
+  <section id="iphone">
+    <h2>iPhone ва iPad</h2>
+    <a class="btn" href="./index.html">Кушодани барнома</a>
+    <ol>
+      <li>Ин саҳифаро маҳз дар <b>Safari</b> кушоед. <span class="ru">Откройте страницу именно в Safari.</span></li>
+      <li>«Кушодани барнома»-ро пахш кунед ва интизор шавед, то барнома пурра кушода шавад. <span class="ru">Нажмите кнопку и дождитесь, пока приложение откроется.</span></li>
+      <li>Тугмаи «Поделиться»-ро пахш кунед (квадрат бо тир). Дар iOS-и нав он дар менюи «⋯» аст. <span class="ru">Нажмите «Поделиться»; в новых iOS кнопка в меню «⋯».</span></li>
+      <li>«На экран „Домой“», баъд «Добавить».</li>
+      <li>Барномаро аз экрани асосӣ як бор бо интернет кушоед ва <b>ҳамон ҷо</b> ҳисоб эҷод кунед. Баъд он бе интернет кор мекунад. <span class="ru">Один раз откройте приложение с экрана «Домой» с интернетом и создайте аккаунт именно там. Дальше интернет не нужен.</span></li>
+    </ol>
+  </section>
+  <section id="pc">
+    <h2>Компютер</h2>
+    <a class="btn" href="./index.html">Кушодани барнома</a>
+    <p>Дар Chrome ё Edge нишонаи «Насб»-ро дар сатри суроға пахш кунед. <span class="ru">В Chrome или Edge нажмите значок «Установить» в адресной строке.</span></p>
+    <img class="qr" src="qr/qr_download.png" alt="QR-код барои ҳамаи дастгоҳҳо" width="210" height="210">
+  </section>
+</main>
+<div class="note">
+  <p>Баҳоҳо ва ҳисоб танҳо дар дастгоҳи шумо нигоҳ дошта мешаванд. Пеш аз иваз кардани телефон дар «Танзимот» нусхаи эҳтиётӣ созед: он ҳам дар Android ва ҳам дар iPhone кушода мешавад.</p>
+  <p class="ru">Оценки и аккаунт хранятся только на вашем устройстве. Перед сменой телефона создайте в «Настройках» резервную копию: она открывается и на Android, и на iPhone.</p>
+</div>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var id = /android/i.test(ua) ? "android"
+    : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : "pc";
+  var el = document.getElementById(id);
+  el.classList.add("here");
+  el.parentNode.insertBefore(el, el.parentNode.firstChild);
+})();
+</script>
+</body>
+</html>
