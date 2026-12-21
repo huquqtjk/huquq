@@ -174,7 +174,9 @@ class _AuthScreenState extends State<AuthScreen> {
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(20, 26, 20, 20 + MediaQuery.paddingOf(context).bottom),
       decoration: BoxDecoration(
-        color: context.colors.background,
+        color: Theme.of(context).brightness == Brightness.dark
+            ? context.colors.surface
+            : context.colors.background,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
       ),
       child: Center(

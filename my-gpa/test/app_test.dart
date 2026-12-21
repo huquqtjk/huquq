@@ -99,6 +99,21 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('submit')));
     await settle(tester);
     expect(find.text('Рамзҳо мувофиқ нестанд'), findsOneWidget);
+
+    // "Next" walks through the three fields.
+    bool focused(String key) => tester
+        .state<EditableTextState>(
+          find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)),
+        )
+        .widget
+        .focusNode
+        .hasFocus;
+    await tester.showKeyboard(find.byKey(const ValueKey('username')));
+    for (final key in ['username', 'password', 'repeat']) {
+      expect(focused(key), isTrue, reason: key);
+      if (key != 'repeat') await tester.testTextInput.receiveAction(TextInputAction.next);
+      await settle(tester);
+    }
     await tester.enterText(find.byKey(const ValueKey('repeat')), 'secret1');
     await tester.ensureVisible(find.byKey(const ValueKey('submit')));
     await really(tester, () => tester.tap(find.byKey(const ValueKey('submit'))));

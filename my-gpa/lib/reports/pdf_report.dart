@@ -213,7 +213,7 @@ typedef _Style = pw.TextStyle Function(double size, {PdfColor color, pw.Font? fo
 double? _oneDecimal(double? v) => v == null ? null : (v * 10).round() / 10;
 
 pw.Widget _cell(String text, pw.TextStyle style, {bool left = false}) => pw.Padding(
-  padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 3.2),
+  padding: const pw.EdgeInsets.symmetric(horizontal: 3, vertical: 2.4),
   child: pw.Text(
     text,
     style: style,
@@ -266,8 +266,8 @@ pw.Widget _semester(ReportData data, int n, _Style style, pw.Font bold, pw.Font 
         columnWidths: {
           0: const pw.FixedColumnWidth(20),
           1: const pw.FlexColumnWidth(),
-          for (var i = 2; i < headers.length; i++) i: const pw.FixedColumnWidth(46),
-          if (detailed) headers.length - 1: const pw.FixedColumnWidth(74),
+          for (var i = 2; i < headers.length; i++) i: const pw.FixedColumnWidth(41),
+          if (detailed) headers.length - 1: const pw.FixedColumnWidth(82),
         },
         children: [
           pw.TableRow(

@@ -163,7 +163,7 @@ jobs:
   ios:
     name: Лоиҳаи iOS (IPA-и беимзо)
     # Навбати macOS дар GitHub дароз шуда метавонад, бинобар ин APK онро интизор намешавад.
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -196,7 +196,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build web --release --no-web-resources-cdn --pwa-strategy=none --base-href /huquq/my-gpa/ --build-number=${{ github.run_number }}
-      - run: python3 tool/build_site.py && cp pubspec.lock site/
+      - run: python3 tool/build_site.py
       - uses: actions/upload-artifact@v4
         with:
           name: MyGPA-site
