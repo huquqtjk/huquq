@@ -155,15 +155,19 @@ Future<Uint8List> buildPdf(ReportData data, ReportFonts fonts) {
             child: pw.Text(t('report.empty'), style: style(11)),
           ),
         for (final n in semesters)
-          // A container is never split, so a semester stays on one page.
-          pw.Container(
-            margin: const pw.EdgeInsets.only(top: 12),
-            child: _semester(data, n, style, bold, display),
+          // A semester never breaks across two pages.
+          pw.Inseparable(
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(top: 12),
+              child: _semester(data, n, style, bold, display),
+            ),
           ),
         if (!single && semesters.length > 1)
-          pw.Container(
-            margin: const pw.EdgeInsets.only(top: 16),
-            child: _overview(data, semesters, style, bold, display),
+          pw.Inseparable(
+            child: pw.Padding(
+              padding: const pw.EdgeInsets.only(top: 16),
+              child: _overview(data, semesters, style, bold, display),
+            ),
           ),
         pw.Container(
           margin: const pw.EdgeInsets.only(top: 14),

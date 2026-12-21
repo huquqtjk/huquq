@@ -3,12 +3,14 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:my_gpa/app.dart';
 import 'package:my_gpa/data/schema.dart';
 import 'package:my_gpa/domain/models.dart';
 import 'package:my_gpa/services/device_services.dart';
+import 'package:my_gpa/services/notification_service.dart';
 import 'package:my_gpa/state/app_controller.dart';
 import 'package:my_gpa/ui/screens/home_shell.dart';
 import 'package:path_provider/path_provider.dart';
@@ -81,6 +83,18 @@ void main() {
     clock
       ..reset()
       ..start();
+    // The reminder really reaches the alarm service of the phone.
+    final plugin = FlutterLocalNotificationsPlugin();
+    await app.services.notifications.scheduleReminder(
+      title: 'MY GPA',
+      body: 'test',
+      channelName: 'test',
+      interval: ReminderInterval.weekly,
+    );
+    expect(await plugin.pendingNotificationRequests(), hasLength(1));
+    await app.services.notifications.cancelReminder();
+    expect(await plugin.pendingNotificationRequests(), isEmpty);
+
     final backup = await app.createBackup('filepass');
     debugPrint('Backup created in ${clock.elapsedMilliseconds} ms');
     final payload = await app.readBackup(backup.bytes, 'filepass');

@@ -53,7 +53,10 @@ jobs:
           python3 tool/check_reports.py build/report_samples
       - name: Расми саҳифаҳо
         if: ${{ !cancelled() }}
-        run: flutter test --update-goldens tool/screens/screens_test.dart
+        # Ҳар намуд дар раванди алоҳида: онҳо расмҳои ҳамдигарро дар хотира интизор мешаванд.
+        run: |
+          flutter test --update-goldens tool/screens/screens_test.dart --name light
+          flutter test --update-goldens tool/screens/screens_test.dart --name dark
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

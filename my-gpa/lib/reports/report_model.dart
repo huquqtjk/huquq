@@ -85,12 +85,14 @@ class ReportData {
   String nameOf(Subject s) =>
       s.name.trim().isEmpty ? l10n('subject.untitled', [s.position]) : s.name.trim();
 
-  String statusOf(SubjectResult r) => l10n(switch (r.status) {
-    SubjectStatus.passed => 'status.passed',
-    SubjectStatus.failed => 'status.failed',
-    SubjectStatus.inProgress => 'status.inProgress',
-    SubjectStatus.empty => 'status.empty',
-  });
+  /// Subjects without scores get a dash: the table already shows that they are
+  /// empty.
+  String statusOf(SubjectResult r) => switch (r.status) {
+    SubjectStatus.passed => l10n('status.passed'),
+    SubjectStatus.failed => l10n('status.failed'),
+    SubjectStatus.inProgress => l10n('status.inProgress'),
+    SubjectStatus.empty => '–',
+  };
 
   /// Name, university and so on; blank fields are left out.
   List<(String, String)> get personLines => [
