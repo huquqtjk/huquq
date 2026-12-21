@@ -9,20 +9,17 @@ import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 
 import '../../data/schema.dart' as schema;
 import '../app_services.dart';
-import '../biometric_service.dart';
 import '../database_opener.dart';
+import '../device_lock_service.dart';
 import '../file_service.dart';
 import '../notification_service.dart';
-import '../password_hasher.dart';
 
 /// The installable web version (iPhone without the App Store, computers).
 AppServices deviceServices() => AppServices(
   database: BrowserDatabaseOpener(),
-  biometrics: NoBiometrics(),
+  deviceLock: NoDeviceLock(),
   notifications: NoNotifications(),
   files: BrowserFileService(),
-  // Web Crypto runs PBKDF2 natively; Argon2 has no browser support.
-  passwordKdf: Kdf.portable,
 );
 
 /// The same SQLite, compiled to WebAssembly and stored in IndexedDB.
@@ -47,12 +44,12 @@ class BrowserDatabaseOpener implements DatabaseOpener {
   Future<void> setAside() async => _name = 'recovered_${schema.databaseFileName}';
 }
 
-class NoBiometrics implements BiometricService {
+class NoDeviceLock implements DeviceLockService {
   @override
   Future<bool> isAvailable() async => false;
 
   @override
-  Future<bool> authenticate(BiometricTexts texts) async => false;
+  Future<bool> authenticate(DeviceLockTexts texts) async => false;
 }
 
 class NoNotifications implements NotificationService {

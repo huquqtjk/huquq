@@ -4,17 +4,12 @@ import 'package:flutter/services.dart';
 import 'package:my_gpa/data/schema.dart' as schema;
 import 'package:my_gpa/domain/models.dart';
 import 'package:my_gpa/services/app_services.dart';
-import 'package:my_gpa/services/biometric_service.dart';
 import 'package:my_gpa/services/database_opener.dart';
+import 'package:my_gpa/services/device_lock_service.dart';
 import 'package:my_gpa/services/file_service.dart';
 import 'package:my_gpa/services/notification_service.dart';
-import 'package:my_gpa/services/password_hasher.dart';
 import 'package:my_gpa/state/app_controller.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
-
-/// Fast hashing for tests; the format is the same as in the app.
-const Kdf fastKdf = Kdf.argon2id(memoryKiB: 64, iterations: 1);
-const Kdf fastBackupKdf = Kdf.pbkdf2(iterations: 10);
 
 Future<Database> openTestDatabase([String path = inMemoryDatabasePath]) =>
     databaseFactoryFfiNoIsolate.openDatabase(
@@ -47,7 +42,7 @@ class FakeDatabase implements DatabaseOpener {
   Future<void> setAside() async => broken = false;
 }
 
-class FakeBiometrics implements BiometricService {
+class FakeDeviceLock implements DeviceLockService {
   bool available = true;
   bool accepts = true;
   int asked = 0;
@@ -56,7 +51,7 @@ class FakeBiometrics implements BiometricService {
   Future<bool> isAvailable() async => available;
 
   @override
-  Future<bool> authenticate(BiometricTexts texts) async {
+  Future<bool> authenticate(DeviceLockTexts texts) async {
     asked++;
     return accepts;
   }
@@ -115,7 +110,7 @@ class TestPhone {
       now = now ?? DateTime(2026, 12, 21, 18, 30);
 
   final FakeDatabase database;
-  final FakeBiometrics biometrics = FakeBiometrics();
+  final FakeDeviceLock deviceLock = FakeDeviceLock();
   final FakeNotifications notifications = FakeNotifications();
   final FakeFiles files = FakeFiles();
   DateTime now;
@@ -123,11 +118,10 @@ class TestPhone {
   AppController controller() => AppController(
     AppServices(
       database: database,
-      biometrics: biometrics,
+      deviceLock: deviceLock,
       notifications: notifications,
       files: files,
-      passwordKdf: fastKdf,
-      backupKdf: fastBackupKdf,
+      backupIterations: 10,
       clock: () => now,
     ),
   );

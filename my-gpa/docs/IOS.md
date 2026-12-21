@@ -38,7 +38,7 @@ flutter build ipa --release
 
 IPA дар `build/ios/ipa/` пайдо мешавад. Онро бо **Transporter** ё аз Xcode (**Product → Archive → Distribute App**) ба App Store Connect фиристед, баъд дар TestFlight ба корбарон дастрас кунед.
 
-App Store Connect дар бораи рамзгузорӣ мепурсад: барнома танҳо алгоритмҳои стандартиро (AES, PBKDF2, Argon2) барои ҳифзи маълумоти худи корбар истифода мебарад.
+App Store Connect дар бораи рамзгузорӣ мепурсад: барнома танҳо алгоритмҳои стандартиро (AES, PBKDF2) барои ҳифзи маълумоти худи корбар истифода мебарад.
 
 ## Дар бораи `MyGPA-unsigned.ipa`
 

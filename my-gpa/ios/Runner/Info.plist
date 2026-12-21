@@ -10,7 +10,7 @@
 		<string>ru</string>
 	</array>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Барои кушодани MY GPA бе навиштани рамз. Чтобы открывать MY GPA без ввода пароля.</string>
+	<string>Барои кушодани қулфи MY GPA. Чтобы разблокировать MY GPA.</string>
 	<key>CFBundleDisplayName</key>
 	<string>MY GPA</string>
 	<key>CFBundleExecutable</key>

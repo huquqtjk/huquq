@@ -13,10 +13,9 @@ import '../data/backup_repository.dart';
 import '../data/study_repository.dart';
 import '../domain/models.dart';
 import '../services/app_services.dart';
-import '../services/biometric_service.dart';
+import '../services/device_lock_service.dart';
 import '../services/file_service.dart';
 import '../services/notification_service.dart';
-import '../services/password_hasher.dart';
 import 'study_controller.dart';
 
 enum AppStage { booting, failed, signedOut, signedIn }
@@ -42,7 +41,8 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   int _autoLockSeconds = 120;
   String? _lastUsername;
   bool _hasAccounts = false;
-  bool _biometricsAvailable = false;
+  bool _deviceLockAvailable = false;
+  bool _askingDevice = false;
   bool _remindersOn = false;
   ReminderInterval _reminderInterval = ReminderInterval.weekly;
   DateTime? _lastBackupAt;
@@ -63,7 +63,9 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   int get autoLockSeconds => _autoLockSeconds;
   String? get lastUsername => _lastUsername;
   bool get hasAccounts => _hasAccounts;
-  bool get biometricsAvailable => _biometricsAvailable;
+
+  /// Whether the phone has a screen lock that the app can use.
+  bool get deviceLockAvailable => _deviceLockAvailable;
   bool get remindersOn => _remindersOn;
   bool get remindersSupported => services.notifications.isSupported;
   bool get isEncrypted => services.database.isEncrypted;
@@ -86,13 +88,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
       _db = db;
       _settings = AppSettingsRepository(db);
       _studyRepository = StudyRepository(db, clock: services.clock);
-      _auth = AuthRepository(
-        db,
-        _studyRepository,
-        _settings,
-        hasher: PasswordHasher(kdf: services.passwordKdf),
-        clock: services.clock,
-      );
+      _auth = AuthRepository(db, _studyRepository, clock: services.clock);
       _backups = BackupRepository(db, _studyRepository, clock: services.clock);
 
       final values = await _settings.all();
@@ -104,7 +100,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
       _autoLockSeconds = int.tryParse(values['autoLock'] ?? '') ?? 120;
       _lastUsername = values['lastUsername'];
       _hasAccounts = await _auth.hasAccounts();
-      _biometricsAvailable = await services.biometrics.isAvailable();
+      _deviceLockAvailable = await services.deviceLock.isAvailable();
       _stage = AppStage.signedOut;
     } catch (error, stack) {
       FlutterError.reportError(
@@ -136,27 +132,18 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
 
   // --- session -------------------------------------------------------------
 
-  Future<void> register(String username, String password) async {
-    final user = await _auth.register(username, password, recordTitle: l10n('records.firstTitle'));
-    await _enter(user);
-  }
+  Future<void> register(String username) async =>
+      _enter(await _auth.register(username, recordTitle: l10n('records.firstTitle')));
 
-  Future<void> signIn(String username, String password) async =>
-      _enter(await _auth.signIn(username, password));
-
-  /// The account that may open with biometrics on the sign-in screen.
-  Future<UserAccount?> biometricAccount() async {
-    final name = _lastUsername;
-    if (name == null || !_biometricsAvailable) return null;
-    final account = await _auth.byUsername(name);
-    return account != null && account.biometricEnabled ? account : null;
-  }
-
-  Future<bool> signInWithBiometrics() async {
-    final account = await biometricAccount();
-    if (account == null || !await _askBiometrics()) return false;
+  /// Opens an account by its name. If the student turned the app lock on, the
+  /// phone asks for a face, a finger or its own code first.
+  Future<void> signIn(String username) async {
+    final account = await _auth.byUsername(username);
+    if (account == null) throw const AuthException(AuthProblem.unknownUsername);
+    if (account.lockEnabled && !await _confirmOwner()) {
+      throw const AuthException(AuthProblem.notConfirmed);
+    }
     await _enter(account);
-    return true;
   }
 
   Future<void> _enter(UserAccount user) async {
@@ -194,15 +181,8 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
     await study.clear();
   }
 
-  Future<void> changePassword(String current, String next) =>
-      _auth.changePassword(_user!.id, current, next);
-
-  /// Throws [AuthException] when the password is wrong.
-  Future<void> deleteAccount(String password) async {
+  Future<void> deleteAccount() async {
     final id = _user!.id;
-    if (!await _auth.verifyPassword(id, password)) {
-      throw const AuthException(AuthProblem.wrongCredentials);
-    }
     await signOut();
     await _auth.deleteAccount(id);
     _hasAccounts = await _auth.hasAccounts();
@@ -230,59 +210,71 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
 
   // --- lock ----------------------------------------------------------------
 
-  Future<bool> _askBiometrics() => services.biometrics.authenticate(
-    BiometricTexts(
-      title: l10n('app.name'),
-      reason: l10n('lock.reason'),
-      cancel: l10n('common.cancel'),
-      lockedOut: l10n('lock.lockedOut'),
-    ),
-  );
+  /// Asks for the phone's own screen lock. A phone whose lock was removed has
+  /// nothing to ask for, and must not shut the student out of the grades.
+  Future<bool> _confirmOwner() async {
+    if (!await services.deviceLock.isAvailable()) return true;
+    _askingDevice = true;
+    try {
+      return await services.deviceLock.authenticate(
+        DeviceLockTexts(
+          title: l10n('app.name'),
+          reason: l10n('lock.reason'),
+          cancel: l10n('common.cancel'),
+          lockedOut: l10n('lock.lockedOut'),
+        ),
+      );
+    } finally {
+      _askingDevice = false;
+    }
+  }
 
-  /// Turns biometric entry on (after a successful check) or off.
-  Future<bool> setBiometrics(bool on) async {
-    if (on && !await _askBiometrics()) return false;
-    final next = _user!.copyWith(biometricEnabled: on);
+  /// Turns the app lock on or off. Both need the owner's confirmation.
+  Future<bool> setLock(bool on) async {
+    if (on && !await services.deviceLock.isAvailable()) return false;
+    if (!await _confirmOwner()) return false;
+    final next = _user!.copyWith(lockEnabled: on);
     await _auth.updateProfile(next);
     _user = next;
     notifyListeners();
     return true;
   }
 
-  Future<bool> unlockWithBiometrics() async {
-    if (_user?.biometricEnabled != true || !await _askBiometrics()) return false;
-    _unlock();
-    return true;
-  }
-
-  Future<bool> unlockWithPassword(String password) async {
-    if (!await _auth.verifyPassword(_user!.id, password)) return false;
-    _unlock();
-    return true;
-  }
-
-  void _unlock() {
+  Future<bool> unlock() async {
+    if (!await _confirmOwner()) return false;
     _locked = false;
     _hiddenAt = null;
     notifyListeners();
+    return true;
   }
 
   void lockNow() {
-    if (_stage != AppStage.signedIn || _locked) return;
+    if (_stage != AppStage.signedIn || _locked || _user?.lockEnabled != true) return;
     _locked = true;
     notifyListeners();
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // The system's own unlock page also sends the app to the background.
+    if (_askingDevice) return;
     if (state == AppLifecycleState.paused) {
       _hiddenAt = services.clock();
     } else if (state == AppLifecycleState.resumed) {
+      unawaited(_refreshDeviceLock());
       final since = _hiddenAt;
       _hiddenAt = null;
       if (since == null || _autoLockSeconds < 0) return;
       if (services.clock().difference(since).inSeconds >= _autoLockSeconds) lockNow();
     }
+  }
+
+  /// The student may have set up a screen lock in the phone's settings.
+  Future<void> _refreshDeviceLock() async {
+    final available = await services.deviceLock.isAvailable();
+    if (available == _deviceLockAvailable) return;
+    _deviceLockAvailable = available;
+    notifyListeners();
   }
 
   // --- preferences ---------------------------------------------------------
@@ -369,7 +361,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   Future<ExportFile> createBackup(String password) async {
     await study.flush();
     final payload = await _backups.exportUser(_user!.id);
-    final bytes = await BackupCodec(kdf: services.backupKdf).encode(payload, password);
+    final bytes = await BackupCodec(iterations: services.backupIterations).encode(payload, password);
     return ExportFile(
       name: 'MyGPA_${fileDate(services.clock())}.${BackupCodec.extension}',
       mimeType: ExportFile.binary,
@@ -385,7 +377,7 @@ class AppController extends ChangeNotifier with WidgetsBindingObserver {
   }
 
   Future<Map<String, Object?>> readBackup(List<int> bytes, String password) =>
-      BackupCodec(kdf: services.backupKdf).decode(bytes, password);
+      BackupCodec(iterations: services.backupIterations).decode(bytes, password);
 
   BackupPreview previewBackup(Map<String, Object?> payload) => _backups.preview(payload);
 

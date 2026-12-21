@@ -22,9 +22,9 @@ dependencies:
   sqflite_common_ffi_web: ^1.0.0
   # Encryption key lives in Android Keystore / iOS Keychain.
   flutter_secure_storage: ^9.2.4
-  # Argon2id password hashing, AES-256-GCM for backup files.
+  # AES-256-GCM and PBKDF2 for backup files.
   cryptography: ^2.7.0
-  # Face ID / Touch ID / fingerprint.
+  # The phone's own lock: Face ID, Touch ID, fingerprint or code.
   local_auth: ^2.3.0
   local_auth_android: ^1.0.46
   local_auth_darwin: ^1.4.0

@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
-import '../../data/auth_repository.dart';
 import '../../state/scopes.dart';
 import '../widgets/common.dart';
-import '../widgets/fields.dart';
-import 'auth_screen.dart';
 
 class SecurityScreen extends StatelessWidget {
   const SecurityScreen({super.key});
@@ -22,61 +19,48 @@ class SecurityScreen extends StatelessWidget {
             children: [
               SwitchListTile(
                 secondary: const Icon(Icons.fingerprint),
-                title: Text(context.t('security.biometric')),
+                title: Text(context.t('security.lock')),
                 subtitle: Text(
-                  context.t(
-                    app.biometricsAvailable
-                        ? 'security.biometricAbout'
-                        : 'security.biometricMissing',
-                  ),
+                  context.t(app.deviceLockAvailable ? 'security.lockAbout' : 'security.lockMissing'),
                 ),
-                value: app.account.biometricEnabled,
-                onChanged: app.biometricsAvailable || app.account.biometricEnabled
+                value: app.account.lockEnabled,
+                onChanged: app.deviceLockAvailable || app.account.lockEnabled
                     ? (on) async {
-                        final ok = await context.readApp.setBiometrics(on);
+                        final ok = await context.readApp.setLock(on);
                         if (!ok && context.mounted) {
-                          showMessage(context, context.t('security.biometricFailed'));
+                          showMessage(context, context.t('security.lockFailed'));
                         }
                       }
                     : null,
               ),
-              ListTile(
-                leading: const Icon(Icons.timer_outlined),
-                title: Text(context.t('security.autoLock')),
-                trailing: DropdownButtonHideUnderline(
-                  child: DropdownButton<int>(
-                    value: app.autoLockSeconds,
-                    borderRadius: BorderRadius.circular(12),
-                    items: [
-                      for (final (seconds, key) in const [
-                        (0, 'autoLock.now'),
-                        (30, 'autoLock.30s'),
-                        (120, 'autoLock.2m'),
-                        (600, 'autoLock.10m'),
-                        (-1, 'autoLock.never'),
-                      ])
-                        DropdownMenuItem(value: seconds, child: Text(context.t(key))),
-                    ],
-                    onChanged: (v) => app.setAutoLock(v!),
+              if (app.account.lockEnabled) ...[
+                ListTile(
+                  leading: const Icon(Icons.timer_outlined),
+                  title: Text(context.t('security.autoLock')),
+                  trailing: DropdownButtonHideUnderline(
+                    child: DropdownButton<int>(
+                      value: app.autoLockSeconds,
+                      borderRadius: BorderRadius.circular(12),
+                      items: [
+                        for (final (seconds, key) in const [
+                          (0, 'autoLock.now'),
+                          (30, 'autoLock.30s'),
+                          (120, 'autoLock.2m'),
+                          (600, 'autoLock.10m'),
+                          (-1, 'autoLock.never'),
+                        ])
+                          DropdownMenuItem(value: seconds, child: Text(context.t(key))),
+                      ],
+                      onChanged: (v) => app.setAutoLock(v!),
+                    ),
                   ),
                 ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.lock_outline),
-                title: Text(context.t('security.lockNow')),
-                onTap: app.lockNow,
-              ),
-              ListTile(
-                leading: const Icon(Icons.password),
-                title: Text(context.t('security.changePassword')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () async {
-                  final done = await showFormSheet<bool>(context, (_) => const _ChangePassword());
-                  if (done == true && context.mounted) {
-                    showMessage(context, context.t('security.changed'));
-                  }
-                },
-              ),
+                ListTile(
+                  leading: const Icon(Icons.lock_outline),
+                  title: Text(context.t('security.lockNow')),
+                  onTap: app.lockNow,
+                ),
+              ],
             ],
           ),
           const SizedBox(height: 14),
@@ -87,7 +71,17 @@ class SecurityScreen extends StatelessWidget {
           const SizedBox(height: 28),
           TextButton.icon(
             style: TextButton.styleFrom(foregroundColor: context.colors.red),
-            onPressed: () => showFormSheet<void>(context, (_) => const _DeleteAccount()),
+            onPressed: () async {
+              final app = context.readApp;
+              final yes = await confirm(
+                context,
+                title: context.t('security.deleteTitle', [app.account.username]),
+                text: context.t('security.deleteText'),
+                yes: context.t('security.deleteYes'),
+                destructive: true,
+              );
+              if (yes) await app.deleteAccount();
+            },
             icon: const Icon(Icons.delete_outline),
             label: Text(context.t('security.delete')),
           ),
@@ -95,151 +89,4 @@ class SecurityScreen extends StatelessWidget {
       ),
     );
   }
-}
-
-class _ChangePassword extends StatefulWidget {
-  const _ChangePassword();
-
-  @override
-  State<_ChangePassword> createState() => _ChangePasswordState();
-}
-
-class _ChangePasswordState extends State<_ChangePassword> {
-  final _current = TextEditingController();
-  final _next = TextEditingController();
-  final _repeat = TextEditingController();
-  String? _currentError, _nextError, _repeatError;
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _current.dispose();
-    _next.dispose();
-    _repeat.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (_busy) return;
-    setState(() {
-      _currentError = _nextError = _repeatError = null;
-      if (_next.text != _repeat.text) _repeatError = context.t('auth.mismatch');
-    });
-    if (_repeatError != null) return;
-    setState(() => _busy = true);
-    try {
-      await context.readApp.changePassword(_current.text, _next.text);
-      if (mounted) Navigator.pop(context, true);
-    } on AuthException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        if (e.problem == AuthProblem.passwordTooShort) {
-          _nextError = authProblemText(context, e);
-        } else {
-          _currentError = context.t('auth.wrongPassword');
-        }
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(context.t('security.changePassword'), style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 16),
-      PasswordField(
-        controller: _current,
-        label: context.t('security.currentPassword'),
-        error: _currentError,
-      ),
-      const SizedBox(height: 12),
-      PasswordField(
-        controller: _next,
-        label: context.t('security.newPassword'),
-        error: _nextError,
-        isNew: true,
-      ),
-      const SizedBox(height: 12),
-      PasswordField(
-        controller: _repeat,
-        label: context.t('auth.repeat'),
-        error: _repeatError,
-        isNew: true,
-        action: TextInputAction.done,
-        onSubmitted: _submit,
-      ),
-      const SizedBox(height: 16),
-      FilledButton(
-        onPressed: _busy ? null : _submit,
-        child: Text(context.t('security.changePassword')),
-      ),
-    ],
-  );
-}
-
-class _DeleteAccount extends StatefulWidget {
-  const _DeleteAccount();
-
-  @override
-  State<_DeleteAccount> createState() => _DeleteAccountState();
-}
-
-class _DeleteAccountState extends State<_DeleteAccount> {
-  final _password = TextEditingController();
-  String? _error;
-  bool _busy = false;
-
-  @override
-  void dispose() {
-    _password.dispose();
-    super.dispose();
-  }
-
-  Future<void> _submit() async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    try {
-      await context.readApp.deleteAccount(_password.text);
-    } on AuthException {
-      if (!mounted) return;
-      setState(() {
-        _busy = false;
-        _error = context.t('auth.wrongPassword');
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(context.t('security.delete'), style: Theme.of(context).textTheme.headlineSmall),
-      const SizedBox(height: 8),
-      Text(context.t('security.deleteText')),
-      const SizedBox(height: 16),
-      PasswordField(
-        controller: _password,
-        label: context.t('auth.password'),
-        error: _error,
-        action: TextInputAction.done,
-        onSubmitted: _submit,
-      ),
-      const SizedBox(height: 16),
-      FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: context.colors.red,
-          foregroundColor: Theme.of(context).colorScheme.onError,
-        ),
-        onPressed: _busy ? null : _submit,
-        child: Text(context.t('security.deleteYes')),
-      ),
-    ],
-  );
 }

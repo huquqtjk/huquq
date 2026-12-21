@@ -1,5 +1,5 @@
 // Runs inside the real app on a phone or emulator: real SQLCipher database,
-// real key store, real password hashing.
+// real key store, real reminders.
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -32,8 +32,6 @@ void main() {
     await app.boot();
     await waitFor(tester, find.byKey(const ValueKey('username')));
     await tester.enterText(find.byKey(const ValueKey('username')), 'Фирдавс');
-    await tester.enterText(find.byKey(const ValueKey('password')), 'secret1');
-    await tester.enterText(find.byKey(const ValueKey('repeat')), 'secret1');
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('submit')));
     await tester.pumpAndSettle();
@@ -70,8 +68,7 @@ void main() {
     app = AppController(deviceServices());
     await tester.pumpWidget(MyGpaApp(controller: app));
     await app.boot();
-    await waitFor(tester, find.byKey(const ValueKey('password')));
-    await tester.enterText(find.byKey(const ValueKey('password')), 'secret1');
+    await waitFor(tester, find.byKey(const ValueKey('submit')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('submit')));
     await tester.pumpAndSettle();

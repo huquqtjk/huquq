@@ -40,7 +40,7 @@ void main() {
     }
   }
 
-  /// Runs an action whose handlers need real time (password hashing).
+  /// Runs an action whose handlers need real time (storage).
   Future<void> really(WidgetTester tester, Future<void> Function() action) async {
     await tester.runAsync(() async {
       await action();
@@ -64,7 +64,7 @@ void main() {
       await app.boot();
       await app.setLocale(locale);
       if (signedIn) {
-        await app.register('Student', 'secret1');
+        await app.register('Student');
         if (demo) {
           for (final s in demoSubjects()) {
             app.study.updateSubject(s);
@@ -92,31 +92,12 @@ void main() {
     useScreen(tester, const Size(390, 844));
     final app = await open(tester, signedIn: false);
     expect(find.byType(AuthScreen), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('username')), 'Фирдавс');
-    await tester.enterText(find.byKey(const ValueKey('password')), 'secret1');
-    await tester.enterText(find.byKey(const ValueKey('repeat')), 'secret2');
-    await tester.ensureVisible(find.byKey(const ValueKey('submit')));
-    await tester.tap(find.byKey(const ValueKey('submit')));
-    await settle(tester);
-    expect(find.text('Рамзҳо мувофиқ нестанд'), findsOneWidget);
-
-    // "Next" walks through the three fields.
-    bool focused(String key) => tester
-        .state<EditableTextState>(
-          find.descendant(of: find.byKey(ValueKey(key)), matching: find.byType(EditableText)),
-        )
-        .widget
-        .focusNode
-        .hasFocus;
-    await tester.showKeyboard(find.byKey(const ValueKey('username')));
-    for (final key in ['username', 'password', 'repeat']) {
-      expect(focused(key), isTrue, reason: key);
-      if (key != 'repeat') await tester.testTextInput.receiveAction(TextInputAction.next);
-      await settle(tester);
-    }
-    await tester.enterText(find.byKey(const ValueKey('repeat')), 'secret1');
-    await tester.ensureVisible(find.byKey(const ValueKey('submit')));
+    expect(find.byType(TextField), findsOneWidget); // the username and nothing else
+    await tester.enterText(find.byKey(const ValueKey('username')), 'Ф');
     await really(tester, () => tester.tap(find.byKey(const ValueKey('submit'))));
+    expect(find.text('Номи корбар бояд на кам аз 3 аломат бошад'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('username')), 'Фирдавс');
+    await really(tester, () => tester.testTextInput.receiveAction(TextInputAction.done));
     expect(find.byType(HomeShell), findsOneWidget);
 
     await tester.tap(find.text('Семестрҳо').last);
@@ -174,23 +155,26 @@ void main() {
     await really(tester, app.signOut);
     expect(find.byType(AuthScreen), findsOneWidget);
     expect(find.byType(SecurityScreen), findsNothing);
-    await tester.enterText(find.byKey(const ValueKey('password')), 'wrong!!');
+    await tester.enterText(find.byKey(const ValueKey('username')), 'Studnet');
     await really(tester, () => tester.tap(find.byKey(const ValueKey('submit'))));
-    expect(find.text('Номи корбар ё рамз нодуруст аст'), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('password')), 'secret1');
+    expect(find.textContaining('Дар ин телефон чунин ном нест'), findsOneWidget);
+    await tester.enterText(find.byKey(const ValueKey('username')), 'student');
     await really(tester, () => tester.tap(find.byKey(const ValueKey('submit'))));
     expect(find.byType(HomeShell), findsOneWidget);
   });
 
   testWidgets('the lock covers the page and gives it back', (tester) async {
     useScreen(tester, const Size(390, 844));
-    final app = await open(tester);
+    final phone = TestPhone();
+    final app = await open(tester, phone: phone);
+    await really(tester, () => app.setLock(true));
     push(tester, const GoalsScreen());
     await settle(tester);
+    phone.deviceLock.accepts = false;
     app.lockNow();
-    await settle(tester);
+    await really(tester, () async {});
     expect(find.byType(LockScreen), findsOneWidget);
-    await tester.enterText(find.byKey(const ValueKey('unlock-password')), 'secret1');
+    phone.deviceLock.accepts = true;
     await really(tester, () => tester.tap(find.text('Кушодан')));
     expect(find.byType(LockScreen), findsNothing);
     expect(find.byType(GoalsScreen), findsOneWidget);
@@ -200,7 +184,7 @@ void main() {
     useScreen(tester, const Size(390, 844));
     final phone = TestPhone();
     final app = await open(tester, phone: phone);
-    for (final (minutes, locked) in [(1, false), (3, true)]) {
+    void background(int minutes) {
       for (final state in [
         AppLifecycleState.inactive,
         AppLifecycleState.hidden,
@@ -216,8 +200,15 @@ void main() {
       ]) {
         tester.binding.handleAppLifecycleStateChanged(state);
       }
-      expect(app.locked, locked, reason: '$minutes min');
     }
+
+    background(60);
+    expect(app.locked, isFalse, reason: 'the lock is off');
+    await really(tester, () => app.setLock(true));
+    background(1);
+    expect(app.locked, isFalse);
+    background(3);
+    expect(app.locked, isTrue);
     await settle(tester);
   });
 

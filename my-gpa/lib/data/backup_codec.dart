@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
 
-import '../services/password_hasher.dart';
+import '../services/key_derivation.dart';
 
 enum BackupProblem { notABackup, newerVersion, wrongPassword, damaged }
 
@@ -18,17 +18,21 @@ class BackupException implements Exception {
 /// Encrypts a backup with a password (PBKDF2 + AES-256-GCM), so the file is
 /// safe to send through a messenger or keep in a cloud drive.
 class BackupCodec {
-  const BackupCodec({this.kdf = Kdf.portable});
+  const BackupCodec({this.iterations = kBackupIterations});
 
   static const String magic = 'MYGPA-BACKUP';
   static const int formatVersion = 1;
   static const String extension = 'mygpa';
 
-  final Kdf kdf;
+  /// A forged file must not keep the phone busy for minutes.
+  static const int maxIterations = 5000000;
+  static const int minPassword = 6;
+
+  final int iterations;
 
   Future<List<int>> encode(Map<String, Object?> payload, String password) async {
     final salt = randomBytes(16);
-    final key = await deriveKey(password, salt, kdf);
+    final key = await deriveKey(password, salt, iterations);
     final cipher = AesGcm.with256bits();
     final box = await cipher.encrypt(
       utf8.encode(jsonEncode(payload)),
@@ -40,10 +44,8 @@ class BackupCodec {
         'magic': magic,
         'version': formatVersion,
         'kdf': {
-          'name': kdf.kind.name,
-          'm': kdf.memoryKiB,
-          't': kdf.iterations,
-          'p': kdf.parallelism,
+          'name': 'pbkdf2-hmac-sha256',
+          'iterations': iterations,
           'salt': base64Encode(salt),
         },
         'cipher': 'aes-256-gcm',
@@ -70,22 +72,16 @@ class BackupCodec {
     final SecretBox box;
     try {
       final header = Map<String, Object?>.from(envelope['kdf']! as Map);
-      final used = switch (header['name']) {
-        'argon2id' => Kdf.argon2id(
-          memoryKiB: header['m']! as int,
-          iterations: header['t']! as int,
-          parallelism: header['p']! as int,
-        ),
-        'pbkdf2' => Kdf.pbkdf2(iterations: header['t']! as int),
-        _ => throw const BackupException(BackupProblem.damaged),
-      };
-      if (!used.isReasonable) throw const BackupException(BackupProblem.damaged);
+      final rounds = header['iterations']! as int;
+      if (rounds < 1 || rounds > maxIterations) {
+        throw const BackupException(BackupProblem.damaged);
+      }
       box = SecretBox(
         base64Decode(envelope['data']! as String),
         nonce: base64Decode(envelope['nonce']! as String),
         mac: Mac(base64Decode(envelope['mac']! as String)),
       );
-      key = await deriveKey(password, base64Decode(header['salt']! as String), used);
+      key = await deriveKey(password, base64Decode(header['salt']! as String), rounds);
     } on BackupException {
       rethrow;
     } catch (_) {

@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_colors.dart';
 import '../../state/scopes.dart';
-import '../widgets/fields.dart';
 import 'start_screen.dart';
 
 /// Covers the app until the student proves who they are.
@@ -15,43 +14,21 @@ class LockScreen extends StatefulWidget {
 }
 
 class _LockScreenState extends State<LockScreen> {
-  final _password = TextEditingController();
   bool _busy = false;
-  String? _error;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && context.readApp.account.biometricEnabled) _biometric();
+      if (mounted) _unlock();
     });
   }
 
-  @override
-  void dispose() {
-    _password.dispose();
-    super.dispose();
-  }
-
-  Future<void> _biometric() async {
+  Future<void> _unlock() async {
     if (_busy) return;
     setState(() => _busy = true);
-    await context.readApp.unlockWithBiometrics();
+    await context.readApp.unlock();
     if (mounted) setState(() => _busy = false);
-  }
-
-  Future<void> _submit() async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _error = null;
-    });
-    final ok = await context.readApp.unlockWithPassword(_password.text);
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      if (!ok) _error = context.t('auth.wrongPassword');
-    });
   }
 
   @override
@@ -85,27 +62,11 @@ class _LockScreenState extends State<LockScreen> {
                       style: text.bodySmall,
                     ),
                     const SizedBox(height: 22),
-                    PasswordField(
-                      key: const ValueKey('unlock-password'),
-                      controller: _password,
-                      label: context.t('auth.password'),
-                      error: _error,
-                      action: TextInputAction.done,
-                      onSubmitted: _submit,
+                    FilledButton.icon(
+                      onPressed: _busy ? null : _unlock,
+                      icon: const Icon(Icons.lock_open_outlined),
+                      label: Text(context.t('lock.unlock')),
                     ),
-                    const SizedBox(height: 14),
-                    FilledButton(
-                      onPressed: _busy ? null : _submit,
-                      child: Text(context.t('lock.unlock')),
-                    ),
-                    if (app.account.biometricEnabled) ...[
-                      const SizedBox(height: 10),
-                      OutlinedButton.icon(
-                        onPressed: _busy ? null : _biometric,
-                        icon: const Icon(Icons.fingerprint),
-                        label: Text(context.t('auth.biometric')),
-                      ),
-                    ],
                     const SizedBox(height: 6),
                     TextButton(
                       onPressed: _busy ? null : app.signOut,

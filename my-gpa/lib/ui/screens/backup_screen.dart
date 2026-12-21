@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../core/format.dart';
 import '../../core/l10n/l10n.dart';
-import '../../data/auth_repository.dart';
 import '../../data/backup_codec.dart';
 import '../../data/backup_repository.dart';
 import '../../state/scopes.dart';
@@ -212,10 +211,10 @@ class _PasswordFormState extends State<_PasswordForm> {
     setState(() {
       _error = _repeatError = null;
       if (widget.creating) {
-        if (_password.text.length < AuthRepository.minPassword) {
-          _error = context.t('auth.passwordShort', [AuthRepository.minPassword]);
+        if (_password.text.length < BackupCodec.minPassword) {
+          _error = context.t('backup.passwordShort', [BackupCodec.minPassword]);
         } else if (_password.text != _repeat.text) {
-          _repeatError = context.t('auth.mismatch');
+          _repeatError = context.t('backup.mismatch');
         }
       }
     });
@@ -247,7 +246,7 @@ class _PasswordFormState extends State<_PasswordForm> {
         const SizedBox(height: 12),
         PasswordField(
           controller: _repeat,
-          label: context.t('auth.repeat'),
+          label: context.t('backup.repeat'),
           error: _repeatError,
           isNew: true,
           action: TextInputAction.done,

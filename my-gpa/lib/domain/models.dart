@@ -115,7 +115,7 @@ class UserAccount {
     this.university = '',
     this.faculty = '',
     this.specialty = '',
-    this.biometricEnabled = false,
+    this.lockEnabled = false,
     this.activeRecordId,
   });
 
@@ -125,7 +125,7 @@ class UserAccount {
   final String university;
   final String faculty;
   final String specialty;
-  final bool biometricEnabled;
+  final bool lockEnabled;
   final int? activeRecordId;
 
   String get displayName => fullName.trim().isEmpty ? username : fullName.trim();
@@ -135,7 +135,7 @@ class UserAccount {
     String? university,
     String? faculty,
     String? specialty,
-    bool? biometricEnabled,
+    bool? lockEnabled,
     int? activeRecordId,
   }) => UserAccount(
     id: id,
@@ -144,7 +144,7 @@ class UserAccount {
     university: university ?? this.university,
     faculty: faculty ?? this.faculty,
     specialty: specialty ?? this.specialty,
-    biometricEnabled: biometricEnabled ?? this.biometricEnabled,
+    lockEnabled: lockEnabled ?? this.lockEnabled,
     activeRecordId: activeRecordId ?? this.activeRecordId,
   );
 }

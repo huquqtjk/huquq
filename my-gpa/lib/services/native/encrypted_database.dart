@@ -8,7 +8,7 @@ import 'package:sqflite_sqlcipher/sqflite.dart' as cipher;
 
 import '../../data/schema.dart' as schema;
 import '../database_opener.dart';
-import '../password_hasher.dart';
+import '../key_derivation.dart';
 
 /// SQLite encrypted with SQLCipher. The random 256-bit key never leaves the
 /// Android Keystore / iOS Keychain.

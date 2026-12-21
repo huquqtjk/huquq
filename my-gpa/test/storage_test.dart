@@ -1,14 +1,13 @@
 import 'dart:io';
 
-import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart' show FlutterError;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_gpa/data/auth_repository.dart';
 import 'package:my_gpa/data/backup_codec.dart';
 import 'package:my_gpa/domain/grading.dart';
 import 'package:my_gpa/domain/models.dart';
+import 'package:my_gpa/services/key_derivation.dart';
 import 'package:my_gpa/services/notification_service.dart';
-import 'package:my_gpa/services/password_hasher.dart';
 import 'package:my_gpa/state/app_controller.dart';
 import 'package:my_gpa/state/study_controller.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -44,7 +43,7 @@ void main() {
     final app = await start(TestPhone(path: path));
     expect(app.stage, AppStage.signedOut);
     expect(app.hasAccounts, isFalse);
-    await app.register('Фирдавс', 'secret1');
+    await app.register('Фирдавс');
     expect(app.stage, AppStage.signedIn);
     expect(app.study.subjects, hasLength(64));
     for (var n = 1; n <= 8; n++) {
@@ -56,7 +55,7 @@ void main() {
   test('all 64 subjects survive a restart', () async {
     final phone = TestPhone(path: path);
     var app = await start(phone);
-    await app.register('Student', 'secret1');
+    await app.register('Student');
     for (final b in Subject.blankSet()) {
       app.study.updateSubject(
         b.copyWith(
@@ -82,7 +81,7 @@ void main() {
 
     app = await start(phone);
     expect(app.lastUsername, 'Student');
-    await app.signIn('student', 'secret1'); // the name ignores letter case
+    await app.signIn('student'); // the name ignores letter case
     expect(app.study.overall.gpa, gpa);
     expect(app.study.overall.completed, 64);
     expect(app.study.currentSemester, 6);
@@ -96,96 +95,45 @@ void main() {
     app.dispose();
   });
 
-  test('passwords are hashed and wrong ones are slowed down', () async {
-    final phone = TestPhone(path: path);
-    final app = await start(phone);
-    await app.register('user', 'secret1');
-    await app.signOut();
-
-    final db = await openTestDatabase(path);
-    final stored = (await db.query('users')).single['password_hash']! as String;
-    expect(stored, startsWith(r'argon2id$'));
-    expect(stored, isNot(contains('secret1')));
-    await db.close();
-
-    await expectLater(app.signIn('nobody', 'secret1'), throwsAuth(AuthProblem.wrongCredentials));
-    for (var i = 0; i < 5; i++) {
-      await expectLater(app.signIn('user', 'wrong!'), throwsAuth(AuthProblem.wrongCredentials));
-    }
-    await expectLater(app.signIn('user', 'secret1'), throwsAuth(AuthProblem.tooManyAttempts));
-    phone.now = phone.now.add(const Duration(seconds: 31));
-    await app.signIn('user', 'secret1');
-    expect(app.stage, AppStage.signedIn);
-    app.dispose();
-  });
-
-  test('account rules', () async {
+  test('account rules: a username is enough', () async {
     final app = await start(TestPhone(path: path));
-    await expectLater(app.register('ab', 'secret1'), throwsAuth(AuthProblem.usernameTooShort));
-    await expectLater(app.register('abc', '12345'), throwsAuth(AuthProblem.passwordTooShort));
-    await app.register('Ҳасан', 'secret1');
+    await expectLater(app.register(' ab '), throwsAuth(AuthProblem.usernameTooShort));
+    await app.register('Ҳасан');
     await app.signOut();
-    await expectLater(app.register('ҳасан', 'secret2'), throwsAuth(AuthProblem.usernameTaken));
-    await app.signIn('ҲАСАН', 'secret1');
-    await expectLater(
-      app.changePassword('nope', 'secret2'),
-      throwsAuth(AuthProblem.wrongCredentials),
-    );
-    await app.changePassword('secret1', 'secret2');
-    await app.signOut();
-    await expectLater(app.signIn('Ҳасан', 'secret1'), throwsAuth(AuthProblem.wrongCredentials));
-    await app.signIn('Ҳасан', 'secret2');
+    await expectLater(app.register('ҳасан'), throwsAuth(AuthProblem.usernameTaken));
+    // A typing mistake must not quietly open a new, empty account.
+    await expectLater(app.signIn('Хасан'), throwsAuth(AuthProblem.unknownUsername));
+    await app.signIn(' ҲАСАН ');
+    expect(app.account.username, 'Ҳасан');
     app.dispose();
   });
 
-  test('hash format is standard Argon2id', () async {
-    // Test vector from RFC 9106, section 5.3.
-    final key = await Argon2id(memory: 32, iterations: 3, parallelism: 4, hashLength: 32).deriveKey(
-      secretKey: SecretKey(List.filled(32, 1)),
-      nonce: List.filled(16, 2),
-      optionalSecret: List.filled(8, 3),
-      associatedData: List.filled(12, 4),
-    );
-    final hex = (await key.extractBytes()).map((b) => b.toRadixString(16).padLeft(2, '0')).join();
-    expect(hex, '0d640df58d78766c08c037a34a8b53c9d01ef0452d75b65eb52520e96b01e659');
-
-    const hasher = PasswordHasher(kdf: fastKdf);
-    final a = await hasher.hash('same'), b = await hasher.hash('same');
-    expect(a, isNot(b)); // different salts
-    expect(await hasher.verify('same', a), isTrue);
-    expect(await hasher.verify('other', a), isFalse);
-
-    // Published PBKDF2-HMAC-SHA256 vector: "password", "salt", 4096 rounds.
-    final portable = await deriveKey(
-      'password',
-      'salt'.codeUnits,
-      const Kdf.pbkdf2(iterations: 4096),
-    );
+  test('backup keys follow the published PBKDF2 test vector', () async {
+    // PBKDF2-HMAC-SHA256: "password", "salt", 4096 rounds.
+    final key = await deriveKey('password', 'salt'.codeUnits, 4096);
     expect(
-      portable.map((b) => b.toRadixString(16).padLeft(2, '0')).join(),
+      key.map((b) => b.toRadixString(16).padLeft(2, '0')).join(),
       'c5e478d59288c841aa530db6845c4c8d962893a001ce4e11a4963873aa98134a',
     );
-    const browser = PasswordHasher(kdf: Kdf.pbkdf2(iterations: 1000));
-    expect(await hasher.verify('same', await browser.hash('same')), isTrue);
   });
 
   test('two accounts do not see each other', () async {
     final app = await start(TestPhone(path: path));
-    await app.register('first', 'secret1');
+    await app.register('first');
     app.study.updateSubject(app.study.subject(1, 1).copyWith(name: 'Mine'));
     await app.signOut();
-    await app.register('second', 'secret1');
+    await app.register('second');
     expect(app.study.subject(1, 1).name, isEmpty);
-    await app.deleteAccount('secret1');
+    await app.deleteAccount();
     expect(app.stage, AppStage.signedOut);
-    await app.signIn('first', 'secret1');
+    await app.signIn('first');
     expect(app.study.subject(1, 1).name, 'Mine');
     app.dispose();
   });
 
   test('a new study record keeps the old one', () async {
     final app = await start(TestPhone(path: path));
-    await app.register('user', 'secret1');
+    await app.register('user');
     final firstId = app.study.record.id;
     app.study.updateSubject(app.study.subject(1, 1).copyWith(name: 'Old', exam: () => 90));
     await app.study.startNewRecord('Давраи 2');
@@ -198,7 +146,7 @@ void main() {
 
   test('reset clears a subject and undo brings it back', () async {
     final app = await start(TestPhone(path: path));
-    await app.register('user', 'secret1');
+    await app.register('user');
     app.study.updateSubject(
       app.study.subject(2, 3).copyWith(name: 'X', rating1: () => 70, credits: 5),
     );
@@ -212,7 +160,7 @@ void main() {
 
   test('backup moves everything to another phone', () async {
     final app = await start(TestPhone(path: path));
-    await app.register('user', 'secret1');
+    await app.register('user');
     for (final s in demoSubjects()) {
       app.study.updateSubject(s);
     }
@@ -228,7 +176,7 @@ void main() {
         .then((_) => app.study.overall.gpa);
 
     final other = await start(TestPhone(path: '${folder.path}/other.db'));
-    await other.register('newphone', 'secret9');
+    await other.register('newphone');
     await expectLater(
       other.readBackup(file.bytes, 'wrong'),
       throwsBackup(BackupProblem.wrongPassword),
@@ -262,7 +210,7 @@ void main() {
 
   test('a damaged backup changes nothing', () async {
     final app = await start(TestPhone(path: path));
-    await app.register('user', 'secret1');
+    await app.register('user');
     app.study.updateSubject(app.study.subject(1, 1).copyWith(name: 'Keep'));
     await app.study.flush();
     final bad = {
@@ -288,12 +236,12 @@ void main() {
   test('one automatic restore point a day, ten at most', () async {
     final phone = TestPhone(path: path);
     final app = await start(phone);
-    await app.register('user', 'secret1');
+    await app.register('user');
     for (var day = 0; day < 14; day++) {
       await app.signOut();
-      await app.signIn('user', 'secret1');
+      await app.signIn('user');
       await app.signOut();
-      await app.signIn('user', 'secret1');
+      await app.signIn('user');
       phone.now = phone.now.add(const Duration(days: 1));
     }
     expect(await app.snapshots(), hasLength(10));
@@ -303,7 +251,7 @@ void main() {
   test('reminders follow the missing results', () async {
     final phone = TestPhone(path: path);
     final app = await start(phone);
-    await app.register('user', 'secret1');
+    await app.register('user');
     expect(phone.notifications.body, isNull);
     expect(await app.setReminders(true), isTrue);
     expect(phone.notifications.body, contains('8'));
@@ -324,23 +272,35 @@ void main() {
     app.dispose();
   });
 
-  test('biometrics and lock', () async {
+  test('the optional lock uses the screen lock of the phone', () async {
     final phone = TestPhone(path: path);
     final app = await start(phone);
-    await app.register('user', 'secret1');
-    expect(await app.biometricAccount(), isNull);
-    phone.biometrics.accepts = false;
-    expect(await app.setBiometrics(true), isFalse);
-    phone.biometrics.accepts = true;
-    expect(await app.setBiometrics(true), isTrue);
+    await app.register('user');
+    app.lockNow();
+    expect(app.locked, isFalse, reason: 'the lock is off by default');
+    phone.deviceLock.accepts = false;
+    expect(await app.setLock(true), isFalse);
+    expect(app.account.lockEnabled, isFalse);
+    phone.deviceLock.accepts = true;
+    expect(await app.setLock(true), isTrue);
+
     app.lockNow();
     expect(app.locked, isTrue);
-    expect(await app.unlockWithPassword('wrong'), isFalse);
+    phone.deviceLock.accepts = false;
+    expect(await app.unlock(), isFalse);
     expect(app.locked, isTrue);
-    expect(await app.unlockWithBiometrics(), isTrue);
+    phone.deviceLock.accepts = true;
+    expect(await app.unlock(), isTrue);
     expect(app.locked, isFalse);
+
+    // The name alone does not open a locked account.
     await app.signOut();
-    expect(await app.signInWithBiometrics(), isTrue);
+    phone.deviceLock.accepts = false;
+    await expectLater(app.signIn('user'), throwsAuth(AuthProblem.notConfirmed));
+    expect(app.stage, AppStage.signedOut);
+    // Without any screen lock the student still gets to the grades.
+    phone.deviceLock.available = false;
+    await app.signIn('user');
     expect(app.stage, AppStage.signedIn);
     app.dispose();
   });

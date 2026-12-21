@@ -90,7 +90,7 @@ class BackupRepository {
   }
 
   /// Replaces the user's records, settings and profile with the backup, in one
-  /// transaction. The username and password of this phone stay as they are.
+  /// transaction. The username of this phone stays as it is.
   Future<void> importUser(
     int userId,
     Map<String, Object?> payload, {

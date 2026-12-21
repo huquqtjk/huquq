@@ -66,7 +66,7 @@ void main() {
       await settle(tester);
       await shoot(tester, '${suffix}_01_account');
       await tester.runAsync(() async {
-        await app.register('Student', 'secret1');
+        await app.register('Student');
         for (final s in demoSubjects()) {
           app.study.updateSubject(s);
         }

@@ -18,12 +18,11 @@ Future<void> create(Database db, int version) async {
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         username TEXT NOT NULL,
         username_key TEXT NOT NULL UNIQUE,
-        password_hash TEXT NOT NULL,
         full_name TEXT NOT NULL DEFAULT '',
         university TEXT NOT NULL DEFAULT '',
         faculty TEXT NOT NULL DEFAULT '',
         specialty TEXT NOT NULL DEFAULT '',
-        biometric_enabled INTEGER NOT NULL DEFAULT 0,
+        lock_enabled INTEGER NOT NULL DEFAULT 0,
         active_record_id INTEGER,
         created_at INTEGER NOT NULL
       )''')
