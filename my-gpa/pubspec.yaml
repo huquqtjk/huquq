@@ -1,0 +1,76 @@
+name: my_gpa
+description: "MY GPA - offline academic performance tracker for university students."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.35.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  path: ^1.9.0
+  path_provider: ^2.1.5
+  # SQLite, encrypted at rest with SQLCipher.
+  sqflite_common: ^2.5.4
+  sqflite_sqlcipher: ^3.2.0
+  # The same SQLite in WebAssembly, for the installable web version.
+  sqflite_common_ffi_web: ^1.0.0
+  # Encryption key lives in Android Keystore / iOS Keychain.
+  flutter_secure_storage: ^9.2.4
+  # AES-256-GCM and PBKDF2 for backup files.
+  cryptography: ^2.7.0
+  # The phone's own lock: Face ID, Touch ID, fingerprint or code.
+  local_auth: ^2.3.0
+  local_auth_android: ^1.0.46
+  local_auth_darwin: ^1.4.0
+  # Local (offline) reminders.
+  flutter_local_notifications: ^19.4.0
+  # Reports.
+  pdf: ^3.11.1
+  printing: ^5.13.4
+  share_plus: ^10.1.4
+  file_selector: ^1.0.3
+  # Used by pdf. Version 4.11 calls an archive API that the archive release
+  # for this Dart SDK does not have yet.
+  image: ">=4.3.0 <4.6.0"
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  integration_test:
+    sdk: flutter
+  sqflite_common_ffi: ^2.3.5
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/fonts/FiraSans-Regular.ttf
+    - assets/fonts/FiraSans-SemiBold.ttf
+    - assets/fonts/Montserrat-Bold.ttf
+  fonts:
+    # In a browser Flutter downloads Roboto unless the app has a font with that
+    # name. The alias keeps the web version free of outside requests.
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/FiraSans-Regular.ttf
+    - family: Fira Sans
+      fonts:
+        - asset: assets/fonts/FiraSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/FiraSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/FiraSans-SemiBold.ttf
+          weight: 600
+    - family: Montserrat
+      fonts:
+        - asset: assets/fonts/Montserrat-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Montserrat-Bold.ttf
+          weight: 700

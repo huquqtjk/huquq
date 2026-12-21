@@ -1,0 +1,33 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+*.log
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# Signing keys never belong in the repository
+*.jks
+*.keystore
+key.properties
+*.mobileprovision
+*.p12
+
+# Pictures made by tool/screens
+/tool/screens/out/
+/tool/screens/failures/
+
+# Results of local and CI checks
+/apk/
+/emulator-out/
+/ipa/
+/MyGPA.apk
+/MyGPA-unsigned.ipa
+/permissions.txt

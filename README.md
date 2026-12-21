@@ -91,3 +91,14 @@
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master-mhhi/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master-mhhi/EXAM-MASTER-MHHI.apk
 - Як QR барои ҳамаи дастгоҳҳо: [`exam-master-mhhi/qr/EXAM_MASTER_MHHI_QR_all_devices.png`](exam-master-mhhi/qr/EXAM_MASTER_MHHI_QR_all_devices.png)
+
+---
+
+## MY GPA — балҳо, баҳоҳо ва GPA
+
+Барномаи даҳум дар папкаи [`my-gpa/`](my-gpa/): ҳисоби балҳо, баҳоҳои ҳарфӣ ва GPA дар 8 семестр ва 64 фан, омор, «Агар чунин мешуд?», ҳадафи GPA, транскрипт (PDF, Excel) ва нусхаи эҳтиётӣ. Flutter, базаи рамзгузоришудаи SQLite. Тоҷикӣ ва русӣ, бе интернет.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/my-gpa/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/my-gpa/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/my-gpa/MyGPA.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`my-gpa/qr/MY_GPA_QR_all_devices.png`](my-gpa/qr/MY_GPA_QR_all_devices.png)
