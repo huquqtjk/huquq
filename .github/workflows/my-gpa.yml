@@ -97,7 +97,9 @@ jobs:
           MYGPA_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
           MYGPA_KEY_ALIAS: huquq
         run: |
-          flutter build apk --release --build-number=${{ github.run_number }}
+          # Боргирии китобхонаҳои Gradle баъзан канда мешавад, аз ин рӯ як кӯшиши дигар.
+          flutter build apk --release --build-number=${{ github.run_number }} ||
+            { sleep 20; flutter build apk --release --build-number=${{ github.run_number }}; }
           cp build/app/outputs/flutter-apk/app-release.apk MyGPA.apk
       - name: Санҷиши APK (имзо, иҷозатҳо, офлайн будан)
         run: |

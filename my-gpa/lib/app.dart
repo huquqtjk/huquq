@@ -22,12 +22,13 @@ class MyGpaApp extends StatefulWidget {
 
 class _MyGpaAppState extends State<MyGpaApp> {
   final GlobalKey<NavigatorState> _navigator = GlobalKey<NavigatorState>();
-  late AppStage _stage = widget.controller.stage;
+  late AppStage _stage;
   Route<void>? _lockRoute;
 
   @override
   void initState() {
     super.initState();
+    _stage = widget.controller.stage;
     widget.controller.addListener(_follow);
   }
 
