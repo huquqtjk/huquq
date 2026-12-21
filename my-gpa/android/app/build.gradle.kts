@@ -44,6 +44,11 @@ android {
         }
     }
 
+    packaging {
+        // Compressed native libraries make the download about half as large.
+        jniLibs.useLegacyPackaging = true
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")

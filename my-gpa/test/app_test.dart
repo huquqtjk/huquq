@@ -56,8 +56,11 @@ void main() {
     bool demo = false,
     Locale locale = L10n.tajik,
   }) async {
-    final app = (phone ?? TestPhone()).controller();
+    late AppController app;
+    // Created in real time: a queue that starts on the fake clock never runs
+    // while the test waits for real work.
     await tester.runAsync(() async {
+      app = (phone ?? TestPhone()).controller();
       await app.boot();
       await app.setLocale(locale);
       if (signedIn) {
@@ -141,7 +144,7 @@ void main() {
     await settle(tester);
     expect(live('gpa'), '2.33');
 
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await settle(tester);
     // (4 x 3.33 + 3 x 2.33) / 7 = 2.901
     expect(tester.widget<Text>(find.byKey(const ValueKey('semester-gpa'))).data, '2.90');
@@ -235,7 +238,7 @@ void main() {
     await tester.enterText(find.byKey(const ValueKey('calc-score-2')), '80');
     await settle(tester);
     expect(tester.widget<Text>(find.byKey(const ValueKey('calc-gpa'))).data, '3.50');
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await settle(tester);
     push(tester, const WhatIfScreen());
     await settle(tester);

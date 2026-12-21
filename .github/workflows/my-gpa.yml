@@ -46,6 +46,7 @@ jobs:
         run: python3 tool/check_strings.py
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
+        timeout-minutes: 8
       - name: Санҷиши файлҳои PDF ва Excel
         run: |
           pip install --quiet openpyxl
@@ -53,6 +54,7 @@ jobs:
       - name: Расми саҳифаҳо
         if: always()
         run: flutter test --update-goldens tool/screens/screens_test.dart
+        timeout-minutes: 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:

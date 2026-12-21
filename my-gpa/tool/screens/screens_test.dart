@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:my_gpa/app.dart';
 import 'package:my_gpa/core/l10n/l10n.dart';
+import 'package:my_gpa/state/app_controller.dart';
 import 'package:my_gpa/ui/screens/backup_screen.dart';
 import 'package:my_gpa/ui/screens/calculator_screen.dart';
 import 'package:my_gpa/ui/screens/goals_screen.dart';
@@ -50,8 +51,9 @@ void main() {
       tester.view.padding = const FakeViewPadding(top: 88, bottom: 48);
       tester.view.viewPadding = const FakeViewPadding(top: 88, bottom: 48);
       addTearDown(tester.view.reset);
-      final app = TestPhone().controller();
+      late AppController app;
       await tester.runAsync(() async {
+        app = TestPhone().controller();
         await app.boot();
         await app.setLocale(locale);
         await app.setThemeMode(mode);
