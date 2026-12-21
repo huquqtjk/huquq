@@ -1,0 +1,16 @@
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 100
+
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    # share_plus 10 marks its stable API as deprecated in favour of version 11.
+    deprecated_member_use: ignore
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    avoid_print: true
