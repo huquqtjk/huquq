@@ -22,5 +22,6 @@ export async function toPptx(d: Doc, logo?: string): Promise<Blob> {
     const len = x.items.reduce((a, i) => a + i.t.length + 25, 0); const fs = len > 640 ? 18 : len > 500 ? 20 : len > 340 ? 22 : len > 180 ? 24 : 26;
     if (x.table) { const nc = x.table[0].length; g.addTable(x.table.map((r, i) => r.map(t => ({ text: t, options: { bold: i === 0, color: i === 0 ? 'FFFFFF' : th.ink, fill: { color: i === 0 ? th.bg : i % 2 ? 'FFFFFF' : th.pale } } }))), { x: .6, y: x.items.length ? 3.9 : 1.6, w: 12.1, colW: Array(nc).fill(12.1 / nc), fontFace: F, fontSize: 14, border: { type: 'solid', pt: .75, color: 'C9D1E0' } }); }
     if (x.items.length) g.addText(x.items.map((i, k) => ({ text: i.t.replace(/^\[✎ ?/, '['), options: { bullet: i.n && /\d/.test(i.n) ? { type: 'number', numberStartAt: +i.n } : { indent: 18 }, breakLine: k < x.items.length - 1, paraSpaceAfter: 12 } })), { placeholder: 'body', fontSize: fs, h: x.table ? 2.2 : 5.2 }); if (x.notes) g.addNotes(x.notes); }
-  return (await p.write({ outputType: 'blob' })) as Blob;
+  // Навъи дуруст: вагарна Android ба номи файл «.zip» илова мекунад
+  return new Blob([(await p.write({ outputType: 'blob' })) as Blob], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' });
 }
