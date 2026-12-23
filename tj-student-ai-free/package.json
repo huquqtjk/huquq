@@ -1,0 +1,39 @@
+{
+  "name": "tj-student-ai-free",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p . && vite build",
+    "preview": "vite preview",
+    "site": "npm run build && rm -rf site && cp -r dist site && mkdir -p site/qr && cp web/download.html site/ && cp web/qr/qr_download.png site/qr/"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@wllama/wllama": "^4.1.0",
+    "@wllama/wllama-compat": "^4.1.0",
+    "dictionary-en": "^4.0.0",
+    "dictionary-ru": "^3.0.0",
+    "docx": "^9.19.0",
+    "idb": "^8.0.4",
+    "mammoth": "^1.13.1",
+    "nspell": "^2.1.5",
+    "pdfjs-dist": "^6.5.438",
+    "pdfmake": "^0.3.16",
+    "pptxgenjs": "^4.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  },
+  "type": "module"
+}

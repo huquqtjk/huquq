@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="navy">#FF0B1F44</color><color name="ink">#FF06102C</color>
+<style name="App" parent="android:Theme.Material.NoActionBar"><item name="android:windowBackground">@drawable/splash</item><item name="android:statusBarColor">@color/navy</item><item name="android:navigationBarColor">@color/ink</item><item name="android:colorAccent">#FFC8962E</item></style></resources>

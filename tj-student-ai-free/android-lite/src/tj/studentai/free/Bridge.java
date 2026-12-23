@@ -1,0 +1,18 @@
+package tj.studentai.free;
+import android.app.Activity; import android.content.ContentValues; import android.content.Intent; import android.content.pm.PackageManager; import android.media.MediaScannerConnection; import android.net.Uri; import android.os.Build; import android.os.Environment; import android.util.Base64; import android.webkit.JavascriptInterface;
+import java.io.*; import java.util.concurrent.*;
+/** Пул байни JavaScript ва Android: файлро дар папкаи Download нигоҳ медорад. */
+public class Bridge {
+  private final Activity a; private File tmp; private OutputStream out; private String name, mime;
+  public Bridge(Activity a) { this.a = a; }
+  @JavascriptInterface public synchronized void begin(String n, String m) { try { if (out != null) out.close(); name = n.replaceAll("[\\\\/:*?\"<>|]", " "); mime = m == null ? "application/octet-stream" : m.split(";")[0]; tmp = File.createTempFile("tj", null, a.getCacheDir()); out = new BufferedOutputStream(new FileOutputStream(tmp)); } catch (IOException e) { out = null; } }
+  @JavascriptInterface public synchronized void chunk(String b64) { if (out == null) return; try { out.write(Base64.decode(b64, Base64.DEFAULT)); } catch (Exception e) { try { out.close(); } catch (IOException x) { } out = null; } }
+  @JavascriptInterface public synchronized String end(boolean share) {
+    if (out == null) return "ERR write"; try { out.close(); out = null; final Uri u; String where = "Download/" + name;
+      if (Build.VERSION.SDK_INT >= 29) { ContentValues v = new ContentValues(); v.put("_display_name", name); v.put("mime_type", mime); v.put("relative_path", Environment.DIRECTORY_DOWNLOADS); v.put("is_pending", 1); u = a.getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, v); if (u == null) return "ERR media"; OutputStream o = a.getContentResolver().openOutputStream(u); copy(tmp, o); v.clear(); v.put("is_pending", 0); a.getContentResolver().update(u, v, null, null); }
+      else { if (a.checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != PackageManager.PERMISSION_GRANTED) { a.requestPermissions(new String[]{"android.permission.WRITE_EXTERNAL_STORAGE"}, 7); return "ERR: иҷозати нигоҳдорӣ лозим аст, иҷозат диҳед ва аз нав пахш кунед"; }
+        File d = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS); d.mkdirs(); File f = new File(d, name); int i = 1; int dot = name.lastIndexOf('.'); while (f.exists()) f = new File(d, (dot < 0 ? name : name.substring(0, dot)) + " (" + (i++) + ")" + (dot < 0 ? "" : name.substring(dot))); copy(tmp, new FileOutputStream(f)); where = "Download/" + f.getName(); final LinkedBlockingQueue<Uri> q = new LinkedBlockingQueue<Uri>(); MediaScannerConnection.scanFile(a, new String[]{f.getPath()}, new String[]{mime}, new MediaScannerConnection.OnScanCompletedListener() { public void onScanCompleted(String p, Uri x) { if (x != null) q.offer(x); } }); u = share ? q.poll(5, TimeUnit.SECONDS) : null; }
+      if (share && u != null) { Intent s = new Intent(Intent.ACTION_SEND); s.setType(mime); s.putExtra(Intent.EXTRA_STREAM, u); s.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); final Intent c = Intent.createChooser(s, name); a.runOnUiThread(new Runnable() { public void run() { a.startActivity(c); } }); }
+      return where; } catch (Exception e) { return "ERR " + e.getMessage(); } finally { if (tmp != null) tmp.delete(); } }
+  private static void copy(File f, OutputStream o) throws IOException { InputStream i = new FileInputStream(f); try { byte[] b = new byte[65536]; int n; while ((n = i.read(b)) > 0) o.write(b, 0, n); } finally { i.close(); o.close(); } }
+}

@@ -1,0 +1,105 @@
+# TJ STUDENT AI FREE (папкаи tj-student-ai-free/)
+# APK дар Releases бо tag «tj-student-ai-free», суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/tj-student-ai-free/TJ-Student-AI-Free.apk
+# Веб (iPhone, компютер) дар tj-student-ai-free/site/ аст ва бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/tj-student-ai-free/  (саҳифаи насб: download.html)
+name: TJ STUDENT AI FREE
+
+on:
+  push:
+    branches: [main, master, tj-student-ai-free]
+    paths:
+      - "tj-student-ai-free/**"
+      - "!tj-student-ai-free/**.md"
+      - ".github/workflows/tj-student-ai-free.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tj-student-ai-free-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: tj-student-ai-free
+
+jobs:
+  web:
+    name: Санҷиши барнома дар Chrome (бе интернет)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm ci && npm run build
+      - run: node tests/run.mjs
+        timeout-minutes: 8
+
+  apk:
+    name: APK ва санҷиш дар эмулятори Android
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: npm ci
+      - name: Сохтани APK
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          KSPASS: ${{ secrets.HUQUQ_PASSWORD }}
+          KSALIAS: huquq
+          VCODE: ${{ github.run_number }}
+        run: |
+          if [ -z "$HUQUQ_KEYSTORE" ] || [ -z "$KSPASS" ]; then echo "::error::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд"; exit 1; fi
+          export KS="$RUNNER_TEMP/tj.jks"; echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$KS"
+          bash android-lite/build.sh TJ-Student-AI-Free.apk
+          bash android-lite/build.sh test.apk debug
+          rm -f "$KS"; pip install --quiet gguf numpy; python3 tests/tiny-gguf.py /tmp/tiny.gguf
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          working-directory: tj-student-ai-free
+          script: bash tests/emulator.sh
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: TJ-Student-emulator
+          path: tj-student-ai-free/emulator-out
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TJ-Student-apk
+          path: tj-student-ai-free/TJ-Student-AI-Free.apk
+
+  release:
+    name: Нашр дар Releases
+    needs: [web, apk]
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: TJ-Student-apk
+          path: tj-student-ai-free
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          T="TJ STUDENT AI FREE 1.0.${{ github.run_number }} (Android)"
+          N="Ёвари ройгони донишҷӯён: КМД, реферат, презентатсия, тест ва таҳлили файл. Бе реклама, бе интернет. Android 7 ва навтар. Саҳифаи насб барои ҳамаи дастгоҳҳо: https://huquqtjk.github.io/huquq/tj-student-ai-free/download.html"
+          if gh release view tj-student-ai-free >/dev/null 2>&1; then gh release edit tj-student-ai-free --title "$T" --notes "$N" --latest=false; else gh release create tj-student-ai-free --target "${{ github.sha }}" --title "$T" --notes "$N" --latest=false; fi
+          gh release upload tj-student-ai-free TJ-Student-AI-Free.apk --clobber

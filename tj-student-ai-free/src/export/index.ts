@@ -1,0 +1,7 @@
+import type { Doc } from '../types';
+import { cover, parse, plain } from './blocks';
+import { typeOf } from '../engine/templates';
+import { safeName } from '../save';
+export type Fmt = 'docx' | 'pdf' | 'pptx' | 'txt';
+export function toTxt(d: Doc): string { const c = cover(d), ty = typeOf(d.type), o: string[] = []; if (ty.page) o.push(...c.top, ...c.sub, '', c.kind.toUpperCase(), c.topic, '', ...c.right.map(([a, b]) => `${a}: ${b}`), c.foot, '', '─'.repeat(40), ''); else o.push(d.title.topic.toUpperCase(), ''); for (const b of parse(d.content)) { if (b.k === 'table') { b.rows.forEach(r => o.push(r.join('\t'))); o.push(''); } else { const t = plain(b.runs); if (b.k[0] === 'h') o.push('', b.k === 'h1' ? t.toUpperCase() : t, ''); else if (b.k === 'ul') o.push('– ' + t); else if (b.k === 'ol') o.push(`${b.n}. ${t}`); else if (b.k === 'opt') o.push(`   ${b.n}) ${t}`); else o.push(t, ''); } } return '\ufeff' + o.join('\r\n').replace(/(\r\n){3,}/g, '\r\n\r\n').trim() + '\r\n'; }
+export async function exportDoc(d: Doc, f: Fmt, logo?: string): Promise<{ blob: Blob; name: string }> { const name = `${safeName(d.title.topic || typeOf(d.type).name[d.lang])}.${f}`; const blob = f === 'docx' ? await (await import('./docx')).toDocx(d, logo) : f === 'pdf' ? await (await import('./pdf')).toPdf(d, logo) : f === 'pptx' ? await (await import('./pptx')).toPptx(d, logo) : new Blob([toTxt(d)], { type: 'text/plain;charset=utf-8' }); return { blob, name }; }

@@ -102,3 +102,14 @@
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/my-gpa/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/my-gpa/MyGPA.apk
 - Як QR барои ҳамаи дастгоҳҳо: [`my-gpa/qr/MY_GPA_QR_all_devices.png`](my-gpa/qr/MY_GPA_QR_all_devices.png)
+
+---
+
+## TJ STUDENT AI FREE — ёвари ройгони донишҷӯён
+
+Барномаи ёздаҳум дар папкаи [`tj-student-ai-free/`](tj-student-ai-free/): 19 намуди мавод (КМД, реферат, кори курсӣ, презентатсия, тест…), таҳлили PDF ва DOCX, содирот ба DOCX, PDF, PPTX, TXT ва AI-и маҳаллии ихтиёрӣ. Тоҷикӣ, русӣ ва англисӣ, бе интернет.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/tj-student-ai-free/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/tj-student-ai-free/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/tj-student-ai-free/TJ-Student-AI-Free.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`tj-student-ai-free/qr/TJ_STUDENT_AI_FREE_QR_all_devices.png`](tj-student-ai-free/qr/TJ_STUDENT_AI_FREE_QR_all_devices.png)

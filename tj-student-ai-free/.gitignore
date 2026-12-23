@@ -1,0 +1,7 @@
+node_modules/
+dist/
+tests/out/
+android-lite/out/
+emulator-out/
+*.apk
+*.jks

@@ -47,6 +47,8 @@ jobs:
           if [ -d exam-master-mhhi/web ]; then cp -r exam-master-mhhi/web _site/exam-master-mhhi; fi
           # MY GPA: https://huquqtjk.github.io/huquq/my-gpa/
           if [ -d my-gpa/site ]; then cp -r my-gpa/site _site/my-gpa; fi
+          # TJ STUDENT AI FREE: https://huquqtjk.github.io/huquq/tj-student-ai-free/
+          if [ -d tj-student-ai-free/site ]; then cp -r tj-student-ai-free/site _site/tj-student-ai-free; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
