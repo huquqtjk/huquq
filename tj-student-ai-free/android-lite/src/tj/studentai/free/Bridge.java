@@ -5,7 +5,7 @@ import java.io.*; import java.util.concurrent.*;
 public class Bridge {
   private final Activity a; private File tmp; private OutputStream out; private String name, mime;
   public Bridge(Activity a) { this.a = a; }
-  @JavascriptInterface public synchronized void begin(String n, String m) { try { if (out != null) out.close(); name = n.replaceAll("[\\\\/:*?\"<>|]", " "); mime = m == null ? "application/octet-stream" : m.split(";")[0]; tmp = File.createTempFile("tj", null, a.getCacheDir()); out = new BufferedOutputStream(new FileOutputStream(tmp)); } catch (IOException e) { out = null; } }
+  @JavascriptInterface public synchronized void begin(String n, String m) { try { if (out != null) out.close(); name = n.replaceAll("[\\\\/:*?\"<>|]", " "); mime = m == null ? "application/octet-stream" : m.split(";")[0]; tmp = File.createTempFile("tjstudent", null, a.getCacheDir()); out = new BufferedOutputStream(new FileOutputStream(tmp)); } catch (IOException e) { out = null; } }
   @JavascriptInterface public synchronized void chunk(String b64) { if (out == null) return; try { out.write(Base64.decode(b64, Base64.DEFAULT)); } catch (Exception e) { try { out.close(); } catch (IOException x) { } out = null; } }
   @JavascriptInterface public synchronized String end(boolean share) {
     if (out == null) return "ERR write"; try { out.close(); out = null; final Uri u; String where = "Download/" + name;
