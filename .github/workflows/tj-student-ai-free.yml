@@ -7,7 +7,7 @@ name: TJ STUDENT AI FREE
 
 on:
   push:
-    branches: [main, master, tj-student-ai-free]
+    branches: [main, master]
     paths:
       - "tj-student-ai-free/**"
       - "!tj-student-ai-free/**.md"

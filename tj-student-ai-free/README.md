@@ -58,7 +58,8 @@ Play Protect метавонад огоҳӣ диҳад, чунки барнома
 ## Санҷишҳо (23.12.2026)
 `npm run build && node tests/run.mjs` — 22 санҷиш дар Chrome (андозаи телефон), сервер хомӯш: ҳама гузаштанд.
 `python3 tests/tiny-gguf.py /tmp/tiny.gguf && node tests/ai.mjs /tmp/tiny.gguf` — муҳаррики AI бо модели хурди тасодуфӣ: гузашт.
-**Санҷида нашудааст:** насб дар телефони воқеии Android ва iPhone, моделҳои воқеӣ ва сифати матни онҳо, ҷустуҷӯи зиндаи Wikipedia ва Crossref.
+Дар эмулятори Android 14 (бе интернет): кушодан, нигоҳдории DOCX, PDF, PPTX, TXT дар Download, маълумот баъди бастан, бор шудани муҳаррики AI: гузаштанд.
+**Санҷида нашудааст:** iPhone-и воқеӣ, моделҳои воқеии AI ва сифати матни онҳо, ҷустуҷӯи зиндаи Wikipedia ва Crossref.
 
 ## Китобхонаҳо
 React, React DOM (MIT) · Vite, TypeScript (MIT, Apache-2.0) · idb (ISC) · docx (MIT) · pdfmake (MIT) · PptxGenJS (MIT) · PDF.js (Apache-2.0) · Mammoth (BSD-2) · wllama ва wllama-compat / llama.cpp (MIT) · nspell (MIT) · dictionary-ru (BSD-3), dictionary-en (MIT AND BSD) · Montserrat (OFL) · Liberation Serif (OFL)
