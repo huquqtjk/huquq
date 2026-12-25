@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a2a6e">
+<link rel="icon" type="image/png" href="icons/icon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Омӯзгори Доно: насб кардан</title>
+<meta name="description" content="Омӯзгори Доно барои Android, iPhone ва компютер: дарсҳои синфҳои 1–11 бо муаллими виртуалӣ.">
+<style>
+:root{--bg:#0a2a6e;--card:#12388f;--line:#2f58b8;--ink:#eef1fb;--mut:#cfdcff;--gold:#f2b51d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{text-align:center;padding:28px 18px 6px}header img{width:168px;height:168px}h1{margin:10px 0 2px;font-size:32px;font-weight:850;line-height:1.1}h1 b{color:var(--gold)}header p{margin:4px auto;max-width:34em;color:var(--mut)}
+main{max-width:960px;margin:0 auto;padding:18px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}.card.hi{border:2px solid var(--gold);grid-column:1/-1}
+h2{margin:0 0 4px;font-size:21px}.btn{display:block;text-align:center;background:var(--gold);color:#1a1503;text-decoration:none;font-weight:750;padding:15px;border-radius:14px;margin:12px 0;font-size:17px}.btn.alt{background:#1d5fd1;color:#fff}
+ol{padding-left:22px;margin:8px 0}li{margin:6px 0}.ru{color:var(--mut);font-size:14px}a{color:#ffe08a}
+.qr{display:block;width:210px;height:210px;margin:12px auto 0;border-radius:14px}.note{max-width:960px;margin:0 auto;padding:0 18px;color:var(--mut);font-size:14.5px}.note p{margin:6px 0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer{text-align:center;padding:24px;color:var(--mut);font-size:12.5px;letter-spacing:.12em;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <img src="art/logo.webp" alt="Логотипи Омӯзгори Доно" width="168" height="168">
+  <h1>Омӯзгори <b>Доно</b></h1>
+  <p>Мактаби рақамӣ барои синфҳои 1–11: 1010 мавзӯъ, муаллими виртуалӣ, тахта, тестҳо ва бозиҳо.</p>
+  <p class="ru">Цифровая школа для 1–11 классов на таджикском языке. Уроки работают без интернета.</p>
+</header>
+<main>
+  <section class="card" id="android">
+    <h2>Android</h2>
+    <a class="btn" href="https://github.com/huquqtjk/huquq/releases/download/omuzgori-dono/Omuzgori-Dono.apk">Боргирии барнома (APK)</a>
+    <ol>
+      <li>Файли <b>Omuzgori-Dono.apk</b>-ро кушоед. <span class="ru">Откройте скачанный файл.</span></li>
+      <li>Агар телефон пурсад, насбро аз ин манбаъ иҷозат диҳед. <span class="ru">Разрешите установку из этого источника.</span></li>
+      <li>«Насб», баъд «Кушодан»-ро пахш кунед. <span class="ru">«Установить», затем «Открыть».</span></li>
+    </ol>
+    <p>Роҳи дигар: <a href="./index.html">барномаро дар Chrome кушоед</a>, баъд дар меню (⋮) «Установить приложение»-ро интихоб кунед.</p>
+  </section>
+  <section class="card" id="iphone">
+    <h2>iPhone ва iPad</h2>
+    <a class="btn" href="./index.html">Кушодани барнома</a>
+    <ol>
+      <li>Ин саҳифаро маҳз дар <b>Safari</b> кушоед. <span class="ru">Откройте страницу именно в Safari.</span></li>
+      <li>«Кушодани барнома»-ро пахш кунед, баъд тугмаи «Поделиться» (квадрат бо тир). Дар iOS-и нав он дар менюи «⋯» аст.</li>
+      <li>«На экран „Домой“», баъд «Добавить»-ро пахш кунед.</li>
+      <li>Бори аввал барномаро бо интернет кушоед ва як дақиқа интизор шавед. Баъд дарсҳо бе интернет кор мекунанд. <span class="ru">Первый раз откройте с интернетом и подождите минуту.</span></li>
+    </ol>
+    <p>Барои гуфтугӯ бо микрофон барномаро дар худи Safari кушоед.</p>
+  </section>
+  <section class="card" id="pc">
+    <h2>Компютер</h2>
+    <a class="btn alt" href="./index.html">Кушодани барнома</a>
+    <p>Дар Chrome ё Edge нишонаи «Насб»-ро дар сатри суроға пахш кунед. <span class="ru">В Chrome или Edge нажмите значок «Установить» в адресной строке.</span></p>
+    <img class="qr" src="qr/qr_download.png" alt="QR-код барои ҳамаи дастгоҳҳо" width="210" height="210">
+  </section>
+</main>
+<div class="note">
+  <p>Пешрафти хонанда танҳо дар хотираи ҳамин дастгоҳ нигоҳ дошта мешавад.</p>
+  <p>Барои шинохти овоз телефон метавонад интернет талаб кунад. Овози муаллим: Brian, elevenlabs.io.</p>
+</div>
+<footer>ОМӮЗГОРИ ДОНО</footer>
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var id = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "iphone" : "pc";
+  var el = document.getElementById(id);
+  if (el) { el.classList.add("hi"); el.parentNode.insertBefore(el, el.parentNode.firstChild); }
+})();
+</script>
+</body>
+</html>

@@ -49,6 +49,8 @@ jobs:
           if [ -d my-gpa/site ]; then cp -r my-gpa/site _site/my-gpa; fi
           # TJ STUDENT AI FREE: https://huquqtjk.github.io/huquq/tj-student-ai-free/
           if [ -d tj-student-ai-free/site ]; then cp -r tj-student-ai-free/site _site/tj-student-ai-free; fi
+          # Омӯзгори Доно: https://huquqtjk.github.io/huquq/omuzgori-dono/
+          if [ -d omuzgori-dono/web ]; then cp -r omuzgori-dono/web _site/omuzgori-dono; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

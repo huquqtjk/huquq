@@ -113,3 +113,12 @@
 - iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/tj-student-ai-free/
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/tj-student-ai-free/TJ-Student-AI-Free.apk
 - Як QR барои ҳамаи дастгоҳҳо: [`tj-student-ai-free/qr/TJ_STUDENT_AI_FREE_QR_all_devices.png`](tj-student-ai-free/qr/TJ_STUDENT_AI_FREE_QR_all_devices.png)
+
+---
+
+## Омӯзгори Доно: мактаби рақамӣ барои синфҳои 1–11
+
+Барнома дар папкаи [`omuzgori-dono/`](omuzgori-dono/): 1010 мавзӯъ, муаллими виртуалӣ, тахта, тестҳо ва бозиҳо (бе интернет).
+
+- Насб барои ҳамаи дастгоҳҳо: https://huquqtjk.github.io/huquq/omuzgori-dono/download.html
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/omuzgori-dono/Omuzgori-Dono.apk

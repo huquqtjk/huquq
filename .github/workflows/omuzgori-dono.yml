@@ -1,0 +1,74 @@
+# Омӯзгори Доно (папкаи omuzgori-dono/): сохтани APK барои Android.
+# APK дар Releases бо tag «omuzgori-dono» нашр мешавад – суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/omuzgori-dono/Omuzgori-Dono.apk
+# Версияи веб (iPhone, Android, компютер) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/omuzgori-dono/  (саҳифаи насб: download.html)
+name: OMUZGORI DONO
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "omuzgori-dono/**"
+      - ".github/workflows/omuzgori-dono.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: omuzgori-dono
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    name: APK барои Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/od.jks"
+            echo "OD_KEYSTORE_FILE=$RUNNER_TEMP/od.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд – APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          OD_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          OD_KEY_ALIAS: huquq
+        run: |
+          gradle -p omuzgori-dono/android assembleRelease --no-daemon
+          cp omuzgori-dono/android/app/build/outputs/apk/release/app-release.apk Omuzgori-Dono.apk
+      - name: Санҷиши таркиби APK
+        run: |
+          unzip -l Omuzgori-Dono.apk > apk.txt
+          for f in index.html app.css app.js vendor.js art/main.webp voice/p-hello.mp3 pdf.min.js; do grep -q "assets/www/$f" apk.txt || { echo "::error::$f дар APK нест"; exit 1; }; done
+          ls -la Omuzgori-Dono.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Omuzgori-Dono-apk
+          path: Omuzgori-Dono.apk
+      - name: Нашр дар Releases (tag omuzgori-dono)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Омӯзгори Доно: мактаби рақамӣ барои синфҳои 1–11, 1010 мавзӯъ, муаллими виртуалӣ. Дарсҳо бе интернет кор мекунанд. Сохтан №${{ github.run_number }}."
+          if gh release view omuzgori-dono >/dev/null 2>&1; then
+            gh release edit omuzgori-dono --title "Омӯзгори Доно 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create omuzgori-dono --target "${{ github.sha }}" --title "Омӯзгори Доно 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload omuzgori-dono Omuzgori-Dono.apk --clobber

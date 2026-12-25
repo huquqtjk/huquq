@@ -53,3 +53,11 @@ exam-master-mhhi/android/build/
 exam-master-mhhi/android/app/build/
 exam-master-mhhi/android/app/src/main/assets/www/
 exam-master-mhhi/android/local.properties
+
+# Омӯзгори Доно: файлҳои сохташуда
+omuzgori-dono/android/.gradle/
+omuzgori-dono/android/build/
+omuzgori-dono/android/app/build/
+omuzgori-dono/android/app/src/main/assets/www/
+omuzgori-dono/android/local.properties
+omuzgori-dono/source/node_modules/
