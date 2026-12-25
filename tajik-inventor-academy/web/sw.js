@@ -1,6 +1,6 @@
 /* TAJIK INVENTOR ACADEMY — Service Worker (худкор сохта шудааст: tools/build_sw.py)
    Ҳамаи файлҳо ҳангоми насб ба кэш гирифта мешаванд → барнома пурра бе интернет кор мекунад. */
-const CACHE = 'tia-76ca48137c';
+const CACHE = 'tia-b6f3b7859a';
 const FILES = [
   './',
   './css/app.css',
@@ -20,9 +20,23 @@ const FILES = [
   './js/data/dict.js',
   './js/data/extra.js',
   './js/data/lessons.js',
+  './js/data/p-agro.js',
+  './js/data/p-auto.js',
+  './js/data/p-avia.js',
+  './js/data/p-eco.js',
+  './js/data/p-elec.js',
+  './js/data/p-home.js',
+  './js/data/p-ind.js',
+  './js/data/p-mech.js',
+  './js/data/p-phys.js',
+  './js/data/p-robo.js',
+  './js/data/p-solar.js',
+  './js/data/p-space.js',
+  './js/data/parts2.js',
   './js/data/projects-a.js',
   './js/data/projects-b.js',
   './js/data/projects-c.js',
+  './js/data/qnorm.js',
   './js/figs.js',
   './js/i18n.js',
   './js/lab.js',
