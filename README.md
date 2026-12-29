@@ -122,3 +122,15 @@
 
 - Насб барои ҳамаи дастгоҳҳо: https://huquqtjk.github.io/huquq/omuzgori-dono/download.html
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/omuzgori-dono/Omuzgori-Dono.apk
+
+---
+
+## EXAM MASTER: Мурофиаи маданӣ (1–300)
+
+Барнома дар папкаи [`exam-master-murofia-300/`](exam-master-murofia-300/): 300 савол аз файли «Тест_1-300_бо_ҷавобҳо.docx», 11 мавзӯъ, калиди ҷавобҳо аз рӯйи ранги сабз. Барномаи алоҳида: дар як телефон бо «Мурофиаи маданӣ» (350) ҳамзамон кор мекунад. Тоҷикӣ ва русӣ, бе интернет. Developer: LAKIMOV.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/exam-master-murofia-300/download.html
+- iPhone ва компютер (веб): https://huquqtjk.github.io/huquq/exam-master-murofia-300/
+- Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master-murofia-300/EXAM-MASTER-MUROFIA-300.apk
+- Як QR барои ҳамаи дастгоҳҳо: [`exam-master-murofia-300/qr/EXAM_MASTER_Murofia300_QR_all_devices.png`](exam-master-murofia-300/qr/EXAM_MASTER_Murofia300_QR_all_devices.png)
+- Саволҳои шубҳанок ва фарқи калид бо барномаи 350-савола: [`docs/ISLOHOT.md`](exam-master-murofia-300/docs/ISLOHOT.md)

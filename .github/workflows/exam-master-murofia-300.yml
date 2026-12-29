@@ -1,0 +1,85 @@
+# EXAM MASTER: Мурофиаи маданӣ (папкаи exam-master-murofia-300/): санҷиши база ва сохтани APK барои Android.
+# APK дар Releases бо tag «exam-master-murofia-300» нашр мешавад – суроғаи боргирӣ доимӣ аст:
+# https://github.com/huquqtjk/huquq/releases/download/exam-master-murofia-300/EXAM-MASTER-MUROFIA-300.apk
+# Версияи веб (iPhone, Android, компютер) бо build.yml ба GitHub Pages мебарояд:
+# https://huquqtjk.github.io/huquq/exam-master-murofia-300/  (саҳифаи насб: download.html)
+name: EXAM MASTER Murofia 1-300
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "exam-master-murofia-300/**"
+      - ".github/workflows/exam-master-murofia-300.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: exam-master-murofia-300
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Санҷиши саволҳо, калид ва файлҳо
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node exam-master-murofia-300/tools/validate.mjs
+
+  apk:
+    name: APK барои Android
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Калиди имзо (агар дар Secrets бошад)
+        env:
+          HUQUQ_KEYSTORE: ${{ secrets.HUQUQ_KEYSTORE }}
+          HUQUQ_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+        run: |
+          if [ -n "$HUQUQ_KEYSTORE" ] && [ -n "$HUQUQ_PASSWORD" ]; then
+            echo "$HUQUQ_KEYSTORE" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/em.jks"
+            echo "EM_KEYSTORE_FILE=$RUNNER_TEMP/em.jks" >> "$GITHUB_ENV"
+            echo "Имзо бо калиди HUQUQ_KEYSTORE"
+          else
+            echo "::warning::Secrets HUQUQ_KEYSTORE/HUQUQ_PASSWORD нестанд – APK бо калиди debug имзо мешавад."
+          fi
+      - name: Сохтани APK
+        env:
+          EM_KEYSTORE_PASSWORD: ${{ secrets.HUQUQ_PASSWORD }}
+          EM_KEY_ALIAS: huquq
+        run: |
+          gradle -p exam-master-murofia-300/android assembleRelease --no-daemon
+          cp exam-master-murofia-300/android/app/build/outputs/apk/release/app-release.apk EXAM-MASTER-MUROFIA-300.apk
+      - name: Санҷиши таркиби APK
+        run: |
+          unzip -l EXAM-MASTER-MUROFIA-300.apk > apk.txt
+          for f in index.html app.css js/app.js data/murofia-1-300.js vendor/pdf.min.js icons/logo-360.webp; do grep -q "assets/www/$f" apk.txt || { echo "::error::$f дар APK нест"; exit 1; }; done
+          ls -la EXAM-MASTER-MUROFIA-300.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EXAM-MASTER-MUROFIA-300-apk
+          path: EXAM-MASTER-MUROFIA-300.apk
+      - name: Нашр дар Releases (tag exam-master-murofia-300)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="EXAM MASTER – омодагӣ ба имтиҳон: Мурофиаи маданӣ (1–300), 300 савол. Бе интернет. Натиҷаҳо танҳо дар телефон. Developer: LAKIMOV. Сохтан №${{ github.run_number }}."
+          if gh release view exam-master-murofia-300 >/dev/null 2>&1; then
+            gh release edit exam-master-murofia-300 --title "EXAM MASTER: Мурофиаи маданӣ (1–300) 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          else
+            gh release create exam-master-murofia-300 --target "${{ github.sha }}" --title "EXAM MASTER: Мурофиаи маданӣ (1–300) 1.0.${{ github.run_number }} (Android)" --notes "$NOTES" --latest=false
+          fi
+          gh release upload exam-master-murofia-300 EXAM-MASTER-MUROFIA-300.apk --clobber
