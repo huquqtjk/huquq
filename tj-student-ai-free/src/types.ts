@@ -8,8 +8,8 @@ export interface TitleInfo {
 }
 export interface Doc {
   id: string; type: string; lang: Lang; title: TitleInfo; content: string; origins: Origin[];
-  theme?: number; created: number; updated: number; history?: string[];
+  theme?: number; frame?: number; created: number; updated: number; history?: string[];
 }
 export interface LibFile { id: string; name: string; ext: string; size: number; text: string; pages: number; added: number; blob?: Blob; fixedFont?: boolean }
-export interface Settings { lang: Lang; theme: 'auto' | 'light' | 'dark'; lite: boolean; model?: string }
+export interface Settings { lang: Lang; theme: 'auto' | 'light' | 'dark'; lite: boolean; model?: string; fs?: number }
 export interface Msg { role: 'user' | 'bot'; text: string; via?: 'ai' | 'search' | 'calc' | 'info'; ts: number }

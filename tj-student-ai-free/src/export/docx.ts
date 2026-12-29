@@ -2,10 +2,11 @@
 import type { Doc } from '../types';
 import { typeOf } from '../engine/templates';
 import { bytes, cover, dims, fit, parse, tr3, type Run } from './blocks';
+import { docxBorders } from './frames';
 export async function toDocx(d: Doc, logo?: string): Promise<Blob> {
   const X = await import('docx'); const { estimatePageNumbers } = await import('docx/layout'); const ty = typeOf(d.type), F = 'Times New Roman';
   const { Paragraph, TextRun, AlignmentType: A, HeadingLevel: H, PageNumber } = X; const kids: any[] = []; const lang = ['tg-Cyrl-TJ', 'ru-RU', 'en-US'][d.lang];
-  const R = (r: Run[], o: any = {}) => r.map(x => new TextRun({ text: x.t, bold: x.b || o.bold, italics: x.i, highlight: x.ph ? 'yellow' : undefined, ...o })); const line = 360, lineRule = X.LineRuleType.AUTO;
+  const R = (r: Run[], o: any = {}) => r.map(x => new TextRun({ text: x.t, bold: x.b || o.bold, italics: x.i, color: x.ph ? '6B7280' : undefined, ...o })); const line = 360, lineRule = X.LineRuleType.AUTO;
   const c = cover(d); const P = (t: string, o: any = {}, run: any = {}) => new Paragraph({ alignment: A.CENTER, spacing: { lineRule, line, before: o.before || 0, after: o.after || 0 }, indent: { firstLine: 0, ...(o.indent || {}) }, ...o.extra, children: [new TextRun({ text: t, ...run })] });
   if (ty.page) {
     c.top.forEach(t => kids.push(P(t.toUpperCase(), {}, { bold: true })));
@@ -33,6 +34,6 @@ export async function toDocx(d: Doc, logo?: string): Promise<Blob> {
   const doc = new X.Document({ creator: d.title.author || 'TJ STUDENT AI FREE', title: d.title.topic, description: 'TJ STUDENT AI FREE', pageNumbers: estimatePageNumbers as any,
     styles: { default: { document: { run: { font: { ascii: F, hAnsi: F, cs: F, eastAsia: F } as any, size: 28, language: { value: lang } }, paragraph: { spacing: { lineRule, line } } }, heading1: hs({ allCaps: true }, A.CENTER), heading2: hs({}, A.CENTER), heading3: hs({ italics: true }, A.LEFT) } as any, paragraphStyles: [toc('TOC1', 0), toc('TOC2', 284)] as any },
     numbering: { config: [{ reference: 'b', levels: [{ level: 0, format: X.LevelFormat.BULLET, text: '–', alignment: A.LEFT, style: { run: { font: F }, paragraph: { indent: { left: 0, firstLine: 709 } } } }] }] },
-    sections: [{ properties: { titlePage: ty.page, page: { size: { width: 11906, height: 16838 }, margin: { left: 1701, right: 850, top: 1134, bottom: 1134, header: 567, footer: 567 } } }, footers: ty.page ? { default: num, first: ft } : { default: num }, children: kids }] });
+    sections: [{ properties: { titlePage: ty.page, page: { size: { width: 11906, height: 16838 }, margin: { left: 1701, right: 850, top: 1134, bottom: 1134, header: 567, footer: 567 }, borders: docxBorders(X, d.frame || 0) as any } }, footers: ty.page ? { default: num, first: ft } : { default: num }, children: kids }] });
   return X.Packer.toBlob(doc);
 }

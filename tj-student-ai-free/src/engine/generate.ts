@@ -45,15 +45,14 @@ export function build(o: GenOpts): { content: string; origins: Origin[] } {
       if (multi) out.pop();
       const alloc = has && multi ? distribute(ps, pl.map(x => x + (o.type === 'course' ? '' : '')), o.topic, nsent) : null;
       const num = ['course', 'referat', 'kmd', 'lecture'].includes(o.type);
-      pl.forEach((p, i) => { let got = false;
+      pl.forEach((p, i) => { 
         if (multi) out.push(`# ${num ? (o.type === 'course' ? P(L, `Боби ${i + 1}. `, `Глава ${i + 1}. `, `Chapter ${i + 1}. `) : `${i + 1}. `) : ''}${cap(noDot(p))}`);
         if (o.type === 'course') {
           const subs = has ? phrases(search(ps, p, 25).map(x => x.t).join('\n'), 3).filter(x => x.toLowerCase() !== p.toLowerCase()).slice(0, 2) : [];
           const two = subs.length === 2 ? subs : [P(L, 'Мафҳумҳо ва равишҳои асосӣ', 'Основные понятия и подходы', 'Key concepts and approaches'), P(L, 'Таҳлил ва мисолҳо', 'Анализ и примеры', 'Analysis and examples')];
           const mine = alloc ? alloc[i] : [], sub = mine.length > 1 ? distribute(mine, two, '', 99) : [mine, []];
-          two.forEach((q, j) => { out.push(`## ${i + 1}.${j + 1}. ${cap(q)}`); const r = sub[j].map(h => { const ss = sentences(h.t).filter(take); return ss.length ? ss.join(' ') + cite(h.src) : ''; }).filter(Boolean); if (r.length) { org.add('source'); got = true; } r.length ? out.push(...r) : out.push(ph(BODYG(L, q))); });
-        } else { const r = alloc ? alloc[i].map(h => { const ss = sentences(h.t).filter(take); return ss.length ? ss.join(' ') + cite(h.src) : ''; }).filter(Boolean) : paraFor(p, nsent); if (r.length) { org.add('source'); got = true; } r.length ? out.push(...r) : out.push(ph(multi ? BODYG(L, p) : s.g[L])); }
-        if (got) out.push(ph(P(L, 'Матни боло аз манбаъ гирифта шудааст: онро бо калимаҳои худ баён кунед ва таҳлили худро илова намоед', 'Текст выше взят из источника: перескажите его своими словами и добавьте свой анализ', 'The text above comes from the source: put it in your own words and add your analysis')));
+          two.forEach((q, j) => { out.push(`## ${i + 1}.${j + 1}. ${cap(q)}`); const r = sub[j].map(h => { const ss = sentences(h.t).filter(take); return ss.length ? ss.join(' ') + cite(h.src) : ''; }).filter(Boolean); if (r.length) { org.add('source'); } r.length ? out.push(...r) : out.push(ph(BODYG(L, q))); });
+        } else { const r = alloc ? alloc[i].map(h => { const ss = sentences(h.t).filter(take); return ss.length ? ss.join(' ') + cite(h.src) : ''; }).filter(Boolean) : paraFor(p, nsent); if (r.length) { org.add('source'); } r.length ? out.push(...r) : out.push(ph(multi ? BODYG(L, p) : s.g[L])); }
       });
     } else if (s.k === 'concl') {
       if (has) { const r = summarize(texts, 4); org.add('source'); out.push(P(L, 'Аз маводи омӯхташуда нуктаҳои зеринро ҷудо кардан мумкин аст:', 'Из изученного материала можно выделить следующее:', 'The following points can be drawn from the material studied:')); r.forEach(x => out.push(`- ${x.s}${cite(x.src)}`)); }
