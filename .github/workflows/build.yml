@@ -53,6 +53,8 @@ jobs:
           if [ -d tj-student-ai-free/site ]; then cp -r tj-student-ai-free/site _site/tj-student-ai-free; fi
           # Омӯзгори Доно: https://huquqtjk.github.io/huquq/omuzgori-dono/
           if [ -d omuzgori-dono/web ]; then cp -r omuzgori-dono/web _site/omuzgori-dono; fi
+          # Тӯҳфа барои модар: https://huquqtjk.github.io/huquq/tuhfa/
+          if [ -d tuhfa ]; then cp -r tuhfa _site/tuhfa; fi
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
