@@ -10,7 +10,7 @@ cpSync(C + 'vendor', W + 'vendor', { recursive: true });
 /** Ҳар иваз бояд дар файли асос ёфт шавад: агар асос тағйир ёбад, сохтан бо хато қатъ мегардад */
 function make(f, subs = []) { let s = readFileSync(C + f, 'utf8'); for (const [a, b] of subs) { if (!s.includes(a)) throw new Error(`${f}: «${a}» ёфт нашуд`); s = s.split(a).join(b); } writeFileSync(W + f, s); }
 const js = DATA.map(f => './data/' + f.replace('.json', '.js'));
-make('app.css'); make('js/util.js'); make('js/import.js'); make('js/charts.js');
+make('app.css'); writeFileSync(W + 'app.css', readFileSync(W + 'app.css', 'utf8') + readFileSync(R + 'theme/answers.css', 'utf8')); make('js/util.js'); make('js/import.js'); make('js/charts.js');
 make('js/run.js', [['/^(ҳамаи ҷавобҳо|ҷавоби дуруст)/i', '/^(ҳамаи ҷавобҳо|тамоми ҷавобҳо|ҷавоби дуруст)/i']]);
 make('js/store.js', [["indexedDB.open('exam-master', 1)", "indexedDB.open('exam-master-finance', 1)"], ["{ app: 'EXAM MASTER', kind: 'backup'", `{ app: 'EXAM MASTER: ${T}', kind: 'backup'`], ["b.app !== 'EXAM MASTER'", `b.app !== 'EXAM MASTER: ${T}'`], ['Ин файл нусхаи эҳтиётии EXAM MASTER нест', `Ин файл нусхаи эҳтиётии «EXAM MASTER: ${T}» нест`], ['Это не резервная копия EXAM MASTER', `Это не резервная копия «EXAM MASTER: ${TR}»`]]);
 make('js/admin.js', [['EXAM_MASTER_', 'EXAM_MASTER_Finance_']]);
