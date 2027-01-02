@@ -66,3 +66,8 @@ exam-master-murofia-300/android/build/
 exam-master-murofia-300/android/app/build/
 exam-master-murofia-300/android/app/src/main/assets/www/
 exam-master-murofia-300/android/local.properties
+exam-master-finance/android/.gradle/
+exam-master-finance/android/build/
+exam-master-finance/android/app/build/
+exam-master-finance/android/app/src/main/assets/www/
+exam-master-finance/android/local.properties

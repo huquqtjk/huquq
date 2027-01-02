@@ -134,3 +134,11 @@
 - Android (APK): https://github.com/huquqtjk/huquq/releases/download/exam-master-murofia-300/EXAM-MASTER-MUROFIA-300.apk
 - Як QR барои ҳамаи дастгоҳҳо: [`exam-master-murofia-300/qr/EXAM_MASTER_Murofia300_QR_all_devices.png`](exam-master-murofia-300/qr/EXAM_MASTER_Murofia300_QR_all_devices.png)
 - Саволҳои шубҳанок ва фарқи калид бо барномаи 350-савола: [`docs/ISLOHOT.md`](exam-master-murofia-300/docs/ISLOHOT.md)
+
+## EXAM MASTER: Ҳуқуқи молия ва андоз (200 савол)
+
+Барнома дар папкаи [`exam-master-finance/`](exam-master-finance/): 200 савол аз файли «Саволномаи_ҳуқуқи_молиявӣ.docx», калиди ҷавобҳо (ҳама C) мувофиқи тасдиқи муаллиф. Дар бораи 7 савол ва вариантҳои E «ҳама ҷавобҳо дурустанд» дар `exam-master-finance/docs/ISLOHOT.md` маълумот ҳаст. Тоҷикӣ ва русӣ, бе интернет. Developer: LAKIMOV.
+
+- Саҳифаи насб (як QR барои ҳамаи дастгоҳҳо): https://huquqtjk.github.io/huquq/exam-master-finance/download.html
+- QR: [`exam-master-finance/qr/EXAM_MASTER_Finance_QR_all_devices.png`](exam-master-finance/qr/EXAM_MASTER_Finance_QR_all_devices.png)
+- APK: https://github.com/huquqtjk/huquq/releases/download/exam-master-finance/EXAM-MASTER-FINANCE.apk
