@@ -81,8 +81,3 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(440px,calc(100vw - 24p
 #toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;bottom:calc(88px + var(--sb));transform:translateY(20px);background:#0b1430;color:#fff;border:1px solid #33427a;padding:11px 16px;border-radius:12px;max-width:440px;opacity:0;pointer-events:none;transition:.2s;z-index:99;font-size:15px}#toast.on{opacity:1;transform:none}#toast.good{border-color:#58cf95}#toast.bad{border-color:#ff8a90}
 @media(max-width:359px){.acts{grid-template-columns:1fr 1fr}.hero img{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-/* Ишораи ранга: дуруст — сабз, нодуруст — сурх (беҳол), матн сиёҳ. Танҳо пас аз ҷавоб (дар экзамени ниҳоӣ нишон дода намешавад). */
-.opt.ok,.abc .ok{background:#d5efd9;border-color:#9fd6b2;color:#000}
-.opt.no,.abc .no{background:#f6d3d6;border-color:#e7a3aa;color:#000}
-.opt.ok .ol,.opt.no .ol{background:#fff;color:#000}
-.opt.ok>.ic,.opt.no>.ic,.opt.ok .ic,.opt.no .ic,.abc .ok .ic,.abc .no .ic,.abc .ok b,.abc .no b{color:#000}

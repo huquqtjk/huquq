@@ -1,5 +1,0 @@
-/* Ишораи ранга: дуруст — сабз, нодуруст — сурх (беҳол), матн сиёҳ. Танҳо пас аз ҷавоб (дар экзамени ниҳоӣ нишон дода намешавад). */
-.opt.ok,.abc .ok{background:#d5efd9;border-color:#9fd6b2;color:#000}
-.opt.no,.abc .no{background:#f6d3d6;border-color:#e7a3aa;color:#000}
-.opt.ok .ol,.opt.no .ol{background:#fff;color:#000}
-.opt.ok>.ic,.opt.no>.ic,.opt.ok .ic,.opt.no .ic,.abc .ok .ic,.abc .no .ic,.abc .ok b,.abc .no b{color:#000}

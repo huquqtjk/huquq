@@ -1,7 +1,7 @@
 // EXAM MASTER: Ҳуқуқи молия ва андоз – service worker: барнома пурра дар дастгоҳ нигоҳ дошта мешавад ва бе интернет кор мекунад.
 // Маълумоти корбар дар IndexedDB аст: навсозии барнома ба он дахл намекунад.
 // Ҳангоми ҳар тағйири файлҳо рақами версияро зиёд кунед.
-const CACHE = 'em-finance-9e1bd42018';
+const CACHE = 'em-finance-c4c45dc264';
 const FILES = ['./', './index.html', './app.css', './manifest.webmanifest', './data/finance-200.js',
   './js/util.js', './js/store.js', './js/import.js', './js/charts.js', './js/run.js', './js/ui.js', './js/admin.js', './js/app.js',
   './icons/icon-64.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/logo-360.webp',
